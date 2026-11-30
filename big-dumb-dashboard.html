@@ -278,6 +278,11 @@ redirect_from:
       '<span class="counter-number">' + formatNumber(longestPost) + '</span>' +
       '<span class="counter-label">Longest Post</span>' +
       '<span class="counter-meta">Words, all-time</span>' +
+    '</div>' +
+    '<div class="counter-card wtf">' +
+      '<span class="counter-number">' + formatNumber({{ site.data.emoji_stats.total | default: 0 }}) + '</span>' +
+      '<span class="counter-label">Emojis Used</span>' +
+      '<span class="counter-meta">All-time</span>' +
     '</div>';
 
   // Historical Markers Section

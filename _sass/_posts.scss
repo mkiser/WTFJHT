@@ -270,6 +270,14 @@ article.post div.post-content > p:not(.tios) {
 
 }
 
+@media screen {
+  .page > h3 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+}
+
 .post {
   .post-content p {
     text-wrap: pretty;

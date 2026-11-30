@@ -776,6 +776,15 @@ div.flex-item ul.package {
   margin: 0 0.25rem;
 }
 
+.post-meta__source-link {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 .post-meta__read-time {
   .reading-time {
     color: inherit;

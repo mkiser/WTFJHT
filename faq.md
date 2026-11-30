@@ -16,7 +16,7 @@ show_title: false
 
 <strong id="is-this-free">Is this free?</strong> Yes, WTFJHT is free and 100% sustained entirely through voluntary reader contributions. And, I plan to keep doing this for as long as you keep supporting me (as defined by earning a fair living wage). This is my full-time job. So, if you find my work valuable and find yourself relying on it, [invest in the continued production of WTFJHT by becoming a supporting member](https://whatthefuckjusthappenedtoday.com/membership/).
 
-<strong id="what-is-your-publishing-schedule">What is your publishing schedule?</strong> WTF Just Happened Today? publishes Monday-Thursday, except for federal, market holidays, and some random holidays. Below is the 2026 publishing schedule (and I reserve the right to take additional days off or amend the schedule as needed):
+<strong id="what-is-your-publishing-schedule">What is your publishing schedule?</strong> WTF Just Happened Today? publishes Monday-Thursday, except for federal, market holidays, and some random holidays. Below are scheduled days off for 2026 and 2027 (and I reserve the right to take additional days off or amend the schedule as needed):
 
 * **2026 publishing schedule**
 * New Year's Day – January 1 \
@@ -40,6 +40,31 @@ Christmas Eve – December 24 \
 Christmas Day – December 25 \
 Boxing Day – December 26 \
 New Year's Eve – December 31 
+
+* **2027 publishing schedule**
+* New Year's Day – January 1 \
+Martin Luther King, Jr. Day – January 18 \
+WTF Just Happened Today?'s 10th Birthday – January 20 \
+Presidents' Day – February 15 \
+Midwinter Break (Hold) – February 15-19 \
+Family Vacation – March 26–April 3 \
+Spring Break (Hold) – April 12-16 \
+Earth Day – April 22 \
+International Workers' Day – May 1 \
+Memorial Day – May 31 \
+Flag Day / Trump's Birthday – June 14 \
+Juneteenth – June 19 (observed June 18) \
+Independence Day – July 4 (observed July 5) \
+Labor Day – September 6 \
+Indigenous Peoples' Day – October 11 \
+Veterans Day – November 11 \
+Biden's Birthday – November 20 \
+Thanksgiving Eve – November 24 \
+Thanksgiving Day – November 25 \
+Christmas Eve – December 24 \
+Christmas Day – December 25 (observed December 24) \
+Boxing Day – December 26 \
+New Year's Eve – December 31
 
 <strong id="why-don’t-you-publish-wtf-just-happe">Why don't you publish WTF Just Happened Today? in the morning?</strong> It's not called WTF Just Happened Yesterday.
 
@@ -115,7 +140,9 @@ I try to cite the primary source whenever possible. After that, I include additi
 
 <strong id="what-are-the-✏️-notables">What are the ✏️ Notables?</strong> WTFJHT is (usually) comprised of two parts: the main section, which is a numbered list of abstract summaries, and the Notables. The main section is typically your largest, most impactful stories of the day threaded together to form some sort of narrative. The Notables, however, are a _noting_ of all the other important stories that happened, but didn't fit the larger daily narrative. The Notables section was created following reader feedback for more stories in the daily update. 
 
-<strong id="read-time-and-time-saved">How is "read time" and "time saved" calculated?</strong> For most adults reading on a screen, a common estimate of reading speed is about 200 words a minute. For time saved, I'm estimating the reading time it would have taken you to read one of the cited news articles behind each item. I measured the actual length of 105 news articles I've cited. While the median article length was 715 words, I thought that a more conservative estimate of 600 words per news article was appropriate. So, for each edition: multiply the number of cited items by 600, then divide by 200 to get the time it would take to read one full article per item. Then subtract the edition's own reading time: its word count divided by 200 words a minute. The difference is your time saved.
+<strong id="read-time-and-time-saved">How is "read time" and "time saved" calculated?</strong> For most adults reading on a screen, a common estimate of reading speed is about 200 words a minute. For time saved, I'm estimating the reading time it would have taken you to read <strong>one</strong> of the cited news articles for each news blurb summary. After measuring the actual length of 105 different news articles I've cited, the median length was 715 words. I thought that a more conservative estimate of 600 words per  article was appropriate. So, for each edition: multiply the number of cited items by 600, then divide by 200 to get the time it would take to read one full article per item. Then subtract the edition's own reading time: its word count divided by 200 words a minute. The time-saved estimate compares reading this edition with reading one full article per news item—not every source cited.
+
+<strong id="sources-cited">What does “sources cited” mean?</strong> It’s the number of distinct news articles and source materials I linked in the edition. Each source counts once, even when I cite it more than once. Different articles from the same publication count separately. 
 
 <strong id="is-there-an-rss-feed">Is there an RSS feed?</strong> Yep! Here are links to the <a href="https://whatthefuckjusthappenedtoday.com/rss.xml">RSS</a>, <a href="https://whatthefuckjusthappenedtoday.com/atom.xml">Atom</a>, and <a href="https://whatthefuckjusthappenedtoday.com/feed.json">JSON</a> feeds.
 

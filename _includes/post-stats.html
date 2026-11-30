@@ -5,4 +5,8 @@
 {%- assign minutes_fraction = minutes_decimal | minus: minutes_whole -%}
 {%- if minutes_whole < 1 and minutes_fraction < 0.5 -%}{%- assign read_time = 1 -%}{%- elsif minutes_fraction < 0.25 -%}{%- assign read_time = minutes_whole -%}{%- elsif minutes_fraction < 0.75 -%}{%- assign read_time = minutes_whole | append: '½' -%}{%- else -%}{%- assign read_time = minutes_whole | plus: 1 -%}{%- endif -%}
 {%- assign saved = page.edition_stats.time_saved -%}
-<span>{{ words | number_with_commas }}&nbsp;words</span><span class="post-meta__sep" aria-hidden="true">·</span><span>{{ read_time }}&#8209;min&nbsp;read</span>{% if saved and saved > 0 %}<span class="post-meta__sep" aria-hidden="true">·</span><span>~{{ saved | number_with_commas }}&nbsp;min&nbsp;saved</span>{% endif %}
+{%- assign source_count = page.edition_stats.source_count -%}
+{%- if source_count and source_count > 0 -%}{%- assign has_sources = true -%}{%- else -%}{%- assign has_sources = false -%}{%- endif -%}
+{%- unless has_sources -%}<span>{{ words | number_with_commas }}&nbsp;words</span><span class="post-meta__sep" aria-hidden="true">·</span>{%- endunless -%}
+<span>{{ read_time }}&#8209;min&nbsp;read</span>{% if saved and saved > 0 %}<span class="post-meta__sep" aria-hidden="true">·</span><span>~{{ saved | number_with_commas }}&nbsp;min&nbsp;saved</span>{% endif %}
+{%- if has_sources -%}<span class="post-meta__sep" aria-hidden="true">·</span><a class="post-meta__source-link" href="{{ '/faq/' | relative_url }}#sources-cited">{{ source_count | number_with_commas }}&nbsp;source{% unless source_count == 1 %}s{% endunless %}&nbsp;cited</a>{%- endif -%}

@@ -1,6 +1,7 @@
 require "json"
 require "date"
 require_relative "edition_stats/calculator"
+require_relative "edition_stats/sources"
 
 module Jekyll
   class EditionStatsGenerator < Generator
@@ -14,6 +15,7 @@ module Jekyll
     def generate(site)
       settings = site.data["edition_stats"] || {}
       config = EditionStats.config(settings)
+      markdown = site.find_converter_instance(Jekyll::Converters::Markdown)
       measured = []
 
       eligible(site).each do |post|
@@ -21,6 +23,7 @@ module Jekyll
           stats = EditionStats.compute(post.content, settings)
           post.data["edition_stats"] = stats.select { |k, _| STAT_KEYS.include?(k) }
           measured << [post, stats]
+          add_source_count(post, markdown)
         rescue StandardError => e
           Jekyll.logger.warn "EditionStats:", "#{post.relative_path}: #{e.class}: #{e.message}"
         end
@@ -32,6 +35,17 @@ module Jekyll
     end
 
     private
+
+    def add_source_count(post, markdown)
+      return unless post.data["slug"].to_s.match?(/\Aday-\d+\z/)
+
+      # Jekyll has already split off front matter. Use the same Markdown parser
+      # as the published body, before the layout adds editor notes, CTAs, etc.
+      sources = EditionStats::Sources.urls(markdown.convert(post.content))
+      post.data["edition_stats"]["source_count"] = sources.size unless sources.empty?
+    rescue StandardError => e
+      Jekyll.logger.warn "EditionStats:", "#{post.relative_path}: source count unavailable: #{e.message}"
+    end
 
     def eligible(site)
       site.posts.docs.reject do |post|

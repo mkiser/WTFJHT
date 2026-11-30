@@ -8,10 +8,10 @@ edition:
   edition: "2026"
   last_day: "2026-12-31"
   time_zone: "America/Los_Angeles"
-  title: "Your Last Two Years in One Sentence"
+  title: 'Your "Last Two Years in One Sentence"'
   series:
     url: "/one-sentence/"
-  intro: "It’s been two years since Election Day 2024. How did you feel then? How are you feeling now? I’ll ask a few quick questions, one at a time, then you finish the sentence yourself."
+  intro: "It’s been two years since Election Day 2024. How did you feel then? How are you feeling now? I’ll ask a few quick questions, and then you finish the sentence in your own words."
   signature: "–MATT"
   frame:
     - "On Election Day 2024, I was feeling "
@@ -23,7 +23,7 @@ edition:
   slots:
     - id: "election"
       list: "feelings"
-      prompt: "On Election Day 2024, I was feeling…"
+      prompt: "On Election Day 2024, I was feeling..."
       label: "On Election Day"
       match: true
     - id: "election2"
@@ -31,7 +31,7 @@ edition:
       prompt: "What kind of {election} was it?"
     - id: "results"
       list: "feelings"
-      prompt: "But right after the results were in, I felt…"
+      prompt: "But right after the results were in, I felt..."
       label: "After the results"
       match: true
     - id: "results2"
@@ -39,7 +39,7 @@ edition:
       prompt: "Because you chose {results}, which of these fits best?"
     - id: "now"
       list: "feelings"
-      prompt: "Now, two years later, I’m feeling…"
+      prompt: "Now, two years later, I’m feeling..."
       label: "Two years later"
       match: true
   lists:
@@ -133,8 +133,8 @@ edition:
           - id: "persistent"
             label: "persistent"
   ending:
-    prompt: "And as I think about the future heading into 2027, I feel…"
-    placeholder: "example: hopefully that we can survive the next two years and come back stronger than ever."
+    prompt: "And as I think about the future heading into 2027, I feel..."
+    placeholder: "example: hopefully we can survive the next two years and come back stronger than ever."
     hint: []
     limit: 300
     near: 180
@@ -150,7 +150,7 @@ edition:
     publish: "Publish it"
     confirmNotice: "Your sentence appears anonymously, right away, alongside everyone else’s."
     confirmCaution: "You can’t edit it after, so leave out real names and other personally identifiable information!"
-    publishing: "Publishing…"
+    publishing: "Publishing..."
     readAll: "Read everyone’s sentences"
     result: "Your sentence has been published."
     saveSentence: "Save your sentence"

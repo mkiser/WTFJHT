@@ -143,12 +143,23 @@
       {%- else -%}{%- assign _display_minutes = _minutes_whole | plus: 1 -%}{%- assign _half = false -%}
       {%- endif -%}
       {%- capture _read_sentence -%}Today's edition is {{ _words | number_with_commas }} words, a {% if _half %}{{ _display_minutes }}½-minute{% else %}{{ _display_minutes }}-minute{% endif %} read.{%- endcapture -%}
+      {%- assign _source_count = post.edition_stats.source_count -%}
       {%- assign _saved = post.edition_stats.time_saved -%}
       {%- capture _saved_sentence -%}{% if _saved and _saved > 0 %}About {{ _saved | number_with_commas }} minutes saved.{% endif %}{%- endcapture -%}
+      {%- assign _source_count_sentence = "" -%}
+      {%- if _source_count and _source_count > 0 and _saved and _saved > 0 -%}
+        {%- capture _source_count_sentence -%}Today’s edition cites {{ _source_count | number_with_commas }} {% if _source_count == 1 %}source{% else %}sources{% endif %} in {{ _words | number_with_commas }} words – a {{ _display_minutes }}{% if _half %}½{% endif %}-minute summary that saves about {{ _saved | number_with_commas }} {% if _saved == 1 %}minute{% else %}minutes{% endif %} of reading.{%- endcapture -%}
+      {%- endif -%}
       "readTime": {
         "words": {{ _words }},
         "minutes": {%- if _half -%}{{ _display_minutes }}.5{%- else -%}{{ _display_minutes }}{%- endif -%},
         "sentence": {{ _read_sentence | strip | normalize_whitespace | jsonify }},
+        {%- if _source_count and _source_count > 0 %}
+        "sourceCount": {{ _source_count }},
+        {%- endif %}
+        {%- if _source_count_sentence and _source_count_sentence != "" %}
+        "sourceCountSentence": {{ _source_count_sentence | jsonify }},
+        {%- endif %}
         "saved": {{ _saved | jsonify }},
         "savedSentence": {{ _saved_sentence | strip | normalize_whitespace | jsonify }}
       },

@@ -1,6 +1,12 @@
 ---
 title: Day 2141
 date: 2026-11-30 15:12:16 -08:00
+tags:
+- "foreign-policy"
+- "national-security"
+- "iran"
+- "tech-policy"
+- "congress"
 description: '"America''s innovative spirit."'
 image: "/uploads/day2141trump-9cc995.jpg"
 todayInOneSentence: 'The House Intelligence Committee will not participate in Tuesday''s

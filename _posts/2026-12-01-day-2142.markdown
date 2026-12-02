@@ -1,6 +1,12 @@
 ---
 title: Day 2142
 date: 2026-12-01 16:15:36 -08:00
+tags:
+- "congress"
+- "immigration"
+- "china"
+- "infrastructure"
+- "energy"
 description: '"Back to business."'
 image: "/uploads/day2142trump-765c4d.jpg"
 todayInOneSentence: 'Nvidia CEO Jensen Huang testified before House lawmakers that

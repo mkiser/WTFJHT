@@ -14,6 +14,12 @@ todayInOneSentence: 'Nvidia CEO Jensen Huang acknowledged under oath that some o
   Court''s conservative majority appeared skeptical that bans on AR-15-style rifles
   are constitutional. '
 currentMood: "🍿🍿🍿"
+onThisDayPick:
+  date: '2019-12-02'
+  text: The White House declined to participate in the first Judiciary Committee impeachment
+    hearing; House Republicans called Trump's pressure on Ukraine "entirely prudent";
+    53% of Republicans said Trump was a better leader than Lincoln.
+  url: https://whatthefuckjusthappenedtoday.com/2019/12/02/day-1047/
 ---
 
 1/ **Nvidia CEO Jensen Huang acknowledged under oath that some of the company's AI chips had been diverted to China**. Huang, who previously insisted there was "no evidence" of chip smuggling, acknowledged that he'd seen reports of it and "did not deny it," according to the House Foreign Affairs Committee's readout. In prepared remarks, however, Huang maintained that Nvidia had complied with export controls and that Megaspeed, the Singapore-based customer under federal investigation for suspected chip smuggling, hadn't diverted chips to China "to the best of my knowledge." Republican Rep. Brian Mast accused Huang of "willful blindness" to national security concerns involving Nvidia's chips. Internal Megaspeed records, meanwhile, showed $13.3 billion in contracts involving restricted Nvidia hardware, including deals with a subsidiary of Chinese tech giant Alibaba. While the records don't establish that any chips reached China, Sens. Elizabeth Warren and Ron Wyden questioned whether Nvidia stopped separately reporting sales billed to Singapore to conceal its ties to Megaspeed from investors. The senators requested Nvidia's federal tax filings and asked whether Huang or other executives had been notified that they were subjects or targets of a criminal investigation. Huang is scheduled to testify before the Senate Banking Committee Thursday. ([Bloomberg](https://www.bloomberg.com/news/articles/2026-12-02/jensen-huang-admits-nvidia-ai-chips-were-diverted-to-china) / [CNBC](https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html) / [Reuters](https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/) / [CNBC](https://www.cnbc.com/2026/12/02/warren-wyden-nvidia-accounting-china-chip-smuggling.html))

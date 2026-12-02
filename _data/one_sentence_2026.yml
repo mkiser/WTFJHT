@@ -6,7 +6,7 @@ limits:
   challengeWaitMs: 90000
 edition:
   edition: "2026"
-  last_day: "2026-12-31"
+  last_day: "2027-01-05"
   time_zone: "America/Los_Angeles"
   title: 'Your "Last Two Years in One Sentence"'
   series:

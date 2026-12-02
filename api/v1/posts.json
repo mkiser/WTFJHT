@@ -147,8 +147,21 @@
       {%- assign _saved = post.edition_stats.time_saved -%}
       {%- capture _saved_sentence -%}{% if _saved and _saved > 0 %}About {{ _saved | number_with_commas }} minutes saved.{% endif %}{%- endcapture -%}
       {%- assign _source_count_sentence = "" -%}
-      {%- if _source_count and _source_count > 0 and _saved and _saved > 0 -%}
-        {%- capture _source_count_sentence -%}Today’s edition cites {{ _source_count | number_with_commas }} {% if _source_count == 1 %}source{% else %}sources{% endif %} in {{ _words | number_with_commas }} words – a {{ _display_minutes }}{% if _half %}½{% endif %}-minute summary that saves about {{ _saved | number_with_commas }} {% if _saved == 1 %}minute{% else %}minutes{% endif %} of reading.{%- endcapture -%}
+      {%- if _source_count and _source_count > 0 -%}
+        {%- comment -%} Matt's reading time: one 600-word article per cited source at 200 wpm (3 min each). Under 2 hours: minutes, rounded down to 10. From 2 hours: hours, rounded down to the half hour. {%- endcomment -%}
+        {%- assign _reading_total = _source_count | times: 3 -%}
+        {%- if _reading_total < 10 -%}
+          {%- capture _reading_label -%}{{ _reading_total }} minutes{%- endcapture -%}
+        {%- elsif _reading_total < 120 -%}
+          {%- assign _reading_rounded = _reading_total | divided_by: 10 | times: 10 -%}
+          {%- capture _reading_label -%}{{ _reading_rounded }} minutes{%- endcapture -%}
+        {%- else -%}
+          {%- assign _reading_halves = _reading_total | divided_by: 30 -%}
+          {%- assign _reading_hours = _reading_halves | divided_by: 2 -%}
+          {%- assign _reading_half = _reading_halves | modulo: 2 -%}
+          {%- capture _reading_label -%}{{ _reading_hours | number_with_commas }}{% if _reading_half == 1 %}½{% endif %} hours{%- endcapture -%}
+        {%- endif -%}
+        {%- capture _source_count_sentence -%}For today’s edition, I spent about {{ _reading_label }} reading {{ _source_count | number_with_commas }} {% if _source_count == 1 %}article{% else %}articles{% endif %} so you can catch up in {{ _display_minutes }}{% if _half %}½{% endif %} {% if _display_minutes == 1 and _half == false %}minute{% else %}minutes{% endif %}.{%- endcapture -%}
       {%- endif -%}
       "readTime": {
         "words": {{ _words }},

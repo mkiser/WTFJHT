@@ -1,6 +1,12 @@
 ---
 title: Day 2143
 date: 2026-12-02 15:33:23 -08:00
+tags:
+- "china"
+- "tech-policy"
+- "gun-policy"
+- "supreme-court"
+- "cabinet"
 description: '"I don''t know why that would be controversial."'
 image: "/uploads/day2143trump-c7c337.jpg"
 todayInOneSentence: 'Nvidia CEO Jensen Huang acknowledged under oath that some of

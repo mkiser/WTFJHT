@@ -12,6 +12,12 @@ todayInOneSentence: Trump signed bipartisan legislation making it easier to buil
   undisclosed AI discoveries "present a significant threat to cryptographic systems
   protecting sensitive information."
 currentMood: "🌀"
+onThisDayPick:
+  date: '2024-12-03'
+  text: Trump cited Biden's pardon of his son to seek dismissal of his 34 felony convictions
+    for falsifying business records; Trump "joked" to Justin Trudeau that Canada should
+    become the 51st U.S. state.
+  url: https://whatthefuckjusthappenedtoday.com/2024/12/03/day-1414/
 ---
 
 1/ **Trump signed bipartisan legislation making it easier to build energy and infrastructure projects in the U.S.** The Bipartisan American Affordability and Jobs Act would streamline the federal approval process by limiting environmental reviews, legal challenges, and the ability to revoke existing permits. The law also allows developers to sue over unreasonable delays expands federal authority over interstate power transmission, and requires data centers to pay for grid upgrades. Labor unions, and the fossil fuel and renewable energy industries all supported the legislation. Environmental groups and Native American tribes, however, warned that it would weaken environmental protections, undermine tribal sovereignty, and limit public participation. ([Reuters](https://www.reuters.com/legal/litigation/trump-signs-energy-infrastructure-permitting-bill-into-law-2026-12-03/) / [Politico](https://www.politico.com/news/2026/12/03/trump-signs-permitting-bill-01191732) / [Wall Street Journal](https://www.wsj.com/business/energy-oil/what-the-bipartisan-permitting-overhaul-means-for-the-energy-economy-721107b0) / [New York Times](https://www.nytimes.com/2026/12/03/climate/trump-sign-baaja-clean-energy.html) / [CNBC](https://www.cnbc.com/2026/12/03/trump-energy-permitting-bill.html) / [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-03/trump-avowed-foe-of-green-energy-just-unleashed-much-more-of-it) / [CBS News](https://www.cbsnews.com/news/trump-signs-bipartisan-permitting-reform-bill-energy-projects-baaja/) / [The Guardian](https://www.theguardian.com/us-news/2026/dec/03/trump-signs-baaja-law))

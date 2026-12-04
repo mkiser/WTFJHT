@@ -1,0 +1,173 @@
+{
+  "id": "2026-W49",
+  "week_label": "Nov 30 – Dec 3, 2026",
+  "status": "published",
+  "editions": [
+    2144,
+    2143,
+    2142,
+    2141
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "question": "Who challenged Chuck Schumer for Senate Democratic leader and warned against going “back to business as usual”?",
+      "options": [
+        "Elizabeth Warren",
+        "Chris Van Hollen",
+        "Ruben Gallego",
+        "Ron Wyden"
+      ],
+      "correct": 1,
+      "explanation": "Chris Van Hollen argued that voters wanted new leadership and a more aggressive approach to confronting Trump. Schumer won another two-year term in a 38–12 vote.",
+      "source_day": 2142,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/01/day-2142/",
+      "difficulty": "medium",
+      "type": "quote"
+    },
+    {
+      "number": 2,
+      "question": "What did Nvidia CEO Jensen Huang acknowledge under oath about the company’s AI chips?",
+      "options": [
+        "Some of Nvidia’s AI chips had been diverted to China.",
+        "Nvidia had knowingly violated U.S. export controls.",
+        "Nvidia had sold restricted chips directly to Alibaba.",
+        "Megaspeed had admitted to diverting restricted chips."
+      ],
+      "correct": 0,
+      "explanation": "Huang acknowledged that he had seen reports of chip diversion to China and did not deny it. In prepared remarks, he maintained that Nvidia had complied with export controls.",
+      "source_day": 2143,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/02/day-2143/",
+      "difficulty": "easy",
+      "type": "what happened"
+    },
+    {
+      "number": 3,
+      "question": "Which House committee did not participate in the closed-door interview with Nvidia CEO Jensen Huang?",
+      "options": [
+        "House Intelligence Committee",
+        "House Select Committee on China",
+        "House Judiciary Committee",
+        "House Foreign Affairs Committee"
+      ],
+      "correct": 0,
+      "explanation": "The House Intelligence Committee did not participate. Huang was still set to testify before the House Foreign Affairs and China Select committees.",
+      "source_day": 2141,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/11/30/day-2141/",
+      "difficulty": "easy",
+      "type": "who"
+    },
+    {
+      "number": 4,
+      "question": "What did the Homeland Security inspector general conclude about ICE’s decision to shorten training to meet hiring targets?",
+      "options": [
+        "It followed an analysis showing that the longer academy was unnecessary.",
+        "It cut classroom time but left instruction in firearms and legal authority unchanged.",
+        "It improved officer readiness by prioritizing recruits with law enforcement experience.",
+        "It weakened officer readiness."
+      ],
+      "correct": 3,
+      "explanation": "The inspector general found that the cuts weakened officer readiness. ICE shortened its basic academy from 72 days to 42, reducing instruction in firearms, use of force, and legal authority.",
+      "source_day": 2144,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/03/day-2144/",
+      "difficulty": "easy",
+      "type": "what happened"
+    },
+    {
+      "number": 5,
+      "question": "What new legal recourse would the House-passed Epstein files bill give survivors?",
+      "options": [
+        "The right to sue the Justice Department for violating the disclosure law",
+        "The right to order federal officials to testify in public",
+        "The right to direct federal prosecutors to bring criminal charges",
+        "The right to require the House to vote on releasing individual records"
+      ],
+      "correct": 0,
+      "explanation": "The bill would let Epstein survivors, state prosecutors, attorneys general, and members of Congress sue the Justice Department for violating the disclosure law. It would also impose criminal penalties on federal officials who knowingly withhold records.",
+      "source_day": 2142,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/01/day-2142/",
+      "difficulty": "medium",
+      "type": "consequence"
+    },
+    {
+      "number": 6,
+      "question": "Who must pay for grid upgrades under the bipartisan permitting law Trump signed?",
+      "options": [
+        "Renewable energy developers",
+        "Interstate transmission operators",
+        "Data centers",
+        "State governments"
+      ],
+      "correct": 2,
+      "explanation": "The law requires data centers to pay for grid upgrades. It also expands federal authority over interstate power transmission.",
+      "source_day": 2144,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/03/day-2144/",
+      "difficulty": "medium",
+      "type": "consequence"
+    },
+    {
+      "number": 7,
+      "question": "What percentage of Americans were satisfied with the direction of the country?",
+      "options": [
+        "24%",
+        "30%",
+        "12%",
+        "18%"
+      ],
+      "correct": 3,
+      "explanation": "Just 18% of Americans were satisfied with the direction of the country.",
+      "source_day": 2141,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/11/30/day-2141/",
+      "difficulty": "hard",
+      "type": "numbers"
+    },
+    {
+      "number": 8,
+      "question": "What did Secretary of State Marco Rubio warn could “metastasise” and pose “almost unimaginable” dangers to other countries?",
+      "options": [
+        "The use of commercial satellite internet in military conflicts",
+        "Russia’s war in Ukraine",
+        "The fighting between Israel and Iran",
+        "The smuggling of restricted AI chips into China"
+      ],
+      "correct": 1,
+      "explanation": "Rubio warned at a NATO meeting in Brussels that Russia’s war in Ukraine could spread and pose grave dangers to other countries.",
+      "source_day": 2143,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/02/day-2143/",
+      "difficulty": "easy",
+      "type": "quote"
+    },
+    {
+      "number": 9,
+      "question": "How many pardons and commutations did Trump sign in his latest round of clemency?",
+      "options": [
+        "72",
+        "63",
+        "42",
+        "238"
+      ],
+      "correct": 1,
+      "explanation": "Trump signed 63 pardons and commutations, including for drug offenses and Clean Air Act violations. He issued 238 pardons and commutations in his first term.",
+      "source_day": 2144,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/03/day-2144/",
+      "difficulty": "medium",
+      "type": "numbers"
+    },
+    {
+      "number": 10,
+      "question": "What arrangement did Senate Banking Committee Chair Tim Scott accept before Howard Lutnick reversed course and agreed to testify publicly?",
+      "options": [
+        "A public hearing alongside Undersecretary Jeffrey Kessler",
+        "An unsworn briefing for committee staff",
+        "A sworn, closed-door interview",
+        "Written answers in place of testimony"
+      ],
+      "correct": 2,
+      "explanation": "Scott agreed to a sworn, closed-door interview on Dec. 17 after Lutnick backed out of his scheduled public hearing. The arrangement drew bipartisan criticism, and Lutnick then agreed to testify publicly.",
+      "source_day": 2143,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/02/day-2143/",
+      "difficulty": "medium",
+      "type": "sequence"
+    }
+  ]
+}

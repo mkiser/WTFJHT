@@ -1,6 +1,12 @@
 ---
 title: Day 2144
 date: 2026-12-03 17:02:51 -08:00
+tags:
+- "immigration"
+- "pardon"
+- "infrastructure"
+- "energy"
+- "china"
 description: '"Do you think Elvis is still alive?"'
 image: "/uploads/day2144trump-3f8b56.jpg"
 todayInOneSentence: Trump signed bipartisan legislation making it easier to build

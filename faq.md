@@ -161,7 +161,7 @@ _Last updated: October 2026_
 ---
 
 <strong id="operating-costs">OPERATING COSTS</strong>: 
-1. **Hosting & infrastructure** (Namecheap, DigitalOcean, AWS, Cloudflare, PythonAnywhere, S3stat, etc.): **$993/month**
+1. **Hosting & infrastructure** (Namecheap, DigitalOcean, AWS, Cloudflare, PythonAnywhere, etc.): **$993/month**
 2. **Mailchimp** (Email newsletter delivery platform): **$1,350/month**
 3. **Other software tools & subscriptions** (Memberful, Donorbox, Mailgun, Buffer, Airtable, GitHub, Raycast, Xero, Google Workspace, storage/security tools, Apple services): **$406/month**
 4. **News subscriptions & memberships** (NYT, WaPo, WSJ, Bloomberg, creator journalists, etc.): **$353/month**

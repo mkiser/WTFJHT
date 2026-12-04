@@ -1,6 +1,6 @@
 ---
 layout: one-sentence
-title: 'Your "Last Year in One Sentence."'
+title: "Your Last Year in One Sentence."
 description: "How 2,430 WTFJHT readers felt on Election Day 2024, right after the results, and a year later, one sentence each."
 image: "/uploads/og-image.jpg"
 permalink: /one-sentence/2025/
@@ -22,6 +22,17 @@ os_families:
 - disappointed
 - afraid
 - numb
+collect_mode: snapshot
+collect_entry: one-sentence/archive
+collect_modules: [collect/base, collect/kit, one-sentence/shared]
+collect_lazy: [collect/share, one-sentence/share]
+collect_reads: [static]
+collect_source:
+  data: one_sentence
+  list: editions
+  key: year
+  value: 2025
+  field: data_url
 ---
 <p class="os-intro"><em>In November 2025, a year after Election Day returned Trump to power, I wanted to know how you felt then, how you were feeling now, and where you thought we were headed. Below is everything you told me: 2,430 last years in one sentence, in your own words.</em></p>
 <p class="d40-count os-span">2,430 sentences, collected Nov. 5 to Dec. 5, 2025.</p>
@@ -65,7 +76,7 @@ os_families:
 </div>
 </section>
 
-<div id="os-unavailable" class="d40-state os-unavailable" hidden>
+<div id="os-unavailable" class="d40-state os-unavailable" data-d40-block="load-failure" hidden>
 <p>These sentences aren’t available right now. Check back soon.</p>
 <p><button class="d40-link" type="button" id="os-retry" hidden>Try again</button></p>
 </div>
@@ -79,7 +90,7 @@ os_families:
 
 <section id="os-sentences" class="os-sentences os-needs-js" aria-labelledby="os-sentences-h">
 <h2 id="os-sentences-h" class="sr-only">The sentences</h2>
-<p id="os-loading" class="d40-count d40-loading">Loading…</p>
+<p id="os-loading" class="d40-count d40-loading" data-d40-script>Loading…</p>
 <ul id="os-list" class="d40-cards os-list" role="list"></ul>
 <p class="d40-more" id="os-more-p" hidden><button class="d40-link" type="button" id="os-more">Load more sentences</button></p>
 <p class="d40-count d40-endline" id="os-end" tabindex="-1" hidden>That’s all of them.</p>

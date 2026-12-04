@@ -8,9 +8,11 @@ sitemap: true
 d40_view: note
 d40_h1: "Dear 2040."
 d40_noscript: "JavaScript is required. Turn on JavaScript in your browser to write and read letters."
-d40_first: counts
-d40_preload:
-  - sky
+collect_mode: worker
+collect_data: dear_2040
+collect_entry: dear-2040/note
+collect_modules: [collect/base]
+collect_reads: [counts]
 ---
 <p class="lead d40-subhed" id="d40-subhed">What do you want the next generation to know about today?</p>
 <div class="d40-offline" id="d40-paused" data-d40-when="paused"><p class="d40-body1 is-ink">Dear 2040 isn’t available right now. Try again later.</p><p><button class="d40-link d40-quiet" type="button" id="d40-retry">Try again</button></p></div>

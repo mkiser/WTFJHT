@@ -1,14 +1,11 @@
+import { fillTokens as fill, formatCount, createApiAdapter } from '../collect/kit.js';
+import { writeInBand } from './shared.js';
+
 export const SCHEMA_VERSION = 2;
 export const HOLD_MS = 220;
 export const BOUNCE_MS = 400;
 
-export function fill(template, vars = {}) {
-  return String(template ?? '').replace(/\{(\w+)\}/g, (all, key) => (key in vars ? vars[key] : all));
-}
-
-export function formatCount(value) {
-  return Number(value).toLocaleString('en-US');
-}
+export { fill, formatCount };
 
 export function asTyped(raw) {
   return String(raw ?? '').trim();
@@ -113,17 +110,6 @@ export function submission(edition, answers, ending, termsHash) {
   return value;
 }
 
-function sortedValue(value) {
-  if (Array.isArray(value)) return value.map(sortedValue);
-  if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.keys(value).sort().map(key => [key, sortedValue(value[key])]));
-  }
-  return value;
-}
-
-export function canonicalPayload(value) {
-  return JSON.stringify(sortedValue(value));
-}
 
 export function rowFromLetter(letter) {
   if (!letter || typeof letter !== 'object' || !Array.isArray(letter.choices)) return null;
@@ -208,25 +194,6 @@ export function similarOf(edition, counts, answers, includesOwn = true) {
   return { key, n, total, heading, sub, rows };
 }
 
-const BASE64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-
-export function makeKey(cryptoImpl = globalThis.crypto) {
-  const bytes = new Uint8Array(18);
-  cryptoImpl.getRandomValues(bytes);
-  let result = '';
-  for (let i = 0; i < bytes.length; i += 3) {
-    const block = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
-    result += BASE64[(block >>> 18) & 63] + BASE64[(block >>> 12) & 63] + BASE64[(block >>> 6) & 63] + BASE64[block & 63];
-  }
-  return result;
-}
-
-export async function termsHash(text, cryptoImpl = globalThis.crypto) {
-  const normalized = String(text ?? '').replace(/\s+/g, ' ').trim();
-  if (!normalized || typeof cryptoImpl?.subtle?.digest !== 'function') return null;
-  const digest = await cryptoImpl.subtle.digest('SHA-256', new TextEncoder().encode(normalized));
-  return `sha256-${[...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('')}`;
-}
 
 export function publishOutcome(response) {
   const status = Number(response?.status) || 0;
@@ -274,4 +241,192 @@ export function editionProblem(edition) {
 export function countsIncludeOwn(counts, letterNumber) {
   if (!counts || !Number.isSafeInteger(counts.maxLetterNumber) || !Number.isSafeInteger(letterNumber)) return null;
   return counts.maxLetterNumber >= letterNumber;
+}
+
+export function readJson(document, id) {
+  try {
+    return JSON.parse(document.getElementById(id)?.textContent || 'null');
+  } catch {
+    return null;
+  }
+}
+
+export function make(document, tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+export function bandOf(row) {
+  return Number.isSafeInteger(row?.n) ? writeInBand(row.n) : 0;
+}
+
+export function paint(document, host, runs, band = 0) {
+  host.replaceChildren(...runs.map(run => {
+    if (run.kind === 'word') return make(document, 'b', 'os-word', run.text);
+    const node = make(document, 'span', run.kind === 'frame' ? 'os-frame' : 'os-ending', run.text);
+    if (run.kind === 'ending') node.dataset.band = String(band);
+    return node;
+  }));
+}
+
+export function createAdapter(win, config) {
+  return createApiAdapter({
+    baseUrl: config?.apiBase || '',
+    fetchImpl: typeof win.fetch === 'function' ? win.fetch.bind(win) : undefined,
+    early: [].concat(win.collectEarly || [], win.osEarly || []),
+    setTimeoutImpl: (fn, ms) => win.setTimeout(fn, ms),
+    clearTimeoutImpl: id => win.clearTimeout(id),
+  });
+}
+
+export function justKey(editionId) {
+  return `oneSentence:${editionId}:just`;
+}
+
+export function createOwnStore(win, editionId) {
+  const key = `oneSentence:${editionId}:own`;
+  let storage = null;
+  try { storage = win.localStorage; } catch { storage = null; }
+  const read = () => {
+    try {
+      const value = JSON.parse(storage?.getItem(key) || '[]');
+      return Array.isArray(value) ? value.filter(id => typeof id === 'string') : [];
+    } catch {
+      return [];
+    }
+  };
+  const memory = new Set(read());
+  return {
+    key,
+    has: id => Boolean(id) && memory.has(id),
+    add(id) {
+      if (!id) return;
+      memory.add(id);
+      try { storage?.setItem(key, JSON.stringify([...memory].slice(-50))); } catch { }
+    },
+  };
+}
+
+export function createPrinter({ window: win, document, edition, load = () => import('../letterhead.js') }) {
+  const bound = new Map();
+  let module = null;
+  let asked = false;
+  function arm(button) {
+    const row = bound.get(button);
+    button.disabled = !(module && row && module.dateline(row.d));
+  }
+  function request() {
+    if (asked) return;
+    asked = true;
+    const run = () => Promise.resolve().then(load).then(loaded => {
+      if (typeof loaded?.printSheets !== 'function' || typeof loaded?.dateline !== 'function') return;
+      module = loaded;
+      for (const button of bound.keys()) {
+        if (button.isConnected) arm(button);
+        else bound.delete(button);
+      }
+    }, () => {});
+    if (typeof win.requestIdleCallback === 'function') win.requestIdleCallback(run, { timeout: 2000 });
+    else win.setTimeout(run, 200);
+  }
+  function print(row) {
+    if (!module || !module.dateline(row.d)) return false;
+    return module.printSheets({ kind: 'broadside', label: `${edition.title} · ${edition.edition}`, dayKey: row.d, text: textOf(row, edition) }, { document, window: win });
+  }
+  return {
+    bind(button, row) {
+      bound.set(button, row);
+      button.disabled = true;
+      arm(button);
+      request();
+    },
+    print,
+    get ready() { return Boolean(module); },
+  };
+}
+
+export function createSheets({ document, template, edition, onShare, printer, printable = () => false }) {
+  const copy = edition.copy;
+  return function sheetFor(row, tilt, onWall) {
+    const li = template.content.firstElementChild.cloneNode(true);
+    li.dataset.tilt = String(tilt);
+    if (row.n !== null && row.n !== undefined) li.dataset.n = String(row.n);
+    if (row.id) li.dataset.id = row.id;
+    li.tabIndex = -1;
+    paint(document, li.querySelector('[data-slot="sentence"]'), runsOf(row, edition), bandOf(row));
+    li.querySelector('[data-slot="stamp"]').textContent = stampOf(row, copy, onWall);
+    const share = li.querySelector('.d40-shareicon');
+    share.setAttribute('aria-label', copy.shareLabel);
+    share.title = copy.shareLabel;
+    share.addEventListener('click', () => onShare(row, share));
+    const print = li.querySelector('.d40-printicon');
+    if (!printable(row)) {
+      print.remove();
+      return li;
+    }
+    print.setAttribute('aria-label', copy.print);
+    print.title = copy.print;
+    print.addEventListener('click', () => printer.print(row));
+    printer.bind(print, row);
+    return li;
+  };
+}
+
+export function createDialog({ document, edition, load = () => import('./share.js') }) {
+  const copy = edition.copy;
+  let dialog = null;
+  let loading = null;
+  let request = 0;
+  let shown = null;
+  const withdrawn = new Set();
+  function itemOf(row, trigger) {
+    return {
+      runs: runsOf(row, edition),
+      trigger,
+      url: row.url,
+      title: edition.title,
+      text: textOf(row, edition),
+      stamp: stampOf(row, copy, false),
+      fileStem: `one-sentence-${edition.edition}-${row.n ?? 'sentence'}`,
+      band: bandOf(row),
+    };
+  }
+  function failed(trigger) {
+    const host = trigger?.closest('.d40-sheet') || trigger?.parentElement;
+    if (!host || host.querySelector('.os-share-failed')) return;
+    const note = make(document, 'p', 'os-share-failed', document.querySelector('[data-msg="share.unavailable"]')?.textContent ?? '');
+    note.setAttribute('role', 'status');
+    host.append(note);
+  }
+  return {
+    async open(row, trigger) {
+      if (row.id && withdrawn.has(row.id)) return;
+      request += 1;
+      shown = row.id ?? null;
+      const mine = request;
+      const wanted = () => mine === request && (!trigger || trigger.isConnected);
+      if (!dialog) {
+        loading ??= Promise.resolve().then(load).then(({ createShareDialog }) => createShareDialog(document));
+        try {
+          dialog = await loading;
+        } catch {
+          loading = null;
+          if (wanted()) failed(trigger);
+          return;
+        }
+      }
+      if (wanted()) dialog.open(itemOf(row, trigger));
+    },
+    withdraw(id) {
+      if (!id) return;
+      withdrawn.add(id);
+      if (shown !== id) return;
+      request += 1;
+      shown = null;
+      const element = document.getElementById('os-dlg');
+      if (element?.open) element.close();
+    },
+  };
 }

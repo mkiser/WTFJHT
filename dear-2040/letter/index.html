@@ -9,7 +9,12 @@ noindex: true
 d40_view: letter
 d40_h1: "Dear 2040."
 d40_noscript: "JavaScript is required. Turn on JavaScript in your browser to write and read letters."
-d40_preload: [boot, dom, sheet, share, core, announce, api, draft-store, edition, poll, sky]
+collect_mode: worker
+collect_data: dear_2040
+collect_entry: dear-2040/letter
+collect_modules: [collect/base, collect/kit, collect/share, dear-2040/shared, dear-2040/share, dear-2040/sheet]
+collect_lazy: [dear-2040/keep-copy, letterhead]
+collect_reads: [item]
 ---
 {%- assign d40_report = site.data.dear_2040.report_target -%}
 {%- assign d40_report_subject = "Report a Dear 2040 letter" -%}

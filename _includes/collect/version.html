@@ -1,0 +1,4 @@
+{%- capture collect_list -%}{{ page.collect_entry }} {% for collect_module in page.collect_modules %}{{ collect_module }} {% endfor %}{% for collect_module in page.collect_lazy %}{{ collect_module }} {% endfor %}{%- endcapture -%}
+{%- assign collect_names = collect_list | split: " " | uniq -%}
+{%- capture collect_paths -%}{% for collect_module in collect_names %}/public/js/{{ collect_module }}.js {% endfor %}{%- endcapture -%}
+{%- assign collect_v = collect_paths | split: " " | asset_v_group -%}

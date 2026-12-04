@@ -1,8 +1,14 @@
 ---
 layout: default
-head_include: dear-2040/head.html
+head_include: collect/head.html
 ---
 
+{%- if page.d40_view %}
+{%- assign d40 = site.data.dear_2040 -%}
+{%- assign d40_read = page.collect_reads | first -%}
+<script type="application/json" id="d40-edition">{"editionId":{{ d40.edition | jsonify }},"lastDay":{{ d40.last_day | date: "%Y-%m-%d" | jsonify }},"timeZone":{{ d40.time_zone | jsonify }},"closesAt":{{ d40.closes_at | jsonify }},"apiBase":{{ d40.api_base | jsonify }},"turnstileSiteKey":{{ d40.turnstile_site_key | jsonify }},"limits":{{ d40.limits | jsonify }},"view":{{ page.d40_view | jsonify }},"first":{% case d40_read %}{% when "list" %}"letters"{% when "item" %}"letter"{% when "counts" %}"counts"{% else %}"none"{% endcase %},"buildSha":{{ site.build_sha | default: "" | jsonify }}}</script>
+{% include collect/modules.html %}
+{%- endif %}
 <article class="page d2040-page">
 {%- if page.d40_view %}
 <div id="dear-2040" class="d2040" data-view="{{ page.d40_view }}">
@@ -20,7 +26,5 @@ head_include: dear-2040/head.html
 {%- endif %}
 </article>
 {%- if page.d40_view %}
-{%- capture d40_entry_v -%}{%- if site.build_sha -%}{{ site.build_sha }}{%- else -%}{{ site.time | date: '%s' }}{%- endif -%}{%- endcapture %}
-<script type="module" src="{{ site.baseurl }}/public/js/dear-2040/{{ page.d40_view }}.js?v={{ d40_entry_v }}"></script>
-<script>addEventListener('DOMContentLoaded',function(){var d=document,r=d.getElementById('dear-2040'),f=r&&r.querySelector('[data-d40-block="load-failure"]');if(window.d40Booted||!f)return;d.documentElement.setAttribute('data-d40-load','failed');f.hidden=false;[].forEach.call(r.querySelectorAll('[data-act="reload"],[data-d40-block="load-failure"] button'),function(b){b.hidden=false;b.addEventListener('click',function(){location.reload()})})});</script>
+{% include collect/entry.html %}
 {%- endif %}

@@ -1,10 +1,11 @@
+import { takeEarlyResponse, startSky } from '../collect/base.js';
+import { boot, clearLoadFailure, formatCount } from '../collect/kit.js';
 import {
   ANY,
   PAGE_SIZE,
   dateLabel,
   filterRows,
   findRow,
-  formatCount,
   isFiltered,
   nextShown,
   orderRows,
@@ -15,8 +16,7 @@ import {
   sharePath,
   tallies,
   writeInBand,
-} from './core.js';
-import { startSky } from './sky.js';
+} from './shared.js';
 
 const LOAD_TIMEOUT_MS = 30_000;
 
@@ -236,22 +236,50 @@ function start(document) {
     unavailable.hidden = false;
   }
 
-  async function load(source) {
-    loading.hidden = false;
-    unavailable.hidden = true;
-    explore.hidden = false;
+  async function fetchFresh(source) {
     const controller = new AbortController();
     const timer = view.setTimeout(() => controller.abort(), LOAD_TIMEOUT_MS);
     try {
       const response = await view.fetch(source, { credentials: 'omit', signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      state.rows = parseEdition(await response.json());
-    } catch {
-      showUnavailable({ canRetry: true });
-      return;
+      return await response.json();
     } finally {
       view.clearTimeout(timer);
     }
+  }
+
+  async function fromEarly(early) {
+    let timer = null;
+    const timeout = new Promise((resolve, reject) => {
+      timer = view.setTimeout(() => reject(new Error('timeout')), LOAD_TIMEOUT_MS);
+    });
+    try {
+      const response = await Promise.race([early, timeout]);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await Promise.race([response.json(), timeout]);
+    } finally {
+      view.clearTimeout(timer);
+    }
+  }
+
+  async function load(source) {
+    loading.hidden = false;
+    unavailable.hidden = true;
+    explore.hidden = false;
+    try {
+      const early = takeEarlyResponse(view, source);
+      let data;
+      if (early) {
+        try { data = await fromEarly(early); } catch { data = undefined; }
+      }
+      if (data === undefined) data = await fetchFresh(source);
+      state.rows = parseEdition(data);
+    } catch {
+      clearLoadFailure(view);
+      showUnavailable({ canRetry: true });
+      return;
+    }
+    clearLoadFailure(view);
     loading.hidden = true;
     filter.disabled = false;
     tally.classList.remove('is-waiting');
@@ -309,5 +337,7 @@ function start(document) {
   else load(source);
 }
 
-startSky(window);
-start(document);
+boot(() => {
+  startSky(window);
+  start(document);
+});

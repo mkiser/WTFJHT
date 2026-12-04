@@ -8,7 +8,12 @@ sitemap: true
 d40_view: letters
 d40_h1: "Dear 2040."
 d40_noscript: "JavaScript is required. Turn on JavaScript in your browser to write and read letters."
-d40_preload: [boot, dom, core, sheet, share, live-model, dot-run, paths, api, poll, edition, announce, draft-store, sky]
+collect_mode: worker
+collect_data: dear_2040
+collect_entry: dear-2040/letters
+collect_modules: [collect/base, collect/kit, collect/share, dear-2040/shared, dear-2040/share, dear-2040/sheet]
+collect_lazy: [letterhead]
+collect_reads: [list]
 ---
 <p class="lead d40-subhed" id="d40-subhed">What do you want the next generation to know about today?</p>
 <p class="d40-body1 d40-lede" id="d40-lede" data-slot="lede">Anonymous letters to the generation living in 2040.</p>

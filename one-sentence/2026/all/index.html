@@ -1,0 +1,55 @@
+---
+layout: one-sentence
+title: "Your Last Two Years in One Sentence."
+description: "Two years after Election Day 2024."
+image: "/uploads/og-image.jpg"
+permalink: /one-sentence/2026/all/
+sitemap: false
+os_view: live-all
+os_year: 2026
+os_class: os-live os-live-all
+os_data: one_sentence_2026
+os_h1_focus: true
+os_elsewhere: false
+collect_mode: worker
+collect_data: one_sentence_2026
+collect_entry: one-sentence/live-all
+collect_modules: [collect/base, collect/kit, one-sentence/shared, one-sentence/live-shared]
+collect_lazy: [collect/share, letterhead, one-sentence/share]
+collect_reads: [list, counts]
+collect_hold: true
+collect_arrival:
+  storage: "oneSentence:2026:just"
+  path: letter.letterNumber
+  param: n
+---
+{%- assign os_live = site.data[page.os_data] -%}
+{%- assign copy = os_live.edition.copy -%}
+{% include one-sentence/live-data.html %}
+<noscript><p class="d40-pubnote os-noscript">{{ copy.noscript | escape }}</p></noscript>
+<div class="os-allbody" data-d40-holds>
+<ul id="os-own" class="d40-cards" role="list" hidden></ul>
+<p id="os-frame" class="os-intro" hidden><em id="os-frame-text"></em></p>
+<p id="os-write-p" class="os-readlink" hidden><a id="os-write" class="d40-link d40-quiet" href="{{ os_live.write_url | relative_url }}">{{ copy.writeYours | escape }}</a></p>
+<p id="os-notfound" class="d40-count os-notfound" hidden>{{ copy.pinnedMissing | escape }}</p>
+<section id="os-pinned" class="os-pinned" aria-labelledby="os-pinned-label" hidden>
+<p id="os-pinned-label" class="os-pinned-label" tabindex="-1"></p>
+<ul id="os-pinned-list" class="d40-cards" role="list"></ul>
+<p class="os-pinned-more"><a id="os-pinned-more" class="d40-link" href="{{ os_live.all_url | relative_url }}"></a></p>
+</section>
+<section id="os-wall" aria-label="{{ copy.sectionWall | escape }}">
+<div id="os-unavailable" class="d40-state os-unavailable" data-d40-block="load-failure" hidden>
+<p>{{ copy.wallUnavailable | escape }}</p>
+<p><button type="button" id="os-retry" class="d40-link">{{ copy.retry | escape }}</button></p>
+</div>
+<div class="os-wall-rows">
+<ul id="os-list" class="d40-cards" role="list"></ul>
+<p id="os-none" class="d40-count" hidden>{{ copy.wallNone | escape }}</p>
+<p id="os-more-p" class="d40-more" data-d40-script hidden><button type="button" id="os-more" class="d40-link">{{ copy.wallMore | escape }}</button></p>
+<p id="os-more-err" class="d40-count" role="status" hidden>{{ copy.wallUnavailable | escape }}</p>
+<p id="os-end" class="d40-count d40-endline" tabindex="-1" hidden>{{ copy.wallEnd | escape }}</p>
+</div>
+</section>
+</div>
+
+{% include one-sentence/live-shared.html %}

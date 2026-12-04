@@ -1,6 +1,7 @@
-import { startSky } from './sky.js';
+import { markBooted, takeEarlyResponse, startSky } from '../collect/base.js';
 
 export const COUNTS_PATH = '/pulse?fields=counts';
+const READ_TIMEOUT_MS = 15_000;
 
 export function mountLanding(win, deps = {}) {
   const doc = win.document;
@@ -8,13 +9,17 @@ export function mountLanding(win, deps = {}) {
   const root = doc.getElementById('dear-2040');
   const now = deps.now || Date.now;
   let closesAt = NaN;
-  let early = win.d40Early;
+  let base = '';
   let offset = 0;
   let timer;
   let turn = 0;
   try {
-    closesAt = Date.parse(JSON.parse(doc.getElementById('d40-edition').textContent).closesAt);
+    const edition = JSON.parse(doc.getElementById('d40-edition').textContent);
+    closesAt = Date.parse(edition.closesAt);
+    base = String(edition.apiBase || '').replace(/\/+$/, '');
   } catch { }
+  let early = (base && takeEarlyResponse(win, base + COUNTS_PATH))
+    || (win.d40Early?.path === COUNTS_PATH ? win.d40Early.response : null);
   if (deps.sky !== false) startSky(win);
 
   const phase = () => html.getAttribute('data-d40-state');
@@ -49,13 +54,26 @@ export function mountLanding(win, deps = {}) {
     if (wait <= 0) setPhase('closed');
     else if (wait > 0) timer = win.setTimeout(arm, Math.min(wait, 2e9));
   };
+  const within = (promise, ms = READ_TIMEOUT_MS) => new Promise((resolve, reject) => {
+    const timer = win.setTimeout(() => reject(new Error('timeout')), ms);
+    Promise.resolve(promise).then(value => { win.clearTimeout(timer); resolve(value); },
+      error => { win.clearTimeout(timer); reject(error); });
+  });
+  const read = async pending => {
+    const response = await within(pending);
+    const body = await within(response.json());
+    return { response, body: body || {} };
+  };
   const check = async () => {
-    const pending = early?.path === COUNTS_PATH ? early.response
-      : win.d40Base && win.fetch?.(win.d40Base + COUNTS_PATH, { cache: 'no-store', credentials: 'omit' });
+    const taken = early;
     early = null;
     try {
-      const response = await pending;
-      const body = await response.json().catch(() => ({})) || {};
+      let answer = null;
+      if (taken) {
+        try { answer = await read(taken); } catch { answer = null; }
+      }
+      if (!answer) answer = await read(base && win.fetch?.(base + COUNTS_PATH, { cache: 'no-store', credentials: 'omit' }));
+      const { response, body } = answer;
       if ((response.status === 503 && body.error === 'OFFLINE') || body.mode === 'offline') setPhase('paused');
       else if (response.ok && typeof body.closed === 'boolean') {
         const server = Date.parse(body.serverNow);
@@ -76,4 +94,7 @@ export function mountLanding(win, deps = {}) {
   return { ready: check() };
 }
 
-if (typeof window !== 'undefined' && window.document) mountLanding(window);
+if (typeof window !== 'undefined' && window.document) {
+  markBooted(window);
+  mountLanding(window);
+}

@@ -115,9 +115,6 @@ export function findRow(rows, n) {
   return rows.find(row => row.n === n) ?? null;
 }
 
-export function formatCount(value) {
-  return Number(value).toLocaleString('en-US');
-}
 
 export function dateLabel(iso) {
   const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso ?? ''));

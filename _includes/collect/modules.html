@@ -1,0 +1,8 @@
+{%- if page.collect_entry -%}
+{%- include collect/version.html -%}
+<script type="importmap">{"imports":{ {%- for collect_module in collect_names -%}"{{ site.baseurl }}/public/js/{{ collect_module }}.js":"{{ site.baseurl }}/public/js/{{ collect_module }}.js?v={{ collect_v }}"{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }}</script>
+<link rel="modulepreload" href="{{ site.baseurl }}/public/js/{{ page.collect_entry }}.js?v={{ collect_v }}">
+{%- for collect_module in page.collect_modules %}
+<link rel="modulepreload" href="{{ site.baseurl }}/public/js/{{ collect_module }}.js?v={{ collect_v }}">
+{%- endfor %}
+{%- endif -%}

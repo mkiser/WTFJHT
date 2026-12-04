@@ -4,6 +4,12 @@
 // page is wrapped in `.page` and is only used on the page layout.
 
 
+article.post div.post-content::after {
+  content: "";
+  display: block;
+  height: 1px;
+}
+
 article.post div.post-content > p:not(.tios) {
   font-family: $root-serif-font-family;
   line-height: $line-height-prose;

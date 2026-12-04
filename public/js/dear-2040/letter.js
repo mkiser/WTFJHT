@@ -1,8 +1,14 @@
-import { bootPage } from './boot.js';
-import { block, fillSlot, msg, showBlock } from './dom.js';
+import { bootPage, block, fillSlot, msg, showBlock } from './shared.js';
 import { bindLetterShareControl, createShareActions } from './share.js';
 import {
-  createPrintControls, idleTask, loadLetterhead, numberText, printButtonOf, renderSheet, renderTombstone, shareButtonOf,
+  createPrintControls,
+  idleTask,
+  loadLetterhead,
+  numberText,
+  printButtonOf,
+  renderSheet,
+  renderTombstone,
+  shareButtonOf,
 } from './sheet.js';
 
 export const LOADING_DELAY_MS = 1000;
@@ -46,8 +52,8 @@ export function reportHref(base, subject, letter) {
 }
 
 function loadImageModules() {
-  return Promise.all([import('./keep-copy.js'), import('./png.js')])
-    .then(([keep, png]) => ({ openKeepCopy: keep.openKeepCopy, renderLetterPng: png.renderLetterPng }));
+  return import('./keep-copy.js')
+    .then(keep => ({ openKeepCopy: keep.openKeepCopy, renderLetterPng: keep.renderLetterPng }));
 }
 
 export function mountLetter(root, ctx, options = {}) {
@@ -208,7 +214,7 @@ export function mountLetter(root, ctx, options = {}) {
     void pulse();
   }
 
-  function nativeShare(control, action = 'share', copy = 'copyLink') {
+  function shareFromControl(control, action = 'share', copy = 'copyLink') {
     const actions = shareActions;
     if (!actions) return;
     const reveal = result => {
@@ -513,11 +519,11 @@ export function mountLetter(root, ctx, options = {}) {
   const ownKeep = root.querySelector('#d40-keepcopy');
   ownKeep?.addEventListener('click', () => openDialog(ownKeep));
   const ownSend = block(root, 'own-send');
-  ownSend?.addEventListener('click', () => nativeShare(ownSend));
+  ownSend?.addEventListener('click', () => shareFromControl(ownSend));
   const ownCopy = block(root, 'own-copylink');
   ownCopy?.addEventListener('click', () => { if (shareActions) void shareActions.copyLink(ownCopy); });
   const ownInvite = block(root, 'own-invite');
-  ownInvite?.addEventListener('click', () => nativeShare(ownInvite, 'invite', 'copyInviteLink'));
+  ownInvite?.addEventListener('click', () => shareFromControl(ownInvite, 'invite', 'copyInviteLink'));
   bindEmail(ownEmail, 'email', actions => actions.emailHref());
   bindEmail(inviteEmail, 'invite', actions => actions.inviteEmailHref());
   bindEmail(emailSelf, 'email-self', actions => actions.emailHref());

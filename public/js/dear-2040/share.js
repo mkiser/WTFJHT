@@ -1,5 +1,6 @@
-import { closeTokens } from './core.js';
-import { readMessages } from './dom.js';
+import { nativeShare, savePng, writeClipboard } from '../collect/share.js';
+import { closeTokens, readMessages } from './shared.js';
+
 const CONFIRM_MS = 6000;
 let helpId = 0;
 export const SHARE_ORIGIN = ['https:', '', 'wtfjht.com'].join('/');
@@ -165,85 +166,32 @@ export function createShareActions({
 
   async function copy(text, confirmation, control) {
     if (destroyed) return false;
-    try {
-      await navigator.clipboard.writeText(text);
-      if (destroyed) return false;
+    const copied = await writeClipboard(navigator, text);
+    if (destroyed) return false;
+    if (copied) {
       fallback?.remove();
       fallback = null;
       confirm(control, confirmation);
       return true;
-    } catch {
-      if (destroyed) return false;
-      clearDone();
-      showSelectable(text);
-      return false;
     }
-  }
-
-  function makePngFile(blob, name = filename) {
-    const FileType = document.defaultView?.File || globalThis.File;
-    return FileType ? new FileType([blob], name, { type: 'image/png' }) : null;
-  }
-
-  function downloadImage(blob, name = filename) {
-    try {
-      const URLType = document.defaultView?.URL?.createObjectURL
-        ? document.defaultView.URL : globalThis.URL;
-      const objectUrl = URLType.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = objectUrl;
-      link.download = name;
-      link.hidden = true;
-      document.body.appendChild(link);
-      try {
-        link.click();
-      } finally {
-        link.remove();
-        schedule(() => URLType.revokeObjectURL(objectUrl), 1000);
-      }
-      return { ok: true, method: 'download' };
-    } catch {
-      return { ok: false, method: 'download' };
-    }
+    clearDone();
+    showSelectable(text);
+    return false;
   }
 
   function saveImage(blob, name = filename) {
+    let preferFileShare = false;
     try {
-      if (document.defaultView?.matchMedia?.('(pointer: coarse)')?.matches &&
-          canNativeShare && typeof navigator.canShare === 'function') {
-        const pngFile = makePngFile(blob, name);
-        if (pngFile && navigator.canShare({ files: [pngFile] })) {
-          const failed = error => error?.name === 'AbortError'
-            ? { ok: true, method: 'share', cancelled: true }
-            : downloadImage(blob, name);
-          try {
-            return Promise.resolve(navigator.share({ files: [pngFile] })).then(
-              () => ({ ok: true, method: 'share' }), failed);
-          } catch (error) {
-            return Promise.resolve(failed(error));
-          }
-        }
-      }
+      preferFileShare = Boolean(document.defaultView?.matchMedia?.('(pointer: coarse)')?.matches) && canNativeShare;
     } catch {
     }
-    return Promise.resolve(downloadImage(blob, name));
+    return savePng(document, blob, name, { navigator, preferFileShare, schedule });
   }
 
   function sharePayload(payload, method) {
     if (!canNativeShare) return Promise.resolve({ ok: false, unsupported: true });
     trackShare(document.defaultView, method, surface);
-    try {
-      return Promise.resolve(navigator.share(payload)).then(
-        () => ({ ok: true }),
-        error => error?.name === 'AbortError'
-          ? { ok: true, cancelled: true }
-          : { ok: false, error },
-      );
-    } catch (error) {
-      return Promise.resolve(error?.name === 'AbortError'
-        ? { ok: true, cancelled: true }
-        : { ok: false, error });
-    }
+    return nativeShare(navigator, payload);
   }
 
   return {

@@ -1,5 +1,8 @@
+collect_live: true
 api_base: "https://whatthefuckjusthappenedtoday.com/api/collect/one-sentence"
 turnstile_site_key: "0x4AAAAAAFw5FyxcorsUucbq"
+write_url: "/one-sentence/2026/"
+all_url: "/one-sentence/2026/all/"
 limits:
   pageSize: 24
   maxPageSize: 60
@@ -8,10 +11,16 @@ edition:
   edition: "2026"
   last_day: "2027-01-05"
   time_zone: "America/Los_Angeles"
-  title: 'Your "Last Two Years in One Sentence"'
+  title: "Your Last Two Years in One Sentence."
   series:
     url: "/one-sentence/"
-  intro: "It’s been two years since Election Day 2024. How did you feel then? How are you feeling now? I’ll ask a few quick questions, and then you finish the sentence in your own words."
+  intro:
+    - "In 2025, I asked readers to reflect on how they felt one year after Trump won the presidential election. Your Last Year in One Sentence was an exercise that asked you to reflect on how you felt before the election, immediately after the results, a year later, and as you look toward the future."
+    - "Now, two years since Election Day 2024, I'm asking you the same questions: How did you feel then? How are you feeling now? And how are you thinking about the future as we head into 2027?"
+    - "I'll guide you through choosing a few words, and then you'll finish the sentence yourself."
+    - "Once you publish your anonymous \"one sentence,\" it will immediately join the public WTFJHT time capsule for others to read and reflect on about how we felt and what we thought might come next."
+    - "Most days, you just hear from me. But today, you get to hear from each other."
+    - "Thanks for being part of and adding your voice to this project. I’m glad you’re here."
   signature: "–MATT"
   frame:
     - "On Election Day 2024, I was feeling "
@@ -166,6 +175,11 @@ edition:
     readOthers: "Read the others →"
     closed: "This one’s closed. I’m not taking new sentences, and everything you wrote stays up."
     writeYours: "Write your sentence"
+    wallFrame: "Two years since Election Day 2024, I asked how you felt then, how you’re feeling now, and how you’re thinking about the future as we head into 2027. Below is everything you’ve told me so far."
+    wallFrameOwn: "Most days, you just hear from me. But today, you get to hear from each other. Below is everything everyone else has told me so far."
+    pinnedLabel: "One of {total} sentences from {title}"
+    pinnedMore: "Explore all {total}"
+    pinnedMissing: "That link doesn’t match a sentence in this collection. Here are all of them."
     wallHeading: "Everyone’s sentences."
     wallHint: "Newest first. Pick a word to read the people who feel that way now."
     wallFilterLabel: "Feeling now"
@@ -177,6 +191,7 @@ edition:
     wallEnd: "That’s all of them."
     wallUnavailable: "These sentences aren’t available right now. Check back soon."
     retry: "Try again"
+    loadFailed: "This page didn’t load. {retry}."
     emptyEnding: "Finish the sentence before publishing. One word is enough."
     overLimit: "Your words must be {limit} characters or fewer."
     failed: "Couldn’t confirm your sentence was published. Your words are still here, so try again."

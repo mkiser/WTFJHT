@@ -1,6 +1,6 @@
 ---
 layout: one-sentence
-title: "Your Last Two Years in One Sentence"
+title: "Your Last Two Years in One Sentence."
 description: "Two years after Election Day 2024."
 image: "/uploads/og-image.jpg"
 permalink: /one-sentence/2026/sentence/
@@ -9,21 +9,30 @@ os_view: live-sentence
 os_year: 2026
 os_class: os-live os-live-one
 os_data: one_sentence_2026
+os_elsewhere: false
+collect_mode: worker
+collect_data: one_sentence_2026
+collect_entry: one-sentence/live-sentence
+collect_modules: [collect/base, collect/kit, one-sentence/shared, one-sentence/live-shared]
+collect_lazy: [collect/share, letterhead, one-sentence/share]
+collect_reads: [item]
+collect_item_pattern: "^[A-Za-z0-9_-]{22}$"
+collect_hold: true
 ---
 {%- assign os_live = site.data[page.os_data] -%}
 {%- assign copy = os_live.edition.copy -%}
 {% include one-sentence/live-data.html %}
-<script>(function(){var w=window,c={},q;try{c=JSON.parse(document.getElementById('os-live-config').textContent)}catch(e){}q=new URLSearchParams(location.search).get('id');var b=String(c.apiBase||'').replace(/\/+$/,''),p=q&&/^[A-Za-z0-9_-]{22}$/.test(q)?'/letters/'+q:'';if(b&&p&&w.fetch){try{w.osEarly={base:b,path:p,response:fetch(b+p,{cache:'no-store',credentials:'omit'})};w.osEarly.response.catch(function(){})}catch(e){}}})();</script>
 <noscript><p class="d40-pubnote os-noscript">{{ copy.noscriptOne | escape }}</p></noscript>
+<div class="os-onebody" data-d40-holds>
 <div data-os-block="loading"></div>
 <ul id="os-one" class="d40-cards" role="list" data-os-block="sheet" hidden></ul>
 <p class="d40-count os-onenote" data-os-block="notfound" hidden>{{ copy.notFound | escape }}</p>
 <p class="d40-count os-onenote" data-os-block="gone" hidden>{{ copy.gone | escape }}</p>
-<div id="os-unavailable" class="d40-state os-unavailable" data-os-block="unavailable" hidden>
+<div id="os-unavailable" class="d40-state os-unavailable" data-os-block="unavailable" data-d40-block="load-failure" hidden>
 <p>{{ copy.wallUnavailable | escape }}</p>
 <p><button type="button" id="os-retry" class="d40-link">{{ copy.retry | escape }}</button></p>
 </div>
-{%- assign os_year_entry = site.data.one_sentence.editions | where: "year", page.os_year | first %}
-<p class="os-readlink"><a class="d40-link" href="{{ os_year_entry.url | relative_url }}#os-wall">{{ copy.readAll | escape }}</a></p>
+</div>
+<p class="os-readlink" data-d40-reveal><a class="d40-link" href="{{ os_live.all_url | relative_url }}">{{ copy.readAll | escape }}</a></p>
 
 {% include one-sentence/live-shared.html %}

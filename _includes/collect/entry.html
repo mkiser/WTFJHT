@@ -1,0 +1,5 @@
+{%- if page.collect_entry -%}
+{%- include collect/version.html -%}
+<script type="module" src="{{ site.baseurl }}/public/js/{{ page.collect_entry }}.js?v={{ collect_v }}"></script>
+<script>(function(){var w=window,d=document,f=function(){var h=d.documentElement;if(w.collectBooted||w.d40Booted||h.getAttribute('data-d40-load')==='failed')return;h.setAttribute('data-d40-load','failed');h.removeAttribute('data-d40-hold');[].forEach.call(d.querySelectorAll('[data-d40-block="load-failure"]'),function(n){n.hidden=false});[].forEach.call(d.querySelectorAll('[data-act="reload"],[data-d40-block="load-failure"] button'),function(b){b.hidden=false;b.addEventListener('click',function(){if(!(w.collectBooted||w.d40Booted))location.reload()})})};addEventListener('DOMContentLoaded',f);setTimeout(f,20000)})();</script>
+{%- endif -%}

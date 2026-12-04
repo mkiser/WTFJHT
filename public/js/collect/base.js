@@ -1,3 +1,21 @@
+export const BOOTED_FLAGS = Object.freeze(['collectBooted', 'd40Booted']);
+
+export function markBooted(win = globalThis.window) {
+  if (!win) return;
+  for (const flag of BOOTED_FLAGS) win[flag] = true;
+}
+
+export function earlyUrl(record) {
+  return typeof record.url === 'string' ? record.url : `${String(record.base || '').replace(/\/+$/, '')}${record.path}`;
+}
+
+export function takeEarlyResponse(win, target) {
+  const records = Array.isArray(win?.collectEarly) ? win.collectEarly : [];
+  const at = records.findIndex(record => record && record.response && earlyUrl(record) === target);
+  if (at < 0) return null;
+  return records.splice(at, 1)[0].response;
+}
+
 function wander(t, seed) {
   return (Math.sin(t * 0.31 + seed) + Math.sin(t * 0.173 + seed * 2.3) * 0.7 + Math.sin(t * 0.097 + seed * 4.1) * 0.5) / 2.2;
 }

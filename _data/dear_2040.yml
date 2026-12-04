@@ -1,3 +1,4 @@
+collect_live: true
 edition: "2026-midterms"
 last_day: 2026-11-11
 time_zone: "America/Los_Angeles"

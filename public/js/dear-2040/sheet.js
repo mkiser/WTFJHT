@@ -1,4 +1,4 @@
-import { cloneTemplate, formatCount, msg, slot, stripHooks } from './dom.js';
+import { cloneTemplate, formatCount, msg, slot, stripHooks } from './shared.js';
 
 export const SHEET_TEMPLATE = 'd40-tpl-sheet';
 const IDLE_FALLBACK_MS = 250;

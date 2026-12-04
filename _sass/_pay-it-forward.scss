@@ -1,8 +1,6 @@
 // Pay it forward (Black Friday "not a sale") — the chooser on /pay-it-forward/.
 // One sentence with two live numbers; preset amount chips; the pay button.
 // Markup: _includes/pay-it-forward.html. Words and amounts: _data/pay_it_forward.yml.
-// Brand-book additions proposed here (Matt ratifies): the live numbers on a 2px rule (ink for the
-// amount, crimson for the reader count); the 3px ink rule above the module inside an article.
 .page .pif {
   margin: 2.25rem 0 2.5rem;
   padding: 1.5rem 0 0;
@@ -23,8 +21,6 @@
 .page .pif-ph { white-space: nowrap; }
 .page .pif-br-w { display: none; }
 
-/* The two live numbers share one treatment: tabular figures on a 2px ink rule. The amount is the
-   typed field (no frame of its own: one box deep, and here no box at all). */
 .page .pif-amt,
 .page .pif-people {
   display: inline-flex;

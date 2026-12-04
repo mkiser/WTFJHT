@@ -1,3 +1,4 @@
-import { startSky } from './sky.js';
+import { startSky } from '../collect/base.js';
+import { boot } from '../collect/kit.js';
 
-startSky(window);
+boot(() => startSky(window));

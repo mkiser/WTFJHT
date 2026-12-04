@@ -8,24 +8,16 @@ sitemap: false
 d40_view: write
 d40_h1: "Dear 2040."
 d40_noscript: "JavaScript is required. Turn on JavaScript in your browser to write and read letters."
-d40_preload:
-  - boot
-  - announce
-  - api
-  - dom
-  - draft-store
-  - edition
-  - poll
-  - sky
-  - core
-  - paths
-  - publish
-  - turnstile
+collect_mode: worker
+collect_data: dear_2040
+collect_entry: dear-2040/write
+collect_modules: [collect/base, collect/kit, collect/turnstile, dear-2040/shared]
+collect_reads: [counts]
 ---
 <p class="lead d40-subhed" id="d40-subhed">What do you want the next generation to know about today?</p>
 <p class="d40-cues" id="d40-cues" data-d40-when="open" data-d40-script>Write it to your kid, your grandkid, a friend, your future self, or to nobody in particular. What would you tell them about this American life and the view from your window? What are you hoping for? What are you afraid of? What do you think they should know?</p>
 <div class="d40-card" id="d40-card" data-d40-when="open" data-d40-script><p class="d40-sal" aria-hidden="true" data-msg="letter.salutation">Dear 2040,</p><label class="sr-only" for="d40-body" id="d40-body-label">Your letter to 2040</label><textarea id="d40-body" rows="6" aria-describedby="d40-counter" placeholder="Start writing"></textarea><p class="d40-stamp d40-runbox" id="d40-stamp" data-d40-when="open"><span class="d40-run"><span class="d40-rs">Written <span data-slot="today"></span></span></span></p></div>
-<script>(function(){var s=document.querySelector('#d40-stamp [data-slot="today"]');try{s.textContent=new Intl.DateTimeFormat('en-US',{timeZone:{{ site.data.dear_2040.time_zone | jsonify }},month:'short',day:'numeric',year:'numeric'}).format(new Date())}catch(e){}})();</script>
+<script data-d40-prepaint>(function(){var s=document.querySelector('#d40-stamp [data-slot="today"]');try{s.textContent=new Intl.DateTimeFormat('en-US',{timeZone:{{ site.data.dear_2040.time_zone | jsonify }},month:'short',day:'numeric',year:'numeric'}).format(new Date())}catch(e){}})();</script>
 <p class="d40-sec d40-locked" id="d40-locked" data-d40-block="locked" hidden>Your letter is locked to prevent a duplicate post.</p>
 <div class="d40-under" id="d40-under" data-d40-when="open" data-d40-script><p class="d40-sec" id="d40-stuck">Not sure where to start? How has this political era changed you, your relationships, and your outlook on the future? Or ask a question!</p><p class="d40-sec d40-status" id="d40-status" aria-live="polite"></p></div>
 <p class="d40-sec d40-counter" id="d40-counter" data-d40-block="counter" hidden><span data-d40-block="counter-under" data-d40-group="counter-text"><span data-slot="used"></span> of 1,000. That’s plenty long!</span><span data-d40-block="counter-over" data-d40-group="counter-text" hidden><span data-slot="used"></span> of 1,000 characters. Shorten your letter to publish.</span></p>

@@ -1,12 +1,33 @@
-import { scheduleClose } from '../collect/edition.js';
+import { startSky } from '../collect/base.js';
+import { boot, scheduleClose, canonicalPayload, makeKey, termsHash } from '../collect/kit.js';
 import { createTurnstileGate } from '../collect/turnstile.js';
+import { parseLinkedNumber } from './shared.js';
 import {
-  BOUNCE_MS, HOLD_MS, applyPick, canonicalPayload, countsIncludeOwn, editionProblem, endingProblem, endingScreen, fill, filterSlot, filterWord,
-  firstOpen, formatCount, makeKey, matchKey, optionsFor, ownRow, promptParts, publishOutcome, pulsePhase,
-  readbackScreen, rowFromLetter, runsOf, similarOf, submission, termsHash, usedChars, wordsOfSlot,
-} from './live-core.js';
-import { createAdapter, createDialog, createOwnStore, createPrinter, createSheets, make, paint, readJson } from './live-ui.js';
-import { startSky } from './sky.js';
+  BOUNCE_MS,
+  HOLD_MS,
+  applyPick,
+  editionProblem,
+  endingProblem,
+  endingScreen,
+  fill,
+  firstOpen,
+  formatCount,
+  optionsFor,
+  ownRow,
+  promptParts,
+  publishOutcome,
+  pulsePhase,
+  readbackScreen,
+  runsOf,
+  submission,
+  usedChars,
+  createAdapter,
+  createOwnStore,
+  justKey,
+  make,
+  paint,
+  readJson,
+} from './live-shared.js';
 
 export function mountLive(win = globalThis.window) {
   const document = win.document;
@@ -20,18 +41,20 @@ export function mountLive(win = globalThis.window) {
   const CHALLENGE_WAIT_MS = Number(CONFIG.limits?.challengeWaitMs) || 90000;
   const COPY = ED.copy;
   const SLOTS = ED.slots;
-  const FILTER_SLOT = filterSlot(ED);
-  const PAGE_SIZE = Number(CONFIG.limits?.pageSize) || 24;
-  const MAX_PAGE = Number(CONFIG.limits?.maxPageSize) || PAGE_SIZE;
+  const ALL_URL = typeof CONFIG.allUrl === 'string' && CONFIG.allUrl ? CONFIG.allUrl : new URL('all/', win.location.href).pathname;
   const byId = id => document.getElementById(id);
   const calm = win.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = win.matchMedia('(hover: hover) and (pointer: fine)');
 
+  if (ALL_URL) {
+    const linked = parseLinkedNumber(win.location.search);
+    if (linked.kind === 'number' || win.location.hash === '#os-wall') {
+      win.location.replace(linked.kind === 'number' ? `${ALL_URL}?n=${linked.n}` : ALL_URL);
+      return { ready: Promise.resolve() };
+    }
+  }
   const adapter = createAdapter(win, CONFIG);
   const own = createOwnStore(win, ED.edition);
-  const printer = createPrinter({ window: win, document, edition: ED });
-  const dialog = createDialog({ document, edition: ED });
-  const sheetFor = createSheets({ document, template: byId('os-tpl-sheet'), edition: ED, onShare: (row, trigger) => dialog.open(row, trigger), printer });
   let gate = null;
   if (typeof CONFIG.turnstileSiteKey === 'string' && CONFIG.turnstileSiteKey) {
     try {
@@ -61,12 +84,11 @@ export function mountLive(win = globalThis.window) {
   const h1 = byId('os-h1');
 
   const S = {
-    phase: 'loading', view: 'compose', screen: 0, holding: false, holdTimer: null, bounce: null,
+    phase: html.dataset.d40State === 'closed' ? 'closed' : 'loading', view: 'compose', screen: 0, holding: false, holdTimer: null, bounce: null,
     answers: SLOTS.map(() => null), ending: '', error: '', canRetry: false, blocked: false,
-    published: false, letter: null, pending: null, sending: false, floor: 0, terms: null, counts: null,
-    countsOwn: null, recount: null, attempt: 0, closesAt: null,
+    published: false, letter: null, pending: null, sending: false, floor: 0, terms: null, attempt: 0,
+    closesAt: typeof CONFIG.closesAt === 'string' ? CONFIG.closesAt : null,
   };
-  const W = { rows: [], cursor: null, total: null, counts: null, now: '', shown: PAGE_SIZE, failed: false, loaded: false, loading: null };
   const ENDING = endingScreen(ED);
   const READBACK = readbackScreen(ED);
   const problemText = kind => (kind === 'empty' ? COPY.emptyEnding : kind === 'over' ? fill(COPY.overLimit, { limit: formatCount(ED.ending.limit) }) : '');
@@ -157,7 +179,7 @@ export function mountLive(win = globalThis.window) {
     finishedEl.hidden = !isReadback;
     commit.hidden = !isReadback;
     if (k === 0) return;
-    byId('os-count').textContent = isReadback ? COPY.sectionCompose : fill(COPY.slotCount, { count: formatCount(k), total: formatCount(SLOTS.length + 1) });
+    byId('os-count').textContent = isReadback ? '' : fill(COPY.slotCount, { count: formatCount(k), total: formatCount(SLOTS.length + 1) });
     if (isWord) {
       showPrompt(SLOTS[k - 1].prompt);
       renderChoices(k - 1);
@@ -173,7 +195,7 @@ export function mountLive(win = globalThis.window) {
       markInvalid();
     }
     if (isReadback) {
-      paint(document, finishedEl, runsOf(ownRow(ED, S.answers, S.ending), ED), 0);
+      paint(document, finishedEl, runsOf(ownRow(ED, S.answers, S.ending), ED), 1);
       renderCommit();
     }
   }
@@ -370,10 +392,7 @@ export function mountLive(win = globalThis.window) {
       S.published = true;
       S.letter = outcome.letter;
       own.add(outcome.letter.id);
-      W.loaded = false;
-      W.counts = null;
-      collapseHistory();
-      setView('result', true);
+      handOff(outcome.letter);
       return;
     }
     if (outcome.kind === 'retry') {
@@ -387,239 +406,59 @@ export function mountLive(win = globalThis.window) {
     renderCommit();
   }
 
-  function ownSheetRow() {
-    const row = rowFromLetter(S.letter) || ownRow(ED, S.answers, S.ending, S.letter);
-    return { ...row, own: true };
-  }
-  function renderSimilar() {
-    const section = byId('os-path');
-    const result = S.counts ? similarOf(ED, S.counts, S.answers, S.countsOwn) : null;
-    section.hidden = !result;
-    if (!result) return;
-    const head = byId('os-path-h');
-    head.textContent = result.heading;
-    head.dataset.n = String(result.n);
-    byId('os-path-sub').textContent = result.sub;
-    byId('os-path-rows').replaceChildren(...result.rows.map(item => {
-      const row = make(document, 'div');
-      row.setAttribute('role', 'row');
-      const when = make(document, 'div', 'os-pathwhen', item.label);
-      when.setAttribute('role', 'rowheader');
-      const word = make(document, 'div', 'os-rowlabel', item.word);
-      word.setAttribute('role', 'cell');
-      const n = make(document, 'div', 'os-pathn', item.text);
-      n.setAttribute('role', 'cell');
-      n.dataset.count = String(item.count);
-      n.dataset.total = String(item.total);
-      row.append(when, word, n);
-      return row;
-    }));
-  }
-  function takeCounts(data) {
-    S.counts = data;
-    S.countsOwn = countsIncludeOwn(data, S.letter?.letterNumber);
-    if (S.countsOwn !== true && !S.recount) {
-      S.recount = win.setTimeout(async () => {
-        const again = await adapter.counts();
-        if (!again?.ok || !again.data) return;
-        W.counts = again.data;
-        S.counts = again.data;
-        S.countsOwn = countsIncludeOwn(again.data, S.letter?.letterNumber);
-        if (S.view === 'result') renderSimilar();
-        renderWall();
-      }, EDGE_WINDOW_MS + 1000);
+  function handOff(letter) {
+    try { win.sessionStorage.setItem(justKey(ED.edition), JSON.stringify({ letter })); } catch { }
+    const n = letter.letterNumber;
+    const target = ALL_URL ? (Number.isSafeInteger(n) ? `${ALL_URL}?n=${n}` : ALL_URL) : '';
+    if (!target) return;
+    let gone = false;
+    const leave = () => {
+      if (gone) return;
+      gone = true;
+      win.removeEventListener('popstate', leave);
+      win.location.assign(target);
+    };
+    if (H.on && H.depth > 0) {
+      win.addEventListener('popstate', leave);
+      win.setTimeout(leave, 400);
+      collapseHistory();
+    } else {
+      leave();
     }
   }
-  function renderResult() {
-    const row = ownSheetRow();
-    byId('os-own').replaceChildren(sheetFor(row, 1, false));
-    printer.bind(byId('os-print'), row);
-    renderSimilar();
-  }
-  byId('os-others').addEventListener('click', () => {
-    byId('os-wall').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
-  });
-  byId('os-save-image').addEventListener('click', event => dialog.open(ownSheetRow(), event.currentTarget));
-  byId('os-send').addEventListener('click', event => dialog.open(ownSheetRow(), event.currentTarget));
-  byId('os-print').addEventListener('click', () => printer.print(ownSheetRow()));
-
-  function hiddenOnWall(row) {
-    return S.view === 'result' && S.letter && row.id === S.letter.id;
-  }
-  function wallRows() {
-    return W.rows.filter(row => !hiddenOnWall(row)).map(row => ({ ...row, own: own.has(row.id) }));
-  }
-  function matching() {
-    const rows = wallRows();
-    return W.now ? rows.filter(row => filterWord(row, FILTER_SLOT) === W.now) : rows;
-  }
-  function filteredTotal() {
-    if (!W.now) return W.total;
-    const value = W.counts?.slots?.[FILTER_SLOT?.id]?.[W.now];
-    if (Number.isSafeInteger(value)) return value;
-    return W.counts ? 0 : null;
-  }
-  async function fetchPage(limit) {
-    const result = await adapter.list({ cursor: W.cursor || undefined, limit });
-    if (!result?.ok || !Array.isArray(result.data?.items)) return false;
-    const known = new Set(W.rows.map(row => row.id));
-    for (const item of result.data.items) {
-      const row = rowFromLetter(item);
-      if (row && !known.has(row.id)) W.rows.push(row);
-    }
-    W.cursor = typeof result.data.nextCursor === 'string' ? result.data.nextCursor : null;
-    if (Number.isSafeInteger(result.data.publishedCount)) W.total = result.data.publishedCount;
-    return true;
-  }
-  async function ensureRows(target) {
-    let fetches = 0;
-    while (matching().length < target && W.cursor && fetches < 20) {
-      fetches += 1;
-      if (!(await fetchPage(W.now ? MAX_PAGE : PAGE_SIZE))) return false;
-    }
-    return true;
-  }
-  function loadWall() {
-    if (W.loading) return W.loading;
-    W.loading = (async () => {
-      W.failed = false;
-      W.rows = [];
-      W.cursor = null;
-      const [listed, counted] = await Promise.all([
-        fetchPage(PAGE_SIZE),
-        W.counts ? Promise.resolve(null) : adapter.counts(),
-      ]);
-      if (counted?.ok && counted.data) {
-        W.counts = counted.data;
-        if (S.published) takeCounts(counted.data);
-      }
-      W.failed = !listed;
-      W.loaded = listed;
-      if (listed && W.now) await ensureRows(W.shown);
-      W.loading = null;
-      if (S.view === 'result') renderSimilar();
-      renderWall();
-    })();
-    return W.loading;
-  }
-  function buildFilter() {
-    const host = byId('os-filter');
-    host.querySelectorAll('button').forEach(b => b.remove());
-    host.hidden = !FILTER_SLOT;
-    if (!FILTER_SLOT) return;
-    [null, ...wordsOfSlot(ED, FILTER_SLOT)].forEach(word => {
-      const id = word ? word.id : '';
-      const b = make(document, 'button', 'os-seg', word ? word.label : COPY.wallFilterAny);
-      b.type = 'button';
-      b.id = `os-now-${id || 'any'}`;
-      b.dataset.now = id;
-      b.setAttribute('aria-pressed', String(id === W.now));
-      b.addEventListener('click', async () => {
-        W.now = id;
-        W.shown = PAGE_SIZE;
-        host.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', String(other.dataset.now === W.now)));
-        renderWall();
-        if (!W.failed && W.loaded) {
-          await ensureRows(W.shown);
-          renderWall();
-        }
-      });
-      host.append(b);
+  function startOver() {
+    win.clearTimeout(S.holdTimer);
+    Object.assign(S, {
+      screen: 0, holding: false, holdTimer: null, answers: SLOTS.map(() => null), ending: '', error: '',
+      canRetry: false, blocked: false, published: false, letter: null, pending: null, sending: false,
     });
+    H.depth = 0;
+    ta.value = '';
+    setView(S.phase === 'closed' ? 'closed' : 'compose', false);
   }
-  function renderWall() {
-    const unavailable = byId('os-unavailable');
-    const list = byId('os-list');
-    const failed = W.failed || S.phase === 'paused' || S.phase === 'unknown' || BROKEN;
-    byId('os-retry').hidden = BROKEN;
-    unavailable.hidden = !failed;
-    byId('os-wall-panel').hidden = failed;
-    if (failed || !W.loaded) {
-      list.replaceChildren();
-      byId('os-empty').hidden = true;
-      byId('os-none').hidden = true;
-      byId('os-more-p').hidden = true;
-      byId('os-end').hidden = true;
-      byId('os-tally').replaceChildren();
-      return;
-    }
-    const view = matching();
-    const shown = view.slice(0, W.shown);
-    list.replaceChildren(...shown.map(row => sheetFor(row, (row.n ?? 0) % 4, true)));
-    const all = Number.isSafeInteger(W.total) ? W.total : wallRows().length;
-    const total = filteredTotal();
-    const count = Number.isSafeInteger(total) ? total : view.length;
-    const [before, after = ''] = String(COPY.wallTally).split('{shown}');
-    byId('os-tally').replaceChildren(fill(before, { total: formatCount(all) }), make(document, 'strong', '', formatCount(count)), fill(after, { total: formatCount(all) }));
-    const more = view.length > shown.length || (Boolean(W.cursor) && (total === null || shown.length < total));
-    const nothing = view.length === 0 && !more;
-    byId('os-none').hidden = !(nothing && !W.now);
-    byId('os-empty').hidden = !(nothing && W.now);
-    byId('os-more-p').hidden = !more;
-    byId('os-end').hidden = more || shown.length === 0;
-  }
-  byId('os-more').addEventListener('click', async () => {
-    const before = byId('os-list').children.length;
-    W.shown += PAGE_SIZE;
-    const button = byId('os-more');
-    button.setAttribute('aria-busy', 'true');
-    const ok = await ensureRows(W.shown);
-    button.removeAttribute('aria-busy');
-    if (!ok) W.failed = true;
-    renderWall();
-    const first = byId('os-list').children[before];
-    if (first) first.focus({ preventScroll: true });
-  });
-  byId('os-retry').addEventListener('click', async () => {
-    if (BROKEN) return;
-    if (S.phase === 'paused' || S.phase === 'unknown') {
-      const result = await adapter.pulseCounts();
-      const phase = pulsePhase(result);
-      if (phase && phase !== S.phase) {
-        W.loaded = false;
-        W.failed = false;
-        applyPhase(phase, result?.data?.closesAt || null);
-      }
-      return;
-    }
-    loadWall();
-  });
+  win.addEventListener('pageshow', event => { if (event.persisted && S.published) startOver(); });
 
   function setView(view, focusTop) {
     S.view = view;
-    const writable = S.phase === 'open' && !BROKEN;
     byId('v-compose').hidden = view !== 'compose';
-    byId('v-result').hidden = view !== 'result';
     byId('v-closed').hidden = view !== 'closed';
-    byId('v-wallhead').hidden = view !== 'wall' || S.published || !writable;
-    byId('os-wall').hidden = view === 'compose';
-    h1.textContent = view === 'result' ? COPY.result : ED.title;
     root.dataset.screen = view === 'compose' && S.screen > 0 ? 'flow' : 'start';
     if (view === 'compose') renderCompose();
-    if (view === 'result') renderResult();
-    if (view !== 'compose') {
-      if (!W.loaded && !W.loading) loadWall();
-      renderWall();
-    }
     if (focusTop) {
       win.scrollTo(0, Math.max(0, root.getBoundingClientRect().top + win.scrollY - 8));
       h1.focus({ preventScroll: true });
     }
   }
-  byId('os-read').addEventListener('click', () => setView('wall', true));
-  byId('os-write').addEventListener('click', event => {
-    if (S.phase !== 'open' || BROKEN) return;
-    begin(event);
-  });
 
   let closeWatch = null;
   function applyPhase(phase, closesAt) {
-    const before = S.phase;
-    S.phase = BROKEN && phase !== 'closed' ? 'unknown' : phase;
-    html.dataset.osState = S.phase;
+    if (closesAt) S.closesAt = closesAt;
+    const at = S.closesAt ? Date.parse(S.closesAt) : NaN;
+    const settled = phase === 'unknown' && Number.isFinite(at) && Date.now() >= at ? 'closed' : phase;
+    S.phase = BROKEN && settled !== 'closed' ? 'unknown' : settled;
+    html.dataset.d40State = S.phase;
     closeWatch?.stop();
     closeWatch = null;
-    if (closesAt) S.closesAt = closesAt;
     if (S.published) return;
     if (S.phase === 'closed') {
       if (S.view === 'compose' && S.screen > 0) {
@@ -634,30 +473,27 @@ export function mountLive(win = globalThis.window) {
       return;
     }
     if (S.phase === 'paused' || S.phase === 'unknown') {
-      setView('wall', false);
+      setView('compose', false);
       return;
     }
-    if (S.view === 'closed' || before === 'paused' || before === 'unknown') setView('compose', false);
-    else setView(S.view, false);
+    setView('compose', false);
     if (closesAt) {
       closeWatch = scheduleClose(closesAt, () => applyPhase('closed'),
         { setTimeout: (fn, ms) => win.setTimeout(fn, ms), clearTimeout: id => win.clearTimeout(id) });
     }
   }
 
-  buildFilter();
-  setView('compose', false);
+  setView(S.phase === 'closed' ? 'closed' : 'compose', false);
   if (BROKEN) applyPhase('unknown');
   const ready = adapter.pulseCounts().then(result => {
     const phase = pulsePhase(result);
     applyPhase(phase || 'unknown', result?.data?.closesAt || null);
-    if (win.location.hash === '#os-wall') {
-      if (S.phase === 'open') setView('wall', false);
-      byId('os-wall').scrollIntoView({ block: 'start' });
-    }
   });
   try { startSky(win); } catch { }
   return { ready };
 }
 
-mountLive();
+boot(() => {
+  const mounted = mountLive();
+  return mounted ? mounted.ready : null;
+});

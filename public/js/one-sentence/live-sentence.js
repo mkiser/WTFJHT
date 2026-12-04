@@ -1,6 +1,14 @@
-import { rowFromLetter } from './live-core.js';
-import { createAdapter, createDialog, createOwnStore, createPrinter, createSheets, readJson } from './live-ui.js';
-import { startSky } from './sky.js';
+import { startSky } from '../collect/base.js';
+import { boot, clearLoadFailure, releaseHold } from '../collect/kit.js';
+import {
+  rowFromLetter,
+  createAdapter,
+  createDialog,
+  createOwnStore,
+  createPrinter,
+  createSheets,
+  readJson,
+} from './live-shared.js';
 
 export function mountSentence(win = globalThis.window) {
   const document = win.document;
@@ -13,7 +21,11 @@ export function mountSentence(win = globalThis.window) {
   const own = createOwnStore(win, ED.edition);
   const printer = createPrinter({ window: win, document, edition: ED });
   const dialog = createDialog({ document, edition: ED });
-  const sheetFor = createSheets({ document, template: byId('os-tpl-sheet'), edition: ED, onShare: (row, trigger) => dialog.open(row, trigger), printer });
+  const finePointer = win.matchMedia('(hover: hover) and (pointer: fine)');
+  const sheetFor = createSheets({
+    document, template: byId('os-tpl-sheet'), edition: ED, onShare: (row, trigger) => dialog.open(row, trigger), printer,
+    printable: row => Boolean(row.own) && finePointer.matches,
+  });
   const id = new URLSearchParams(win.location.search).get('id') || '';
   const show = name => {
     for (const block of root.querySelectorAll('[data-os-block]')) block.hidden = block.dataset.osBlock !== name;
@@ -25,6 +37,7 @@ export function mountSentence(win = globalThis.window) {
       return;
     }
     const result = await adapter.get(id);
+    clearLoadFailure(win);
     if (result?.ok) {
       const row = rowFromLetter(result.data?.letter);
       if (row) {
@@ -40,7 +53,10 @@ export function mountSentence(win = globalThis.window) {
   }
   byId('os-retry').addEventListener('click', load);
   try { startSky(win); } catch { }
-  return { ready: load() };
+  return { ready: load().finally(() => releaseHold(document)) };
 }
 
-mountSentence();
+boot(() => {
+  const mounted = mountSentence();
+  return mounted ? mounted.ready : null;
+});

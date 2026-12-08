@@ -1,6 +1,12 @@
 ---
 title: Day 2148
 date: 2026-12-07 16:20:59 -08:00
+tags:
+- "china"
+- "foreign-policy"
+- "government-shutdown"
+- "justice-department"
+- "tech-policy"
 description: '"He is lying."'
 image: "/uploads/day2148trump-919117.jpg"
 todayInOneSentence: Nvidia's top lawyer contradicted CEO Jensen Huang's testimony

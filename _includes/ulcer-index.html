@@ -1,0 +1,575 @@
+<link rel="stylesheet" href="/public/ulcer/assets/index-bYirqeTL.css">
+{% assign ulcer_data_url = site.data.ulcer.data_url | default: "" | strip %}{% if ulcer_data_url != "" %}{% assign ulcer_url_tail = ulcer_data_url | slice: -1 %}{% unless ulcer_url_tail == "/" %}{% assign ulcer_data_url = ulcer_data_url | append: "/" %}{% endunless %}<script>window.ULCER_ANALYSIS_URL = {{ ulcer_data_url | append: "analysis.json" | jsonify }};</script>{% endif %}
+<div class="ulcer-dashboard"{% if ulcer_data_url != "" %} data-ulcer-release="{{ site.data.ulcer.release | escape }}"{% endif %}>{% raw %}
+    <div class="standalone-host">
+
+    <div
+      id="dashboard-shell"
+      class="dashboard-shell ulcer-widget"
+      aria-labelledby="dashboard-shell-title"
+      data-dashboard-state="loading"
+      aria-busy="false">
+    <p id="dashboard-shell-title" class="visually-hidden">
+      WTFJHT News Ulcer Index dashboard
+    </p>
+    <p id="dashboard-static-reading" class="dashboard-note dashboard-static-reading">
+      {% endraw %}{% if ulcer_data_url != "" and site.data.ulcer.editions[site.data.ulcer.as_of] %}Latest reading: {{ site.data.ulcer.editions[site.data.ulcer.as_of].u }} out of 100 (as of {{ site.data.ulcer.as_of }}). The charts did not load.{% else %}Latest reading: 47 out of 100 (as of 2026-12-03). The charts did not load.{% endif %}{% raw %}
+    </p>
+    
+    <noscript>
+      <style>
+        #dashboard-static-reading { display: block !important; }
+        #dashboard-loading-note, #chart-tools, .module-skeleton { display: none !important; }
+      </style>
+    </noscript>
+
+    <section
+      id="hero-stats"
+      class="hero-block hero-stats story-section story-section--hero"
+      aria-labelledby="hero-stats-title"
+      data-panel-state="loading">
+      <div class="module-skeleton module-skeleton--stats" aria-hidden="true">
+        <span class="module-skeleton__line module-skeleton__line--narrow"></span>
+        <span class="module-skeleton__line module-skeleton__line--wide"></span>
+        <span class="module-skeleton__line"></span>
+      </div>
+    </section>
+
+    <article
+      id="historical-twins"
+      class="lens-card historical-twins-card"
+      aria-labelledby="historical-twins-title"
+      data-panel-state="loading">
+      <div class="module-skeleton module-skeleton--lens" aria-hidden="true">
+        <span class="module-skeleton__line module-skeleton__line--narrow"></span>
+        <span class="module-skeleton__line module-skeleton__line--wide"></span>
+        <span class="module-skeleton__line"></span>
+      </div>
+    </article>
+
+    <section id="todays-reading" class="story-section story-section--todays-reading" aria-labelledby="todays-reading-title"></section>
+
+    <section
+      class="story-section story-section--chapter-lately"
+      aria-labelledby="companion-lenses-title">
+      <div class="story-divider">
+        <p class="story-divider__index" aria-hidden="true">02</p>
+        <div class="story-divider__text">
+          <p class="story-divider__eyebrow">What changed lately</p>
+          <h2 id="companion-lenses-title" class="story-divider__title">Is the news climate rising, holding, or easing?</h2>
+          <p class="story-divider__dek">How the last 30 editions compare with the last 90: above zero, the news climate is running hotter than its recent average.</p>
+        </div>
+      </div>
+
+      <div class="lens-row" aria-label="Companion lenses">
+        <article
+          id="lens-momentum"
+          class="lens-card lens-card--primary"
+          aria-labelledby="lens-momentum-title"
+          data-panel-state="loading">
+          <div class="module-skeleton module-skeleton--lens" aria-hidden="true">
+            <span class="module-skeleton__line module-skeleton__line--narrow"></span>
+            <span class="module-skeleton__line module-skeleton__line--wide"></span>
+            <span class="module-skeleton__line"></span>
+          </div>
+        </article>
+
+        <article
+          id="lens-whiplash"
+          class="lens-card lens-card--secondary"
+          aria-labelledby="lens-whiplash-title"
+          data-panel-state="loading">
+          <div class="module-skeleton module-skeleton--lens" aria-hidden="true">
+            <span class="module-skeleton__line module-skeleton__line--narrow"></span>
+            <span class="module-skeleton__line module-skeleton__line--wide"></span>
+            <span class="module-skeleton__line"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section
+      class="story-section story-section--chapter-context chart-panel chart-panel--primary"
+      aria-labelledby="hero-chart-title">
+      <div class="chart-panel__header">
+        <div class="chart-panel__intro">
+          <p class="chart-panel__kicker">In context</p>
+          <h2 id="hero-chart-title" class="chart-panel__title">Where does this fit historically?</h2>
+          <p class="chart-panel__dek">The chart opens on the last 90 editions. Select any edition to see its scores and what drove them.</p>
+        </div>
+      </div>
+
+      <div id="chart-reader-hint" class="chart-reader-hint reader-affordance__hint" role="note" hidden data-state="hidden">
+        <p class="chart-reader-hint__text">
+          Hover to preview. Click or tap to expand.
+        </p>
+        <button
+          id="chart-reader-hint-dismiss"
+          type="button"
+          class="chart-reader-hint__dismiss"
+          aria-label="Dismiss chart interaction hint">
+          ×
+        </button>
+      </div>
+
+      <div id="chart-tools" class="chart-panel__toolbar chart-panel__toolbar--primary" aria-label="Chart tools">
+        <div id="calendar-controls" class="control-card control-card--quiet control-card--range" aria-label="Edition range presets">
+          <p class="control-card__label">Range</p>
+          <div class="chip-row range-segmented-control" role="radiogroup" aria-label="Edition range presets">
+            <button type="button" role="radio" class="chip-button is-active" data-preset="last90" aria-checked="true" aria-label="Last 90 editions">90<span class="chip-button__unit"> editions</span></button>
+            <button type="button" role="radio" class="chip-button" data-preset="last1m" aria-checked="false" aria-label="1 month">1M</button>
+            <button type="button" role="radio" class="chip-button" data-preset="last6m" aria-checked="false" aria-label="6 months">6M</button>
+            <button type="button" role="radio" class="chip-button" data-preset="last1y" aria-checked="false" aria-label="1 year">1Y</button>
+            <button type="button" role="radio" class="chip-button" data-preset="all" aria-checked="false" aria-label="All editions">All-time</button>
+          </div>
+          <p id="range-presets-summary-meta" class="control-card__hint">
+            Loading archive window…
+          </p>
+        </div>
+
+        <div id="lines-controls" class="control-card control-card--quiet control-card--lines" aria-label="Visible lines">
+          <p class="control-card__label">Lines</p>
+          <div class="chip-row" role="group" aria-label="Toggle chart lines">
+            <button type="button" class="chip-button is-active" data-series-toggle="ulcer" aria-pressed="true">Ulcer Index</button>
+            <button type="button" class="chip-button is-active" data-series-toggle="stress" aria-pressed="true">Daily News Stress</button>
+          </div>
+          <p id="daily-stress-toggle-hint" class="control-card__hint">Toggle either line on or off.</p>
+        </div>
+
+        <div id="date-jump-controls" class="control-card control-card--quiet" role="group" aria-labelledby="date-jump-label">
+          <p id="date-jump-label" class="control-card__label">Go to an edition</p>
+          <input id="date-jump-input" type="date" aria-label="Edition date">
+          <button id="date-jump-go" type="button" class="chip-button">Go</button>
+          <p id="date-jump-status" class="control-card__hint" aria-live="polite"></p>
+        </div>
+
+        <details class="chart-advanced">
+        <summary class="chart-advanced__summary">More controls — compare eras, drivers, smoothing &amp; bands</summary>
+        <div
+          id="compare-inline-controls"
+          class="control-card control-card--quiet control-card--compare"
+          aria-label="Compare term overlay">
+          <p class="control-card__label">Compare</p>
+          <div class="chip-row" role="radiogroup" aria-label="Compare term overlay">
+            <button type="button" role="radio" class="chip-button is-active" data-reference-term="none" aria-checked="true">
+              None
+            </button>
+            <button type="button" role="radio" class="chip-button" data-reference-term="trump1" aria-checked="false">
+              Trump 1
+            </button>
+            <button type="button" role="radio" class="chip-button" data-reference-term="biden" aria-checked="false">
+              Biden
+            </button>
+            <button type="button" role="radio" class="chip-button" data-reference-term="trump2" aria-checked="false">
+              Trump 2
+            </button>
+          </div>
+          <p class="control-card__hint">Overlay a matching days-into-term window.</p>
+          <p id="compare-disabled-hint" aria-live="polite" hidden></p>
+        </div>
+
+        <div
+          id="overlay-controls"
+          class="control-card control-card--quiet control-card--overlay"
+          aria-label="Driver overlays">
+          <p class="control-card__label">Drivers</p>
+          <div class="chip-row" role="group" aria-label="Driver overlays">
+            <button type="button" class="chip-button" data-overlay="magnitude" aria-pressed="false">
+              Scale
+            </button>
+            <button
+              type="button"
+              class="chip-button"
+              data-overlay="negative_valence"
+              aria-pressed="false">
+              Harm
+            </button>
+            <button
+              type="button"
+              class="chip-button"
+              data-overlay="consequence_uncertainty"
+              aria-pressed="false">
+              Uncertainty
+            </button>
+            <button
+              type="button"
+              class="chip-button"
+              data-overlay="cognitive_load"
+              aria-pressed="false">
+              Complexity
+            </button>
+          </div>
+          <p class="control-card__hint">Drivers (smoothed) decompose the Ulcer Index.</p>
+        </div>
+
+        <div
+          id="trend-controls"
+          class="control-card control-card--quiet control-card--trend"
+          aria-label="Smoothing and bands">
+          <p class="control-card__label">Smoothing &amp; bands</p>
+          <div class="chip-row" role="group" aria-label="Chart focus overlays">
+            <button
+              type="button"
+              class="chip-button"
+              data-ulcer-lens-toggle
+              aria-pressed="false"
+              title="Show the draggable 30-edition Ulcer lens">
+              Ulcer lens
+            </button>
+          </div>
+          <div class="chip-row chip-row--labeled" role="radiogroup" aria-label="Daily News Stress moving average">
+            <span class="chip-row__label" aria-hidden="true">SMA</span>
+            <button type="button" role="radio" class="chip-button is-active" data-sma="off" aria-checked="true">Off</button>
+            <button type="button" role="radio" class="chip-button" data-sma="30" aria-checked="false">30</button>
+            <button type="button" role="radio" class="chip-button" data-sma="90" aria-checked="false">90</button>
+            <button type="button" role="radio" class="chip-button" data-sma="both" aria-checked="false">Both</button>
+          </div>
+          <div class="chip-row chip-row--labeled" role="radiogroup" aria-label="Daily News Stress volatility band">
+            <span class="chip-row__label" aria-hidden="true">Band</span>
+            <button type="button" role="radio" class="chip-button is-active" data-band="0" aria-checked="true">Off</button>
+            <button type="button" role="radio" class="chip-button" data-band="1" aria-checked="false">±1σ</button>
+            <button type="button" role="radio" class="chip-button" data-band="2" aria-checked="false">±2σ</button>
+          </div>
+          <div id="trend-summary" class="control-card__hint trend-summary" hidden></div>
+        </div>
+
+        
+        <div id="share-controls" class="control-card control-card--quiet control-card--share">
+          <button id="date-jump-copy" type="button" class="chip-button" aria-describedby="date-jump-status">Copy link</button>
+        </div>
+        </details>
+      </div>
+
+      <p
+        id="dashboard-loading-note"
+        class="dashboard-note"
+        role="status"
+        aria-live="polite">
+        Loading the archive…
+        <br>
+        If this message stays on screen, the dashboard could not finish loading.
+      </p>
+      
+      <div id="chart-status-banner" class="status-banner visually-hidden" role="status" hidden></div>
+
+      <div class="chart-panel__main">
+        <div class="chart-panel__visuals">
+          <div
+            id="hero-chart-region"
+            class="hero-chart-region"
+            tabindex="0"
+            role="application"
+            aria-roledescription="interactive chart"
+            aria-labelledby="hero-chart-title"
+            aria-describedby="chart-keyboard-hint"
+            data-panel-state="loading">
+            <div id="hero-chart" class="hero-chart">
+              <div class="module-skeleton module-skeleton--hero" aria-hidden="true">
+                <span class="module-skeleton__line module-skeleton__line--wide"></span>
+                <span class="module-skeleton__line"></span>
+                <span class="module-skeleton__line module-skeleton__line--narrow"></span>
+              </div>
+            </div>
+            <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+            <p id="chart-keyboard-hint" class="visually-hidden"></p>
+          </div>
+          <div
+            id="chart-live-region"
+            class="visually-hidden"
+            aria-live="polite"
+            aria-atomic="true"></div>
+
+          <div id="range-navigator" class="range-navigator" data-panel-state="loading">
+            <div class="module-skeleton module-skeleton--navigator" aria-hidden="true"></div>
+          </div>
+          <p class="range-navigator__hint reader-affordance__hint">
+            Drag the mini-chart to refine the custom window.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="story-section story-section--appendix" aria-labelledby="archive-section-title">
+      <div class="story-divider story-divider--appendix">
+        <p class="story-divider__index" aria-hidden="true">05</p>
+        <div class="story-divider__text">
+          <p class="story-divider__eyebrow">Archive</p>
+          <h2 id="archive-section-title" class="story-divider__title">The full record</h2>
+          <p class="story-divider__dek">Every scored edition since 2017, with its Daily News Stress, Ulcer Index and drivers. Sort it yourself.</p>
+        </div>
+      </div>
+
+      <article
+        id="archive-high-water"
+        class="lens-card archive-high-water-card"
+        aria-labelledby="archive-high-water-title"
+        data-panel-state="loading">
+        <div class="module-skeleton module-skeleton--lens" aria-hidden="true">
+          <span class="module-skeleton__line module-skeleton__line--narrow"></span>
+          <span class="module-skeleton__line module-skeleton__line--wide"></span>
+          <span class="module-skeleton__line"></span>
+        </div>
+      </article>
+
+      <section
+        id="archive-section"
+        class="support-panel heatmap-section"
+        aria-labelledby="heatmap-title"
+        data-panel-state="loading">
+        <details class="archive-disclosure">
+          <summary class="archive-disclosure__summary">
+            <div class="section-heading section-heading--compact">
+              <p class="section-heading__eyebrow">Sortable archive</p>
+              <h3 id="heatmap-title" class="section-heading__title">Full Archive Table</h3>
+              <p id="archive-disclosure-preview" class="archive-disclosure__preview"></p>
+            </div>
+          </summary>
+          <p class="archive-disclosure__copy">
+            Open the raw archive when you want to sort the record yourself without interrupting the main read.
+          </p>
+          <div class="heatmap-table-frame">
+            <div id="heatmap-table" class="heatmap-table-shell">
+              <div class="module-skeleton module-skeleton--table" aria-hidden="true">
+                <span class="module-skeleton__line module-skeleton__line--wide"></span>
+                <span class="module-skeleton__line module-skeleton__line--wide"></span>
+                <span class="module-skeleton__line"></span>
+                <span class="module-skeleton__line module-skeleton__line--narrow"></span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+    </section>
+
+      <section
+        id="ulcer-methodology"
+        class="ulcer-widget__footer footer-card methodology-card"
+        aria-labelledby="ulcer-methodology-title">
+        <details class="archive-disclosure methodology-disclosure">
+          <summary class="archive-disclosure__summary methodology-disclosure__summary">
+            <div class="section-heading section-heading--compact methodology-disclosure__heading">
+              <p class="footer-card__eyebrow">Methodology</p>
+              <h2 id="ulcer-methodology-title" class="footer-card__title">
+                How the WTFJHT News Ulcer Index works — scoring, sources, and limits
+              </h2>
+            </div>
+          </summary>
+          <article id="ulcer-methodology-body" class="methodology-article" aria-labelledby="ulcer-methodology-title">
+
+            <section aria-labelledby="methodology-what-this-is">
+              <h3 id="methodology-what-this-is">What this is</h3>
+              <p>
+                The WTFJHT News Ulcer Index measures how heavy the news was, as WTFJHT covered it. An AI model scores every edition against a written rubric, and the index tracks how far the last 30 editions ran above the archive’s calmest stretch. It measures the coverage. It doesn’t measure your stress, or how bad the world actually is.
+              </p>
+              <p>
+                Every day since January 2017, <em>What The Fuck Just Happened Today?</em> has published one edition summarizing the day’s national politics. That archive — more than 2,000 editions — is the raw material. We read each edition with a consistent scoring process and turn it into numbers, so that “this week feels relentless” or “things have calmed down” becomes something you can actually see, compare, and check against history instead of just feel.
+              </p>
+              <p>
+                Two numbers come out of this, and they answer two different questions. Keeping them straight is the key to reading everything else on the page.
+              </p>
+            </section>
+
+            <section aria-labelledby="methodology-two-numbers">
+              <h3 id="methodology-two-numbers">Two numbers: daily news stress and the news climate</h3>
+              <p>
+                <strong>Daily News Stress is the weather.</strong> It describes a single edition — one day. It is high when that particular day’s news was large, harmful, uncertain, and complicated; it is low on a quiet day. Like weather, it jumps around a lot from one day to the next.
+              </p>
+              <p>
+                <strong>The Ulcer Index is the news climate.</strong> It does not care about any single day. It describes the <em>stretch</em> you are living through — roughly the last month of editions — and specifically how far, and how persistently, the <span data-method-copy="chart_metric_stress"></span> has run above what counts as normal. Like climate, it moves slowly. A single alarming day barely budges it. A long, grinding run of alarming days drives it up and keeps it up.
+              </p>
+              <p>
+                This distinction matters because the two can disagree. <strong>January 6, 2021 produced the single highest Daily News Stress reading in the archive</strong>, but not the highest Ulcer Index. The news climate around it ran hot too, and it peaked two weeks later. <strong>The highest Ulcer Index reading belongs to the spring of 2020</strong>, when the heavy days came in an unbroken run for weeks. Spring 2026 is the next-highest stretch. A bad day is weather. A bad season is climate.
+              </p>
+            </section>
+
+            <section aria-labelledby="methodology-step-one">
+              <h3 id="methodology-step-one">Step 1 — Four things we measure about every edition</h3>
+              <p>
+                There’s no single “badness” score. Claude Opus 5.5, an AI model made by Anthropic, reads each edition against a written rubric and scores it on four separate dimensions. One model and one version of the rubric scored the whole archive, so every edition was scored the same way. Each dimension borrows an idea from published research, and each carries a fixed weight in the daily score. Here’s what each one measures.
+              </p>
+
+              <div class="methodology-dimensions" aria-label="Four measured dimensions">
+                <section class="methodology-dimension methodology-dimension--scale" aria-labelledby="methodology-scale">
+                  <h4 id="methodology-scale">Scale — how big the day’s events were</h4>
+                  <p>
+                    The model scores the biggest event in the edition, as the edition covered it, from routine business to a national crisis.
+                  </p>
+                  <p>
+                    This dimension carries the <strong>largest weight</strong> in the daily score, because the size of events is the most fundamental input — it is hard to call a day “bad” if very little of consequence actually occurred. The research roots are in long-standing work on what makes an event newsworthy in the first place (the scale, reach, and consequence of what happened).
+                  </p>
+                </section>
+
+                <section class="methodology-dimension methodology-dimension--harm" aria-labelledby="methodology-harm">
+                  <h4 id="methodology-harm">Harm — how damaging the day’s events were</h4>
+                  <p>
+                    Scale measures <em>how big</em>; Harm measures <em>how bad in direction</em>. A large event can be good news or bad news; this dimension captures the bad. Importantly, it is framed around harm to civic and democratic institutions and to people — not around partisan winning or losing. A day that damages institutions, endangers people, or erodes norms scores high on Harm.
+                  </p>
+                  <p>
+                    One deliberate design choice is worth stating plainly: <strong>we only count the harmful side.</strong> A genuinely good civic day — a peaceful transfer of power, a major reform, a crisis resolved — does not produce a <em>negative</em> <span data-method-copy="chart_metric_stress"></span> score that cancels out earlier bad days. It simply contributes nothing to Harm. This is a known limitation, discussed in the limits section below: the index can register that things got worse, but in its current form it does not register relief or repair. It reflects published findings that negative news weighs on people more heavily than positive news of the same size.
+                  </p>
+                </section>
+
+                <section class="methodology-dimension methodology-dimension--uncertainty" aria-labelledby="methodology-uncertainty">
+                  <h4 id="methodology-uncertainty">Uncertainty — how unknowable the consequences were</h4>
+                  <p>
+                    This is separate from how big or how bad an event was. It measures how <em>unresolved</em> the day felt: are we waiting to find out what a ruling means, whether a threat is real, how a crisis will unfold? Not knowing what comes next is stressful on its own, independent of the eventual outcome. A dramatic but fully-resolved event can score low here; a smaller event whose consequences are genuinely up in the air can score high. The research basis is work on how policy and economic <em>uncertainty</em> — not just bad outcomes, but the inability to predict outcomes — affects behavior and well-being.
+                  </p>
+                </section>
+
+                <section class="methodology-dimension methodology-dimension--complexity" aria-labelledby="methodology-complexity">
+                  <h4 id="methodology-complexity">Complexity — how much you had to keep track of</h4>
+                  <p>
+                    This measures the cognitive burden of the day: a day with one clear story is simple to follow; a day with a dozen interlocking developments, each requiring background to understand, is exhausting even if no single piece is enormous. It captures the “I can’t keep up with all of this” feeling. It carries the smallest of the four weights, because it shapes how a day <em>feels to follow</em> more than how consequential it actually was. The research basis is cognitive load theory — the well-documented limit on how much new, interconnected information a person can absorb at once.
+                  </p>
+                </section>
+              </div>
+            </section>
+
+            <section aria-labelledby="methodology-step-two">
+              <h3 id="methodology-step-two" data-method-copy="method_step_two_title"></h3>
+              <p>
+                
+                Once an edition has its four ratings, we combine them into a single <strong>Daily News Stress</strong> score on a 0‑to‑100 scale. The combination is a fixed weighted blend: by design Scale carries the highest weight, Harm and Uncertainty count equally and slightly less, and Complexity the least. In practice Harm is the most variable dimension from day to day, so it drives more of the movement in the score than its weight alone suggests. The exact weights never change from day to day, and — this is important — <strong>a day’s <span data-method-copy="chart_metric_stress"></span> score depends only on that day.</strong> We do not adjust it based on how other days scored. That keeps a “70” in 2017 directly comparable to a “70” in 2026; the scale means the same thing in every era.
+              </p>
+            </section>
+
+            <section aria-labelledby="methodology-step-three">
+              <h3 id="methodology-step-three">Step 3 — The Ulcer Index</h3>
+              <p>The Ulcer Index is built <em>from</em> the <span data-method-copy="chart_metric_stress"></span> scores, in three moves.</p>
+              <p>
+                <strong>First, find the calmest stretch.</strong> Every run of 30 consecutive editions is a candidate, and the run with the lowest average Daily News Stress becomes the calm baseline. Its average is the floor everything else is measured against. Each release recomputes it, so it can move.
+              </p>
+              
+              <p>
+                <strong>Second, for each day we look only at how far <span data-method-copy="chart_metric_stress"></span> rose <em>above</em> that normal floor.</strong> A day at or below normal contributes nothing. A day well above normal contributes a lot. Days <em>below</em> the floor do not earn “credit” that offsets bad days — the Ulcer Index is a measure of accumulated strain, not a running balance.
+              </p>
+              <p>
+                <strong>Third, we turn the last 30 editions into one reading.</strong> We square each edition’s above-normal amount, average the 30 squares, and take the square root. Squaring makes big days count more than their size: a day 30 points above normal counts nine times as much as a day 10 points above, not three times. Averaging gives the index its memory: each edition’s squared above-normal amount is divided by 30 in that average, and drops out after 30 editions. The square root puts the result back on the Daily News Stress scale. So size and persistence both count. One extreme day can lift a reading as far as six weeks of moderately bad ones, and a long run of very bad days lifts it furthest.
+              </p>
+              <p>Here’s one window. Say the calm baseline is 45, and the last 30 editions include 20 at or below 45, eight at 55 and two at 75. The 20 count zero. Each of the eight is 10 points above normal and squares to 100; each of the two is 30 above and squares to 900. The squares add up to 2,600. Spread across 30 editions that’s about 86.7, and its square root is about 9.3. The two heaviest days hold 69% of the window: that’s the squaring. Three more windows show the trade. Thirty editions at 46 read 1, because none of them sits far above normal. Thirty at 55 read 10. One edition at 100 among 29 at or below 45 reads 10 too. On this release’s scale those four windows display as <span id="methodology-worked-mixed">—</span>, <span id="methodology-worked-steady-low">—</span>, <span id="methodology-worked-steady">—</span> and <span id="methodology-worked-spike">—</span>.</p>
+              <p>
+                The name is borrowed on purpose. In finance, the “Ulcer Index” measures not just how far an investment has fallen from its peak, but how <em>long</em> it stays down — how much sustained discomfort an investor endures (hence the name: how much it would upset your stomach). We adapted the same idea to the news: not just how bad a day was, but how long the badness persists above normal.
+              </p>
+            </section>
+
+            <section aria-labelledby="methodology-one-hundred">
+              <h3 id="methodology-one-hundred" data-method-copy="method_one_hundred_title"></h3>
+              
+              <p>
+                Daily News Stress and the Ulcer Index both run from 0 to 100, but the two scales mean different things. A Daily News Stress of 70 is a score for one edition. An Ulcer Index of 70 means the 30 editions behind it reached 70% of the archive’s highest reading. <strong>100 is the highest Ulcer Index reading in this release</strong>, not a medical threshold.
+              </p>
+              <p>
+                The scale moves when the archive does. If a later stretch runs higher, <em>it</em> becomes the new 100 and every other reading shrinks beneath it. Re-scored editions and a new calm baseline can also change past readings, and the zone boundaries shift because they’re shares of the whole archive. So a number you saw last month can read differently today with nothing about that month changed: the yardstick moved. The as-of date tells you which release you’re reading.
+              </p>
+            </section>
+
+            <section aria-labelledby="methodology-zones">
+              <h3 id="methodology-zones">How the zones are set</h3>
+              <p>The zone names say where a reading falls among every reading in the archive that has a full 30 editions behind it. They’re shares of the archive, not clinical grades. Calm is the lowest quarter of readings, Mild the next quarter and Elevated the quarter above that. High covers the next 15%, Severe the next 7% and Extreme the top 3%. The boundaries move with each release, because the archive they divide changes.</p>
+            </section>
+
+            <section aria-labelledby="methodology-twins">
+              <h3 id="methodology-twins">How twins are matched</h3>
+              <p>A twin is an earlier edition that ended within a few points of the latest Ulcer reading and got there the same way: its last 31 Ulcer readings ran closest to the latest edition’s last 31, reading by reading. A twin is more than 45 editions from the latest edition and has all 30 editions after it on record, and the three shown are at least 30 editions apart. To test them, the page adds random noise the size of a normal re-scoring difference (1.45 points) to every Ulcer reading, 200 times, and checks whether the same three stretches keep coming back; if they don’t, the caption says the matches are loose. Each line runs from 30 editions before a match to 30 editions after it, so it shows what happened next. It is a record of the past, not a forecast.</p>
+            </section>
+
+            <section aria-labelledby="methodology-reference-values">
+              <h3 id="methodology-reference-values">Three reference values, three meanings</h3>
+              <p>The <strong>calm baseline</strong> is the average Daily News Stress of the archive’s calmest 30‑edition stretch, and the Ulcer Index measures how far editions ran above it. The <strong>archive median</strong> <span id="methodology-archive-median-note" data-method-copy="method_reference_archive_median"></span> The <strong>90‑edition average</strong> is the zero line on the pace chart: the Ulcer Index averaged over the last 90 editions.</p>
+            </section>
+
+            <section class="methodology-info-card" aria-labelledby="methodology-number-changes">
+              <h3 id="methodology-number-changes">Why a number can change</h3>
+              <p>A re-scored edition changes its own Daily News Stress and every 30‑edition reading it belongs to.</p>
+              <p>A new calm baseline changes how far every edition sits above it, so past readings move too.</p>
+              <p>A new archive high resets the scale: earlier displayed readings shrink even though their raw scores didn’t change.</p>
+              <div class="chip-row">
+                <button id="methodology-new-high-toggle" class="chip-button" type="button" aria-pressed="false" aria-controls="methodology-new-high-result">Show what a new high would do</button>
+              </div>
+              <p id="methodology-new-high-result" aria-live="polite" hidden>If a later stretch ran <span id="methodology-new-high-percent">—</span> higher than this archive high, the latest reading of <span id="methodology-current-reading">—</span> would display as <span id="methodology-revised-reading">—</span>, with nothing about the latest editions changed.</p>
+            </section>
+
+            <section class="methodology-info-card" aria-labelledby="methodology-certainty">
+              <h3 id="methodology-certainty">How sure is this number?</h3>
+              <p>On Oct 7, 2026, the model that scored this release scored the same 60 editions twice, with the same rubric. Daily News Stress differed by 1.45 points on average between the two passes, and the passes agreed at 0.985 on a 0‑to‑1 agreement scale (ICC), where 1 means identical. One setting was labeled differently: the test allowed the model to reason before answering, and the release didn’t. The model never used it in the test.</p>
+              <p>That test measured single editions. Its largest difference, about <span id="methodology-repeat-max">—</span> points on one edition, would move the latest Ulcer reading by about <span id="methodology-repeat-latest">—</span> point if only that edition changed, and a reading from a quiet stretch by up to <span id="methodology-repeat-quiet">—</span>. A full re-score changes all 30 editions in a window at once, and nobody has measured how far that moves a reading.</p>
+              <p>All four drivers repeated closely. Scale and Uncertainty agreed least between the two passes, both at 0.972 on the same scale.</p>
+              <p>Spring 2020 holds the archive high in this release. The next-highest stretch, spring 2026, sits well below it, so the page names no tie. It doesn’t call 2020 a record either: one model’s scores are the only measurement so far.</p>
+              <p id="methodology-human-check"></p>
+            </section>
+
+            <section class="methodology-info-card" aria-labelledby="methodology-release">
+              <h3 id="methodology-release">This release</h3>
+              <dl class="methodology-facts">
+                <div><dt>Release</dt><dd id="methodology-release-id">—</dd></div>
+                <div><dt>Scored through</dt><dd id="methodology-as-of">—</dd></div>
+                <div><dt data-method-copy="method_baseline_label"></dt><dd id="methodology-b-value">—</dd></div>
+                <div><dt>Calm stretch</dt><dd id="methodology-b-window">—</dd></div>
+                <div><dt>Method version</dt><dd id="methodology-version">—</dd></div>
+                <div><dt>Editions scored</dt><dd id="methodology-edition-count">—</dd></div>
+              </dl>
+            </section>
+
+            <section aria-labelledby="methodology-dashboard">
+              <h3 id="methodology-dashboard">How to read the dashboard</h3>
+              <ul>
+                <li><strong>The headline reading</strong> shows the latest Ulcer Index on a dial, with its zone and the as-of date. The Daily News Stress reading below it covers the latest edition alone.</li>
+                <li><strong>Historical twins</strong> are earlier editions at a similar Ulcer level, each with the 30 editions before it and the 30 after it. <strong>What changed lately</strong> tracks the climate’s recent pace, and the stress-and-volatility chart shows the character of the latest days.</li>
+                <li><strong>In context</strong> is the full archive chart. It opens on the last 90 editions; you can change the range, compare eras and select any edition to see its scores.</li>
+                <li><strong>The long view</strong> and the <strong>archive table</strong> show the full record two ways: as charts across the decade, and as sortable rows, one year at a time.</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="methodology-limits">
+              <h3 id="methodology-limits">Honest limits</h3>
+              <p>We would rather you trust this less and understand it more, so here is what it is <em>not</em>.</p>
+              <p>An AI model did the scoring: Claude Opus 5.5 applied one written rubric to every edition. I chose the rubric, the four dimensions and their weights, and the math that turns scores into the index. I used AI because no one person can score more than 2,000 editions the same way twice. A new model or a new rubric means re-scoring the whole archive, never mixing old scores with new ones.</p>
+              
+              <ul>
+                <li><strong>One AI model scored everything, not a panel of people.</strong> It sees only the edition’s text, without its links, but it can still recognize the era from the news itself. It can misjudge an edition the way any single reader can, and its judgments carry whatever its training taught it.</li>
+                <li id="methodology-limits-human"></li>
+                <li><strong>It currently measures harm, not relief.</strong> As described under Harm, a genuinely good civic day does not pull the score down. The index can tell you things got worse; in its present form it cannot fully tell you they got better. A relief/repair dimension is a known next step.</li>
+                <li><strong>It is not a partisan scorecard.</strong> The Harm dimension is framed around damage to institutions, norms, and people — not around which party gained or lost. A day can be politically good for one side and still score as a high-harm day for the country, and vice versa.</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="methodology-research">
+              <h3 id="methodology-research">The research behind the four dimensions</h3>
+              <p>
+                Each of the four dimensions is adapted from an established body of research. We are not claiming these studies endorse our index — we are saying our four dimensions are grounded in well-documented findings about why news affects people. The primary sources:
+              </p>
+              <ul class="methodology-citations">
+                <li><strong>Scale</strong> — Galtung, J., &amp; Ruge, M. H. (1965). <cite>The Structure of Foreign News.</cite> Journal of Peace Research, 2(1), 64–91. (Foundational work on what makes an event newsworthy: scale, reach, and consequence.)</li>
+                
+                <li><strong>Harm</strong> — the asymmetry (negative weighs more than positive) is grounded in Baumeister, R. F., Bratslavsky, E., Finkenauer, C., &amp; Vohs, K. D. (2001). <cite>Bad Is Stronger Than Good.</cite> Review of General Psychology, 5(4), 323–370; and Rozin, P., &amp; Royzman, E. B. (2001). <cite>Negativity Bias, Negativity Dominance, and Contagion.</cite> Personality and Social Psychology Review, 5(4), 296–320. News-specific evidence: Soroka, S., &amp; McAdams, S. (2015). <cite>News, Politics, and Negativity.</cite> Political Communication, 32(1), 1–22. (Note: our index counts only the harmful side — a deliberate downside-only product choice, stronger than the ~2:1 asymmetry the research documents.)</li>
+                <li><strong>Uncertainty</strong> — Baker, S. R., Bloom, N., &amp; Davis, S. J. (2016). <cite>Measuring Economic Policy Uncertainty.</cite> The Quarterly Journal of Economics, 131(4), 1593–1636. (The basis for treating unresolved, unpredictable situations as stressful in their own right.)</li>
+                <li><strong>Complexity</strong> — Sweller, J. (1988). <cite>Cognitive Load During Problem Solving: Effects on Learning.</cite> Cognitive Science, 12(2), 257–285. (The documented limit on how much interconnected new information a person can absorb at once.)</li>
+              </ul>
+            </section>
+
+            <hr class="methodology-article__rule">
+
+            <p><em>The WTFJHT News Ulcer Index covers WTFJHT’s daily editions from Jan. 20, 2017, through the as-of date shown with the reading. It changes only when a new release is published, and each release recomputes the calm baseline, the 100 and the zones from the whole archive.</em></p>
+          </article>
+        </details>
+      </section>
+    </div>
+
+    </div>
+
+  </div>{% endraw %}
+<script src="/public/ulcer/vendor/d3.min.js"></script>
+<script id="dashboard-boot-guard">
+    (function () {
+      var shell = document.getElementById("dashboard-shell");
+      window.setTimeout(function () {
+        if (!shell || shell.hasAttribute("data-booted")) return;
+        shell.dataset.dashboardState = "fallback";
+        shell.setAttribute("aria-busy", "false");
+        var loadingNote = document.getElementById("dashboard-loading-note");
+        if (loadingNote) loadingNote.hidden = true;
+      }, 12000);
+    })();
+  </script>
+<script type="module" crossorigin src="/public/ulcer/assets/index-B0hDZKdw.js"></script>

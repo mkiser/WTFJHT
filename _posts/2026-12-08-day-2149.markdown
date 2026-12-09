@@ -1,6 +1,12 @@
 ---
 title: Day 2149
 date: 2026-12-08 17:11:51 -08:00
+tags:
+- "congress"
+- "government-shutdown"
+- "china"
+- "justice-department"
+- "white-house"
 description: '"Pragmatic."'
 image: "/uploads/day2149trump-b699ad.jpg"
 todayInOneSentence: House Republicans unveiled a stopgap funding bill to avert a government

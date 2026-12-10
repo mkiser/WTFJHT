@@ -13,6 +13,13 @@ todayInOneSentence: 'Trump accused the Federal Reserve of "doing everything poss
   war with Russia; and Mitch McConnell spoke on the Senate floor for the first time
   since his June hospitalization. '
 currentMood: "💸"
+onThisDayPick:
+  date: '2024-12-09'
+  text: Trump said he "can't guarantee anything" about tariffs raising prices; Trump
+    planned to have Robert F. Kennedy Jr. investigate the debunked claim that vaccines
+    cause autism; Trump said Jan. 6 committee members "should go to jail" for investigating
+    him.
+  url: https://whatthefuckjusthappenedtoday.com/2024/12/09/day-1420/
 ---
 
 1/ **Trump accused the Federal Reserve of "doing everything possible to kill the potentially Greatest Economy in the History of America" after it unanimously voted to raise interest rates to fight inflation**. The quarter-point hike – the second in three months – raised the Fed's benchmark rate to a range of 4% to 4.25%, and Fed policymakers now project at least two more quarter-point hikes in 2027. Trump claimed the Fed had the "Inflation 'yips'" and insisted that "SUCCESS does not cause Inflation, STUPIDITY does." He added: "Our interest Costs would be lowered, and our Economy would soar." Meanwhile, Fed Chair Kevin Warsh, Trump's pick to lead the central bank, said inflation was "too high" after inflation accelerated from 3.6% in September to 3.8% in October – nearly twice the Fed's 2% target and more than a percentage point higher than in Biden's last full month in office. ([Bloomberg](https://www.bloomberg.com/news/articles/2026-12-09/trump-accuses-fed-of-trying-to-kill-us-economy-with-rate-hike) / [ABC News](https://abcnews.com/Business/federal-reserve-expected-raise-interest-rates-ratcheting-inflation/story?id=138750377) / [NBC News](https://www.nbcnews.com/business/economy/federal-reserve-interest-rate-decision-rcna613372) / [CNN](https://www.cnn.com/2026/12/09/business/live-news/federal-reserve-interest-rate-december) / [CNBC](https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html) / [Wall Street Journal](https://www.wsj.com/economy/central-banking/federal-reserve-hikes-interest-rates-ad1cc66b) / [Axios](https://www.axios.com/2026/12/09/fed-rates-warsh-trump) / [Washington Post](https://www.washingtonpost.com/business/2026/12/09/fed-raises-interest-rates-again-trump-demands-cuts/) / [New York Times](https://www.nytimes.com/live/2026/12/09/business/fed-meeting-interest-rates) / [Politico](https://www.politico.com/news/2026/12/09/warsh-risks-trumps-wrath-with-fed-poised-for-another-rate-hike-01199242) / [NPR](https://www.npr.org/2026/12/09/nx-s1-6068232/federal-reserve-trump-interest-rate-inflation))

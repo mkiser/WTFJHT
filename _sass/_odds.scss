@@ -2,27 +2,26 @@
 // What Are the Odds? — /odds/ (odds/index.html, _includes/odds/*)
 // ==========================================================================
 // An instrument in the prose column (brand book ch. 24), built on the Ulcer
-// Index vocabulary: chart panel (kicker / title / dek / toolbar), chip
+// Index vocabulary: chart panel (title / dek / toolbar; no eyebrow), chip
 // controls, module skeletons, static fallback. Square and flat throughout
-// (Laws II, V). Blue is the partisan-D series only (Law I); every other
-// mark is crimson family or ink, told apart by dash pattern and a direct
-// label so the charts read in grayscale (Law IV). Direction carries ▴/▾.
+// (Laws II, V). Series draw from the three matched party ramps in
+// _sass/_tokens.scss (ch. 19, amended 2026-12-10): D blue is partisan-D data
+// only (Law I), R crimson, U gray for no party. Lightness carries rank, a dash
+// pattern carries each line, and a direct label names it, so the charts read
+// in grayscale (Law IV). Direction carries ▴/▾.
 
 .odds {
-  // Law I: #0052a5 by day; the ratified night accent #4d87d3 at night (ch. 06, 2026-06-12).
-  --odds-dem: var(--c-brand-blue);
-  --odds-rep: var(--c-link);
-  // Candidate series, assigned by rank. Blue and crimson mean Democratic and
-  // Republican on this page, so candidate lines stay neutral: ink steps plus
-  // the dash pattern of each rank tell them apart, in color or in grayscale.
-  --odds-s1: var(--c-ink);
-  --odds-s2: var(--c-ink-medium);
-  --odds-s3: var(--c-axis);
-  --odds-s4: var(--c-ink);
-  --odds-s5: var(--c-ink-medium);
-  --odds-s6: var(--c-axis);
-  --odds-s7: var(--c-ink);
-  --odds-s8: var(--c-ink-medium);
+  // Party ramps: step 1 leads. The values and their night flip live in
+  // _tokens.scss; this page defines no series hexes of its own.
+  --odds-d1: var(--c-party-d1);
+  --odds-d2: var(--c-party-d2);
+  --odds-d3: var(--c-party-d3);
+  --odds-r1: var(--c-party-r1);
+  --odds-r2: var(--c-party-r2);
+  --odds-r3: var(--c-party-r3);
+  --odds-u1: var(--c-party-u1);
+  --odds-u2: var(--c-party-u2);
+  --odds-u3: var(--c-party-u3);
   --odds-chart-h: 300px;
 
   margin-bottom: 2rem;
@@ -30,10 +29,6 @@
   [hidden] {
     display: none !important;
   }
-}
-
-[data-theme="night"] .odds {
-  --odds-dem: #4d87d3;
 }
 
 // ---------- status line ----------
@@ -262,11 +257,11 @@
 }
 
 .odds-hero__stat--dem .odds-hero__stat-value {
-  color: var(--odds-dem);
+  color: var(--odds-d1);
 }
 
 .odds-hero__stat--rep .odds-hero__stat-value {
-  color: var(--odds-rep);
+  color: var(--odds-r1);
 }
 
 .odds-hero__stat .odds-change {
@@ -288,11 +283,11 @@
 }
 
 .odds-split__seg--dem {
-  background: var(--odds-dem);
+  background: var(--odds-d1);
 }
 
 .odds-split__seg--rep {
-  background: var(--odds-rep);
+  background: var(--odds-r1);
 }
 
 .odds .odds-hero__note {
@@ -308,35 +303,37 @@
   margin: 0 0 2.25rem;
 }
 
+// One full-width block per race, stacked: a heading link, then hairline rows
+// of name | bar | % | change in fixed columns (ch. 19). No boxes (Law V).
 .odds-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 0.75rem;
 }
 
 .odds-card {
   min-width: 0;
-  padding: 0.75rem 0.8rem 0.5rem;
-  border: 1px solid var(--c-line);
-  background: var(--c-bg);
 }
 
 .odds-card--skeleton {
   display: grid;
   gap: 0.7rem;
-  min-height: 9.5rem;
+  min-height: 7rem;
   align-content: start;
 }
 
 .odds-card__title {
-  margin: 0 0 0.4rem;
+  margin: 0;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.3;
 }
 
 .odds-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--c-ink-strong);
   text-decoration: underline;
   text-decoration-color: var(--c-line-strong);
@@ -364,21 +361,36 @@
 .page .odds-card__list li,
 .odds-card__row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "name value" "name change";
-  column-gap: 0.5rem;
-  align-items: baseline;
+  grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr) 4rem 5.5rem;
+  grid-template-areas: "name bar value change";
+  column-gap: 0.75rem;
+  align-items: center;
   margin: 0;
-  padding: 0.4rem 0;
+  padding: 0.45rem 0;
   border-top: 1px solid var(--c-line-light);
   list-style: none;
 }
 
 .odds-card__name {
   grid-area: name;
-  align-self: center;
+  min-width: 0;
   color: var(--c-ink);
   line-height: 1.3;
+}
+
+// The bar: p on one scale shared by the three races, in the line's ramp step,
+// over a flat track.
+.odds-card__track {
+  grid-area: bar;
+  display: block;
+  height: 0.5rem;
+  background: var(--c-line);
+}
+
+.odds-card__bar {
+  display: block;
+  height: 100%;
+  background: currentColor;
 }
 
 .odds-card__value {
@@ -395,6 +407,15 @@
   justify-self: end;
 }
 
+@media (max-width: 480px) {
+  .page .odds-card__list li,
+  .odds-card__row {
+    grid-template-columns: minmax(0, 1fr) 4rem 5.5rem;
+    grid-template-areas: "name name name" "bar value change";
+    row-gap: 0.3rem;
+  }
+}
+
 // ---------- change readout ----------
 
 .odds-change {
@@ -403,6 +424,19 @@
   font-variant-numeric: tabular-nums;
   color: var(--c-meta);
   white-space: nowrap;
+}
+
+// Direction of travel (Matt 2026-12-10): only the ▴/▾ glyph takes the trend
+// color, up in --c-success and down in --c-danger (ch. 19's instrument trend
+// pair; ch. 24's dark-instrument red at night). The number stays meta, and the
+// glyph always stays, so direction never rests on color alone (Law IV). A
+// change of 0.0 has no glyph.
+.odds-change--up .odds-change__glyph {
+  color: var(--c-success);
+}
+
+.odds-change--down .odds-change__glyph {
+  color: var(--c-danger);
 }
 
 // ---------- chart panel ----------
@@ -416,14 +450,6 @@
 .odds-chart-panel__header {
   display: grid;
   gap: 0.3rem;
-}
-
-.odds .odds-chart-panel__kicker {
-  order: -1;
-  margin: 0;
-  color: var(--c-meta);
-  font-size: 0.8rem; // meta, sentence case (ch. 08 amendment 2026-12-07)
-  line-height: 1.4;
 }
 
 .odds .odds-chart-panel__dek {
@@ -509,7 +535,7 @@
 }
 
 .odds .odds-chart-panel__move {
-  margin: 0.2rem 0 0;
+  margin: 0;
   color: var(--c-ink-strong);
   font-size: 0.9rem;
   line-height: 1.5;
@@ -700,31 +726,47 @@
   stroke-width: 2;
 }
 
-.odds-line--dem { color: var(--odds-dem); }
-.odds-line--rep { color: var(--odds-rep); }
-.odds-line--s1 { color: var(--odds-s1); }
-.odds-line--s2 { color: var(--odds-s2); }
-.odds-line--s3 { color: var(--odds-s3); }
-.odds-line--s4 { color: var(--odds-s4); }
-.odds-line--s5 { color: var(--odds-s5); }
-.odds-line--s6 { color: var(--odds-s6); }
-.odds-line--s7 { color: var(--odds-s7); }
-.odds-line--s8 { color: var(--odds-s8); }
+// Identity classes, layered so each sets one property (odds.js lineIdentity).
+// Color: the party ramp step. Step 1 is the leader and draws heavier.
+.odds-c-d1 { color: var(--odds-d1); }
+.odds-c-d2 { color: var(--odds-d2); }
+.odds-c-d3 { color: var(--odds-d3); }
+.odds-c-r1 { color: var(--odds-r1); }
+.odds-c-r2 { color: var(--odds-r2); }
+.odds-c-r3 { color: var(--odds-r3); }
+.odds-c-u1 { color: var(--odds-u1); }
+.odds-c-u2 { color: var(--odds-u2); }
+.odds-c-u3 { color: var(--odds-u3); }
 
-.odds-line.odds-line--s1 { stroke-width: 2.5; }
-.odds-line.odds-line--s3 { stroke-dasharray: 6 3; }
-.odds-line.odds-line--s4 { stroke-dasharray: 1.5 3; stroke-linecap: round; stroke-width: 2.25; }
-.odds-line.odds-line--s5 { stroke-dasharray: 12 3 2 3; }
-.odds-line.odds-line--s6 { stroke-dasharray: 6 3; }
-.odds-line.odds-line--s7 { stroke-dasharray: 10 4; }
-.odds-line.odds-line--s8 { stroke-dasharray: 1.5 3; stroke-linecap: round; stroke-width: 2.25; }
+.odds-line.odds-c-d1,
+.odds-line.odds-c-r1,
+.odds-line.odds-c-u1 { stroke-width: 2.5; }
 
-// Fallers (Matt 2026-12-10): names that left the top 5 in this range. Thinner
-// and lighter than the leaders, neutral meta gray (never party blue or
-// crimson); a second faller adds a short dash so the two differ in grayscale.
-.odds-line--faller { color: var(--c-meta); }
-.odds-line.odds-line--faller { stroke-width: 1.5; stroke-dasharray: none; stroke-linecap: butt; }
-.odds-line.odds-line--faller2 { stroke-dasharray: 3 2; }
+// Dash: one pattern per chart rank; only rank 1 is solid. Caps stay butt.
+.odds-line.odds-k1 { stroke-dasharray: none; }
+.odds-line.odds-k2 { stroke-dasharray: 9 2.5; }
+.odds-line.odds-k3 { stroke-dasharray: 3.5 2; }
+.odds-line.odds-k4 { stroke-dasharray: 1.5 2; }
+.odds-line.odds-k5 { stroke-dasharray: 6 1.5 1.5 1.5; }
+.odds-line.odds-k6 { stroke-dasharray: 1.5 1.5 1.5 4; }
+.odds-line.odds-k7 { stroke-dasharray: 5 4; }
+.odds-line.odds-k8 { stroke-dasharray: 1 1; }
+
+// Fallers (coordinator decision, 2026-12-10): names that left the top in
+// this range and sit outside the top 8 take their party's faintest step at
+// 1.5px, or U3 with no party, with their own dash. At most two are drawn.
+// Declared after the color classes so the width wins; the color class stays.
+.odds-line.odds-line--faller { stroke-width: 1.5; }
+.odds-line.odds-f1 { stroke-dasharray: 10 2.5; }
+.odds-line.odds-f2 { stroke-dasharray: 4 2 1 2; }
+
+// The D or R letter on the President chart: a category glyph in meta, never
+// a ramp color (Law IV).
+.odds-party {
+  color: var(--c-meta);
+  fill: var(--c-meta);
+  font-weight: 400;
+}
 
 .odds-dot--peak {
   fill: var(--c-bg);

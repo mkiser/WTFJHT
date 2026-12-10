@@ -195,6 +195,91 @@
     return (v * 100).toFixed(decimals) + '%';
   }
 
+  // ---------- series identity ----------
+  //
+  // Pure helpers for odds.js, kept here so they can be tested without a page.
+  // A line's identity is a color class (party ramp and step), a dash class
+  // (chart rank, or faller slot) and, for a faller outside the top 8, the
+  // faller width class (brand book ch. 19, amended 2026-12-10).
+
+  var NOMINEE = { D: 'president-2028-democratic-nominee', R: 'president-2028-republican-nominee' };
+  var MAX_FALLERS = 2;
+
+  // Party membership for one board generation: the nominee sections' board
+  // outcome ids, plus the contest keys and fallers of a history accepted for
+  // this board (null when the history on screen is stale or pending). A
+  // missing nominee section leaves that party null, and then no id resolves.
+  function partySets(board, hist) {
+    var out = {};
+    Object.keys(NOMINEE).forEach(function (party) {
+      var cid = NOMINEE[party];
+      var contest = null;
+      ((board && board.contests) || []).forEach(function (c) { if (c.id === cid) contest = c; });
+      if (!contest) { out[party] = null; return; }
+      var set = new Set((contest.outcomes || []).map(function (o) { return o.id; }));
+      if (hist) {
+        Object.keys((hist.contests && hist.contests[cid]) || {}).forEach(function (id) { set.add(id); });
+        ((hist.fallers && hist.fallers[cid]) || []).forEach(function (f) { if (f && f.id) set.add(f.id); });
+      }
+      out[party] = set;
+    });
+    return out;
+  }
+
+  // 'D', 'R', or null for unknown: in both sets, in neither, or a section missing.
+  function partyOf(sets, id) {
+    if (!sets || !sets.D || !sets.R) return null;
+    var d = sets.D.has(id), r = sets.R.has(id);
+    if (d === r) return null;
+    return d ? 'D' : 'R';
+  }
+
+  // Fallers outside the top lines: the two with the largest drop are drawn
+  // (ties by id); the rest get no line and go to the under-table note.
+  function pickFallers(fallers, topIds) {
+    var outside = (fallers || []).filter(function (f) { return topIds.indexOf(f.id) < 0; });
+    outside.sort(function (a, b) {
+      var da = Number(a.drop_pp) || 0, db = Number(b.drop_pp) || 0;
+      if (db !== da) return db - da;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    });
+    return { drawn: outside.slice(0, MAX_FALLERS), extra: outside.slice(MAX_FALLERS) };
+  }
+
+  // lines: the top lines in board order, then the drawn fallers ({outside: true}).
+  // partyFor(line) gives 'D', 'R' or null. Step comes from order within the
+  // line's ramp: 1st is step 1, 2nd-3rd step 2, 4th on step 3. Dash comes from
+  // chart rank (k1..k8); fallers outside the top take f1, f2 and step 3.
+  function identify(lines, partyFor) {
+    var seen = {};
+    var rank = 0, fell = 0;
+    return lines.map(function (l) {
+      var party = partyFor(l);
+      var ramp = party === 'D' ? 'd' : party === 'R' ? 'r' : 'u';
+      var step, dash;
+      if (l.outside) {
+        fell++;
+        step = 3;
+        dash = 'odds-f' + fell;
+      } else {
+        rank++;
+        var k = seen[ramp] = (seen[ramp] || 0) + 1;
+        step = k === 1 ? 1 : k <= 3 ? 2 : 3;
+        dash = 'odds-k' + rank;
+      }
+      var color = 'odds-c-' + ramp + step;
+      return {
+        party: party,
+        colorClass: color,
+        dashClass: dash,
+        faller: !!l.outside,
+        cls: color + ' ' + dash + (l.outside ? ' odds-line--faller' : '')
+      };
+    });
+  }
+
+  NS.series = { NOMINEE: NOMINEE, MAX_FALLERS: MAX_FALLERS, partySets: partySets, partyOf: partyOf, pickFallers: pickFallers, identify: identify };
+
   NS.format = {
     TZ: TZ, HOUR: HOUR, DAY: DAY, day: function (ms) { return dayLabel(et(ms)); },
     et: et, stamp: stamp, moment: moment, pct: pct, pctBare: pctBare, range: range,

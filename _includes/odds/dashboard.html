@@ -61,14 +61,14 @@
         </div>
       </section>
 
-      {% include odds/chart-panel.html slug="party" kicker=oc.overview.chart_kicker title=oc.overview.chart_title dek=oc.overview.chart_dek range="7d" %}
+      {% include odds/chart-panel.html slug="party" title=oc.overview.chart_title dek=oc.overview.chart_dek range="7d" %}
     </section>
 
     {%- assign odds_contests = "president,democratic-nomination,republican-nomination" | split: "," %}
     {%- for slug in odds_contests %}
     {%- assign cc = oc.contests[slug] %}
     <section class="odds-panel" id="odds-panel-{{ slug }}" role="tabpanel" aria-labelledby="odds-tab-{{ slug }}" tabindex="0" data-odds-panel="{{ slug }}" hidden>
-      {% include odds/chart-panel.html slug=slug kicker=cc.kicker dek=cc.dek toggles="yes" range="7d" %}
+      {% include odds/chart-panel.html slug=slug dek=cc.dek toggles="yes" range="7d" %}
       <div class="odds-table-wrap" data-odds-table="{{ slug }}" tabindex="0" role="region" aria-label="{{ oc.table.caption | escape }}">
         <div class="odds-skeleton odds-skeleton--table" aria-hidden="true">
           <span class="odds-skeleton-line odds-skeleton-line--wide"></span>

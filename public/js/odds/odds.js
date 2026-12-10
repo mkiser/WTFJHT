@@ -18,8 +18,9 @@
 
   var NS = root.WTFOdds = root.WTFOdds || {};
   var F = NS.format;
+  var S = NS.series;
   var mount = document.getElementById('odds');
-  if (!mount || !F || !NS.createChart) return;
+  if (!mount || !F || !S || !NS.createChart) return;
   mount.setAttribute('data-booted', '');
 
   var cfg;
@@ -82,11 +83,16 @@
       seen.textContent = '—';
       heard.textContent = copy.change.unknown;
     } else {
-      seen.textContent = (c.glyph ? c.glyph + ' ' : '') + c.text + (opts && opts.unit ? ' ' + copy.change.unit : '');
+      // The glyph gets its own span so only the arrow takes the direction color.
+      if (c.glyph) {
+        seen.appendChild(h('span', 'odds-change__glyph', c.glyph));
+        seen.appendChild(document.createTextNode('\u2009'));
+      }
+      seen.appendChild(document.createTextNode(c.text + (opts && opts.unit ? ' ' + copy.change.unit : '')));
       heard.textContent = c.dir === 'flat' ? copy.change.flat : F.fill(copy.change[c.dir], { value: c.text });
     }
     if (opts && opts.suffix) {
-      seen.textContent += ' ' + opts.suffix;
+      seen.appendChild(document.createTextNode(' ' + opts.suffix));
       heard.textContent += ' ' + opts.suffix;
     }
     wrap.appendChild(seen);
@@ -100,14 +106,6 @@
       if (state.board.contests[i].slug === slug) return state.board.contests[i];
     }
     return null;
-  }
-
-  function seriesClass(contest, outcome, index) {
-    if (contest.kind === 'party') {
-      if (outcome.party === 'D') return 'odds-line--dem';
-      if (outcome.party === 'R') return 'odds-line--rep';
-    }
-    return 'odds-line--s' + (index + 1);
   }
 
   // ---------- fetch ----------
@@ -308,10 +306,22 @@
     body.appendChild(split);
   }
 
+  // Leaders: one full-width block per race, its top 3 as rows of
+  // name | bar | % | change. The bars share one scale across the three races
+  // so their lengths compare, and take the line identity rules' color: the
+  // party ramp step by in-party rank (ch. 19, amended 2026-12-10).
   function renderCards() {
     var box = q('[data-odds-cards]');
     box.textContent = '';
-    ['president', 'democratic-nomination', 'republican-nomination'].forEach(function (slug) {
+    var slugs = ['president', 'democratic-nomination', 'republican-nomination'];
+    var top = 0;
+    slugs.forEach(function (slug) {
+      var c = contestBySlug(slug);
+      if (c) c.outcomes.slice(0, 3).forEach(function (o) { if (o.p > top) top = o.p; });
+    });
+    var scale = Math.max(0.1, Math.ceil(top * 10) / 10);
+    var letters = (copy.chart && copy.chart.party_letter) || {};
+    slugs.forEach(function (slug) {
       var c = contestBySlug(slug);
       if (!c) return;
       var card = h('article', 'odds-card');
@@ -322,9 +332,23 @@
       title.appendChild(link);
       card.appendChild(title);
       var list = h('ol', 'odds-card__list');
-      c.outcomes.slice(0, 3).forEach(function (o) {
+      var rows = c.outcomes.slice(0, 3);
+      var ids = S.identify(rows.map(function (o) { return { id: o.id, party: o.party, outside: false }; }),
+        partyRule(panels[slug] || { range: '7d' }, c));
+      rows.forEach(function (o, i) {
         var li = h('li', 'odds-card__row');
-        li.appendChild(h('span', 'odds-card__name', o.label));
+        var name = h('span', 'odds-card__name', o.label);
+        if (slug === 'president' && ids[i].party) {
+          name.appendChild(document.createTextNode(' '));
+          name.appendChild(h('span', 'odds-party', letters[ids[i].party.toLowerCase()] || ''));
+        }
+        li.appendChild(name);
+        var track = h('span', 'odds-card__track');
+        track.setAttribute('aria-hidden', 'true');
+        var bar = h('span', 'odds-card__bar ' + ids[i].colorClass);
+        bar.style.width = (Math.min(1, Math.max(0, (o.p || 0) / scale)) * 100).toFixed(2) + '%';
+        track.appendChild(bar);
+        li.appendChild(track);
         li.appendChild(h('span', 'odds-card__value', F.pct(o.p)));
         li.appendChild(changeNode(o.change && o.change['24h']));
         list.appendChild(li);
@@ -467,10 +491,15 @@
 
   // ---------- lines, fallers and defaults ----------
   //
-  // A contest chart draws the board's top 8, then this window's fallers that
-  // are not among them. A faller is a name in the history file's `fallers`
-  // list for the contest (feed contract, "Fallers"; Matt 2026-12-10). The
-  // party chart has no fallers and keeps both lines on.
+  // A contest chart draws the board's top 8, then up to 2 of this window's
+  // fallers that are not among them. A faller is a name in the history file's
+  // `fallers` list for the contest (feed contract, "Fallers"; Matt 2026-12-10).
+  // The party chart has no fallers and keeps both lines on.
+  //
+  // Each line's identity (color, dash, faller width) is computed once here
+  // from the ordered line set, never from which lines are on (ch. 19, amended
+  // 2026-12-10). Party comes from the outcome on the party chart, from the
+  // contest on a nomination chart, and from partyOf on any other chart.
 
   function fallersFor(p, c) {
     if (c.kind === 'party') return [];
@@ -484,21 +513,42 @@
     return fallback;
   }
 
+  // Party sets for this board generation: the history on screen counts only
+  // when it was accepted for the current board.
+  function partySetsFor(p) {
+    var entry = state.history.get(p.range);
+    return S.partySets(state.board, entry && entry.asOf === state.asOf ? entry.data : null);
+  }
+
+  function partyRule(p, c) {
+    if (c.kind === 'party') return function (l) { return l.party === 'D' || l.party === 'R' ? l.party : null; };
+    if (c.id === S.NOMINEE.D) return function () { return 'D'; };
+    if (c.id === S.NOMINEE.R) return function () { return 'R'; };
+    var sets = partySetsFor(p);
+    return function (l) { return S.partyOf(sets, l.id); };
+  }
+
   function lineSet(p, c) {
     var top = c.outcomes.slice(0, MAX_LINES);
     var fallers = fallersFor(p, c);
     var byId = {};
     fallers.forEach(function (f) { byId[f.id] = f; });
-    var lines = top.map(function (o, i) {
-      return { id: o.id, label: o.label, p: o.p, cls: seriesClass(c, o, i), faller: byId[o.id] || null };
+    var picked = S.pickFallers(fallers, top.map(function (o) { return o.id; }));
+    var lines = top.map(function (o) {
+      return { id: o.id, label: o.label, p: o.p, party: o.party, faller: byId[o.id] || null, outside: false };
+    }).concat(picked.drawn.map(function (f) {
+      return { id: f.id, label: f.label, p: boardP(c, f.id, f.p), party: null, faller: f, outside: true };
+    }));
+    var letters = (copy.chart && copy.chart.party_letter) || {};
+    var mixed = c.slug === 'president';
+    S.identify(lines, partyRule(p, c)).forEach(function (idn, i) {
+      var l = lines[i];
+      l.cls = idn.cls;
+      l.party = idn.party;
+      l.letter = mixed && idn.party ? (letters[idn.party.toLowerCase()] || '') : '';
     });
-    fallers.forEach(function (f) {
-      if (top.some(function (o) { return o.id === f.id; })) return;
-      lines.push({ id: f.id, label: f.label, p: boardP(c, f.id, f.p), cls: '', faller: f });
-    });
-    var n = 0;
-    lines.forEach(function (l) {
-      if (l.faller) { n++; l.cls = 'odds-line--faller odds-line--faller' + n; }
+    lines.extra = picked.extra.map(function (f) {
+      return { id: f.id, label: f.label, p: boardP(c, f.id, f.p), faller: f };
     });
     return lines;
   }
@@ -506,7 +556,7 @@
   function defaultIds(p, c) {
     if (c.kind === 'party') return c.outcomes.slice(0, MAX_LINES).map(function (o) { return o.id; });
     var ids = c.outcomes.slice(0, DEFAULT_VISIBLE).map(function (o) { return o.id; });
-    fallersFor(p, c).forEach(function (f) { if (ids.indexOf(f.id) < 0) ids.push(f.id); });
+    lineSet(p, c).forEach(function (l) { if (l.faller && ids.indexOf(l.id) < 0) ids.push(l.id); });
     return ids;
   }
 
@@ -529,9 +579,13 @@
     if (!box || !c) return;
     ensureVisible(p, c);
     var lines = lineSet(p, c);
-    var key = lines.map(function (l) { return l.id + (l.faller ? '*' : ''); }).join('|');
+    var key = lines.map(function (l) { return l.id + (l.faller ? '*' : '') + '=' + l.cls; }).join('|');
     if (key === p.toggleIds) { syncToggles(p); return; }   // same lines: keep the buttons (and focus)
     p.toggleIds = key;
+    // A redraw that changes the line set replaces the chips; put focus back
+    // on the chip with the same data-odds-key, or the group's first chip.
+    var active = document.activeElement;
+    var focusKey = active && box.contains(active) ? active.getAttribute('data-odds-key') : null;
     box.setAttribute('data-odds-key-group', 'lines:' + slug);
     box.textContent = '';
     lines.forEach(function (l) {
@@ -555,6 +609,10 @@
       box.appendChild(btn);
     });
     syncToggles(p);
+    if (focusKey && !box.contains(document.activeElement)) {
+      var again = q('[data-odds-key="' + focusKey + '"]', box) || q('[data-odds-key]', box);
+      if (again) again.focus({ preventScroll: true });
+    }
   }
 
   // "Biggest move" over the default lines for this range. Plain text, not a
@@ -587,13 +645,14 @@
     node.hidden = false;
   }
 
-  // Under the table: fallers drawn on the chart but outside the board's top 12.
+  // Under the table: fallers drawn on the chart but outside the board's top 12,
+  // then the fallers past the cap of 2, which get no line.
   function renderAlso(slug, c, lines) {
     var node = q('[data-odds-also="' + slug + '"]');
     if (!node) return;
     var text = lines.filter(function (l) {
       return l.faller && !c.outcomes.some(function (o) { return o.id === l.id; });
-    }).map(function (l) {
+    }).concat(lines.extra || []).map(function (l) {
       return F.fill(copy.table.also, { name: l.label, value: F.pct(l.p), peak: F.pct(l.faller.peak) });
     }).join(' ');
     node.textContent = text;
@@ -680,6 +739,7 @@
         label: l.label,
         shortLabel: c.kind === 'party' ? l.label : F.shortName(l.label),
         cls: l.cls,
+        letter: l.letter || '',
         current: l.p,
         visible: p.visible.has(l.id),
         points: hist[l.id] || [],

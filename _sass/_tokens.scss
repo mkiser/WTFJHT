@@ -47,6 +47,21 @@
   --c-grid: #aeb6bd;
   --c-axis: #64707a;
 
+  // party ramps — the one sanctioned ramp set (brand book ch. 19, amended
+  // 2026-12-10). A series' rank is its role: step 1 leads, and each step holds
+  // one OKLCH lightness across all three ramps (.440 / .500 / .577), so no
+  // party reads louder at any rank. D blue (H255.6) is partisan-D data only
+  // (Law I); R is the crimson family (H24.8); U gray serves no-party data.
+  --c-party-d1: #0052a5;      // = --c-brand-blue, the Law I anchor
+  --c-party-d2: #0060c0;
+  --c-party-d3: #0076e8;      // at the sRGB chroma ceiling for its L
+  --c-party-r1: #96101d;      // = --c-danger-deep
+  --c-party-r2: #b50f22;      // = --c-link-hover
+  --c-party-r3: #e0162b;      // = --c-link, the mark's crimson
+  --c-party-u1: #515151;      // = --c-ink-medium
+  --c-party-u2: #636363;
+  --c-party-u3: #767676;      // = --c-meta
+
   // focus
   --c-focus: #{$brand-colors-ink};
 
@@ -95,6 +110,16 @@
   --c-warning: #e3973f;
   --c-grid: #333b42;
   --c-axis: #9aa0a6;
+  // party ramps invert: step 1 is lightest at night (ch. 24); .770 / .700 / .615
+  --c-party-d1: #8eb7ed;
+  --c-party-d2: #72a1df;
+  --c-party-d3: #4d87d3;
+  --c-party-r1: #ed9b94;
+  --c-party-r2: #e67a75;
+  --c-party-r3: #cf5a55;
+  --c-party-u1: #b8b4ac;
+  --c-party-u2: #a29e96;
+  --c-party-u3: #88847d;
   --c-focus: #cdc9c1;
   --c-link-underline: rgba(230, 122, 117, 0.45);  // derived from night link
   --c-away-wash: rgba(205, 201, 193, 0.05);       // derived from night ink

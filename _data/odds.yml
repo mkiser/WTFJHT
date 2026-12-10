@@ -51,18 +51,14 @@ copy:
     cards_title: Who leads each race
     card_link: All names
     chart_title: Party chances over time
-    chart_kicker: Party
     chart_dek: The average market price for each party to win the White House.
 
   contests:
     president:
-      kicker: General election
       dek: The average market price for each person to win the presidency.
     democratic-nomination:
-      kicker: Democratic primary
       dek: The average market price for each person to win the Democratic nomination.
     republican-nomination:
-      kicker: Republican primary
       dek: The average market price for each person to win the Republican nomination.
 
   chart:
@@ -91,6 +87,11 @@ copy:
       30d: in 30 days
       all: since {date}
     latest: Latest
+    # DRAFT for Matt (2026-12-10): the party letter after a name on the
+    # President chart's end labels and readout only. Not final copy.
+    party_letter:
+      d: "D"
+      r: "R"
     hint: Hover or tap the chart to read a moment. With the chart focused, the arrow keys step through time.
     summary: "{range}. {count} lines: {lines}."
     loading: Loading the chart.

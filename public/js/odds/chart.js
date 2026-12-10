@@ -1,9 +1,12 @@
 /* What Are the Odds? — hand-built SVG line chart (classic script, defer).
  *
- * One chart per panel. Colors and dash patterns come from CSS classes
- * (.odds-line--s1 … --s8, --dem, --rep in _sass/_odds.scss), so the night
- * printing restyles the marks without a redraw; the page still redraws on a
- * theme flip so measured label widths stay exact.
+ * One chart per panel. Each series carries one identity class string from
+ * odds.js (a party ramp color .odds-c-{d,r,u}{1,2,3}, a dash .odds-k1..k8 or
+ * .odds-f1/f2, and .odds-line--faller for a faller outside the top lines;
+ * _sass/_odds.scss). The path, its dots, the peak ring and every sample draw
+ * from that one string, so the night printing restyles the marks without a
+ * redraw; the page still redraws on a theme flip so measured label widths
+ * stay exact. On the President chart a series also carries a D or R letter.
  *
  * Reading the chart: hover or tap moves a crosshair that reports every visible
  * line at that moment; with the chart focused, Left/Right step one point
@@ -136,14 +139,14 @@
 
       // Measure labels so the right margin fits the longest direct label.
       var labels = series.map(function (s) {
-        return { s: s, name: narrow || s.note ? s.shortLabel : s.label, value: F.pct(s.current != null ? s.current : s.points[s.points.length - 1][1]), note: s.note || '', wrap: narrow && !!s.note };
+        return { s: s, name: narrow || s.note ? s.shortLabel : s.label, letter: s.letter || '', value: F.pct(s.current != null ? s.current : s.points[s.points.length - 1][1]), note: s.note || '', wrap: narrow && !!s.note };
       });
       var probe = el('g', { class: 'odds-chart__probe' }, svg);
       var maxLabel = 0;
       labels.forEach(function (l) {
         var t = el('text', { class: 'odds-chart__label' }, probe);
         writeLabel(t, l);
-        var chars = l.name.length + l.value.length + l.note.length + 2;
+        var chars = l.name.length + (l.letter ? l.letter.length + 1 : 0) + l.value.length + l.note.length + 2;
         l.width = t.getComputedTextLength ? t.getComputedTextLength() : chars * 7;
         if (l.wrap && t.lastChild && t.lastChild.getComputedTextLength) {
           // On narrow charts a faller's "· was …" sits on its own second line.
@@ -278,6 +281,15 @@
       textNode.textContent = '';
       var name = document.createElementNS(SVG, 'tspan');
       name.textContent = l.name + ' ';
+      if (l.letter) {
+        // <tspan>Ossoff <tspan class="odds-party">D</tspan> </tspan>: the note
+        // stays the text node's lastChild, which the label measurement reads.
+        var party = document.createElementNS(SVG, 'tspan');
+        party.setAttribute('class', 'odds-party');
+        party.textContent = l.letter;
+        name.appendChild(party);
+        name.appendChild(document.createTextNode(' '));
+      }
       var val = document.createElementNS(SVG, 'tspan');
       val.setAttribute('class', 'odds-chart__label-value');
       val.textContent = l.value;
@@ -361,6 +373,7 @@
         var item = html('span', 'odds-readout__item');
         item.appendChild(swatch(r.s.cls));
         item.appendChild(html('span', 'odds-readout__name', r.s.shortLabel));
+        if (r.s.letter) item.appendChild(html('span', 'odds-party', r.s.letter));
         item.appendChild(html('span', 'odds-readout__value', F.pct(r.v)));
         readout.appendChild(item);
         spoken.push(r.s.label + ' ' + F.pct(r.v));

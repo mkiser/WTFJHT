@@ -1,0 +1,173 @@
+{
+  "id": "2026-W50",
+  "week_label": "Dec 7 – Dec 10, 2026",
+  "status": "published",
+  "editions": [
+    2151,
+    2150,
+    2149,
+    2148
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "question": "What did Nvidia general counsel Tim Teter say that contradicted CEO Jensen Huang’s testimony about the decision to block sales to Megaspeed?",
+      "options": [
+        "Teter told Huang about the decision right away.",
+        "Teter recommended blocking the sales, but Huang resisted.",
+        "Huang made the decision without consulting Teter.",
+        "Huang learned of the decision from lawmakers."
+      ],
+      "correct": 0,
+      "explanation": "Teter said he told Huang right away and that Huang did not resist the decision. Huang had testified that he learned about it much later.",
+      "source_day": 2148,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/07/day-2148/",
+      "difficulty": "easy",
+      "type": "what happened"
+    },
+    {
+      "number": 2,
+      "question": "Which sequence describes Trump’s push for lower interest rates and the Federal Reserve’s subsequent decision?",
+      "options": [
+        "Trump posted his demand publicly, the Fed raised rates, and then he emailed Fed governors.",
+        "Trump emailed Fed governors, the Fed raised rates, and then he first posted the message publicly.",
+        "The Fed raised rates, Trump emailed Fed governors, and then he posted the message publicly.",
+        "Trump emailed Fed governors, posted the message publicly, and then the Fed raised rates."
+      ],
+      "correct": 3,
+      "explanation": "Trump’s assistant reportedly sent the email Saturday during the Fed’s blackout period. Trump posted it verbatim on Tuesday, before the Fed’s unanimous rate hike.",
+      "source_day": 2150,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/09/day-2150/",
+      "difficulty": "medium",
+      "type": "sequence"
+    },
+    {
+      "number": 3,
+      "question": "What share of registered New York Democrats viewed Alexandria Ocasio-Cortez favorably in the poll released around her Senate announcement?",
+      "options": [
+        "41%",
+        "40%",
+        "74%",
+        "64%"
+      ],
+      "correct": 3,
+      "explanation": "Ocasio-Cortez was viewed favorably by 64% of registered New York Democrats. Among registered voters statewide, 41% viewed her favorably and 40% viewed her unfavorably.",
+      "source_day": 2149,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/08/day-2149/",
+      "difficulty": "hard",
+      "type": "numbers"
+    },
+    {
+      "number": 4,
+      "question": "How much higher were U.S. consumer prices in November than a year earlier?",
+      "options": [
+        "3.8%",
+        "2.9%",
+        "3.7%",
+        "3.0%"
+      ],
+      "correct": 2,
+      "explanation": "Consumer prices were up 3.7% from a year earlier even though the Consumer Price Index fell 0.1% from October.",
+      "source_day": 2151,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/10/day-2151/",
+      "difficulty": "hard",
+      "type": "numbers"
+    },
+    {
+      "number": 5,
+      "question": "When Volodymyr Zelenskyy said “I don’t see the will,” whose willingness to stop Vladimir Putin was he questioning?",
+      "options": [
+        "The European Union’s",
+        "The United States’",
+        "Ukraine’s",
+        "Russia’s"
+      ],
+      "correct": 1,
+      "explanation": "Zelenskyy said the United States had the power to stop Putin but questioned whether it had the will. Secretary of State Marco Rubio called him “ungrateful” for saying the Trump administration did not want Ukraine to win.",
+      "source_day": 2150,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/09/day-2150/",
+      "difficulty": "medium",
+      "type": "quotes"
+    },
+    {
+      "number": 6,
+      "question": "Who announced a run for Chuck Schumer’s Senate seat in 2028 and ruled out a presidential bid?",
+      "options": [
+        "Kirsten Gillibrand",
+        "Elizabeth Warren",
+        "Alexandria Ocasio-Cortez",
+        "Hakeem Jeffries"
+      ],
+      "correct": 2,
+      "explanation": "Rep. Alexandria Ocasio-Cortez announced her Senate bid two days after Schumer said he would not seek reelection.",
+      "source_day": 2149,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/08/day-2149/",
+      "difficulty": "easy",
+      "type": "who"
+    },
+    {
+      "number": 7,
+      "question": "Where did the Trump administration put the initial $300 million payment from TikTok’s children’s privacy settlement?",
+      "options": [
+        "A Department of Education grant account",
+        "A National Park Service donations account",
+        "A Federal Trade Commission privacy enforcement fund",
+        "A Justice Department restitution fund"
+      ],
+      "correct": 1,
+      "explanation": "The payment went into a National Park Service donations account used to fund Trump’s planned triumphal arch and other construction projects.",
+      "source_day": 2148,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/07/day-2148/",
+      "difficulty": "medium",
+      "type": "what happened"
+    },
+    {
+      "number": 8,
+      "question": "What would the House-passed stock trading bill let covered officials do with individual stocks they already own?",
+      "options": [
+        "Hold or sell them without being required to divest.",
+        "Buy more shares of the same stocks but not add new stocks.",
+        "Sell them within a year but not hold them beyond that.",
+        "Hold them but not sell them while in office."
+      ],
+      "correct": 0,
+      "explanation": "The House bill would bar covered officials from buying individual stocks while in office, but it would still let them hold or sell stocks they already own.",
+      "source_day": 2151,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/10/day-2151/",
+      "difficulty": "easy",
+      "type": "what happened"
+    },
+    {
+      "number": 9,
+      "question": "Who was the last FBI director known to have visited Russia before Kash Patel’s trip to Moscow?",
+      "options": [
+        "Robert Mueller",
+        "Christopher Wray",
+        "James Comey",
+        "Andrew McCabe"
+      ],
+      "correct": 0,
+      "explanation": "Patel’s trip was the first known visit to Russia by an FBI director since Robert Mueller went in 2013.",
+      "source_day": 2150,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/09/day-2150/",
+      "difficulty": "medium",
+      "type": "who"
+    },
+    {
+      "number": 10,
+      "question": "Why could a single senator’s objection trigger a brief government shutdown even though the House passed a stopgap bill?",
+      "options": [
+        "The Senate needs unanimous consent to approve any stopgap bill.",
+        "An objection would require the House to pass the same bill again.",
+        "An objection would automatically send the bill to a conference committee.",
+        "The Senate needs unanimous consent to speed up the final vote before funding expires."
+      ],
+      "correct": 3,
+      "explanation": "The Senate needs unanimous consent to expedite a final vote before funding expires Friday night. One senator could delay the vote until Saturday, triggering a brief shutdown.",
+      "source_day": 2151,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/10/day-2151/",
+      "difficulty": "medium",
+      "type": "consequence"
+    }
+  ]
+}

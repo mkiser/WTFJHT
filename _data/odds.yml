@@ -4,10 +4,10 @@
 # and hands it to public/js/odds/odds.js as JSON. Words in {braces} are filled in
 # by the script; keep the braces when you edit a string.
 
-# Switch to https://pasteup.whatthefuckjusthappenedtoday.com/odds/feed/v1/ once the PasteUp feed ships.
-feed_url: /public/odds/sample/
-# true while feed_url points at the saved sample files; set false with the switch above.
-sample: true
+# Live PasteUp feed. To preview offline, use /public/odds/sample/ and set sample: true.
+feed_url: https://pasteup.whatthefuckjusthappenedtoday.com/odds/feed/v1/
+# true only while feed_url points at the saved sample files.
+sample: false
 
 # Machinery, not copy. The feed's own refresh_seconds wins when it sends one.
 refresh_seconds: 60

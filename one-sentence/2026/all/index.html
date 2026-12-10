@@ -29,7 +29,7 @@ collect_arrival:
 {% include one-sentence/live-data.html %}
 <noscript><p class="d40-pubnote os-noscript">{{ copy.noscript | escape }}</p></noscript>
 <div class="os-allbody" data-d40-holds>
-<ul id="os-own" class="d40-cards" role="list" hidden></ul>
+<div id="os-ownpanel" class="os-ownpanel" hidden><ul id="os-own" class="d40-cards" role="list" hidden></ul></div>
 <p id="os-frame" class="os-intro" hidden><em id="os-frame-text"></em></p>
 <p id="os-write-p" class="os-readlink" hidden><a id="os-write" class="d40-link d40-quiet" href="{{ os_live.write_url | relative_url }}">{{ copy.writeYours | escape }}</a></p>
 <p id="os-notfound" class="d40-count os-notfound" hidden>{{ copy.pinnedMissing | escape }}</p>
@@ -38,7 +38,8 @@ collect_arrival:
 <ul id="os-pinned-list" class="d40-cards" role="list"></ul>
 <p class="os-pinned-more"><a id="os-pinned-more" class="d40-link" href="{{ os_live.all_url | relative_url }}"></a></p>
 </section>
-<section id="os-wall" aria-label="{{ copy.sectionWall | escape }}">
+<section id="os-wall" aria-labelledby="os-wallhead">
+<h2 id="os-wallhead" class="os-h2 os-wallhead" hidden>{{ copy.sectionWall | escape }}</h2>
 <div id="os-unavailable" class="d40-state os-unavailable" data-d40-block="load-failure" hidden>
 <p>{{ copy.wallUnavailable | escape }}</p>
 <p><button type="button" id="os-retry" class="d40-link">{{ copy.retry | escape }}</button></p>

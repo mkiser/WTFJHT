@@ -149,6 +149,7 @@ export function mountAll(win = globalThis.window) {
     const ownList = byId('os-own');
     if (!ownList.children.length) {
       ownList.hidden = true;
+      byId('os-ownpanel').hidden = true;
       ownList.dataset.key = '';
     }
     if (lostFocus) h1.focus({ preventScroll: true });
@@ -213,6 +214,7 @@ export function mountAll(win = globalThis.window) {
 
     const ownList = byId('os-own');
     ownList.hidden = P.mode !== 'own';
+    byId('os-ownpanel').hidden = ownList.hidden;
     const ownKey = P.mode === 'own' ? `${P.row.id}:${P.row.ending}` : '';
     if (ownList.dataset.key !== ownKey) {
       ownList.dataset.key = ownKey;
@@ -236,6 +238,14 @@ export function mountAll(win = globalThis.window) {
       byId('os-pinned-more').textContent = fill(COPY.pinnedMore, { total: formatCount(c.all) });
       const list = byId('os-pinned-list');
       if (list.firstElementChild?.dataset.id !== P.row.id) list.replaceChildren(sheetFor(P.row, 1, true));
+    }
+
+    const head = byId('os-wallhead');
+    head.hidden = ownList.hidden && pinned.hidden;
+    if (head.hidden) {
+      if (frame.nextElementSibling !== byId('os-write-p')) byId('os-write-p').before(frame);
+    } else if (frame.previousElementSibling !== head) {
+      head.after(frame);
     }
   }
   function render() {

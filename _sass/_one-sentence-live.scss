@@ -58,8 +58,9 @@ html.d40-js[data-d40-state="paused"] .os-live #os-begin { display: none; }
 .page .os.os-live p.os-readlink a.d40-quiet { color: var(--c-ink-medium); text-decoration-color: var(--c-meta); }
 .page .os.os-live p.os-readlink a.d40-quiet:hover { color: var(--c-link); text-decoration-color: var(--c-link); }
 
-.os-live #os-own { margin-top: 0.875rem; }
-.page .os.os-live #os-own + p.os-intro { margin-top: var(--d40-sheet-gap); }
+.os-live .os-ownpanel { margin-top: 0.875rem; padding: 1.25rem; background: var(--d40-pa); border: 1px solid var(--d40-ea); }
+.page .os.os-live h2.os-wallhead { margin-top: var(--d40-sheet-gap); padding-top: var(--d40-sheet-gap); border-top: 1px solid var(--c-line); }
+.page .os.os-live .os-wallhead + p.os-intro { margin-top: 0.5rem; }
 .os-live .os-wall-rows { margin-top: var(--d40-sheet-gap); }
 .os-live .d40-sheetfoot .d40-shareicon { width: auto; gap: 0.375rem; margin-right: -0.25rem; padding: 0 0.25rem; font: 400 #{$font-size-sm}/#{$line-height-snug} var(--d40-sans); }
 .page .os.os-live p.d40-more { font-family: var(--d40-sans); font-size: 1rem; line-height: $line-height-normal; }
@@ -77,4 +78,5 @@ html.d40-js[data-d40-state="paused"] .os-live #os-begin { display: none; }
 }
 @media (max-width: 47.99em) {
   .os-live .os-flowsheet::before { transform: rotate(calc(var(--d40-tilt) * 0.5)); }
+  .os-live .os-ownpanel { padding: 0.75rem; }
 }

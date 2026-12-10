@@ -1,9 +1,3 @@
-/* What Are the Odds? — formatting helpers (classic script, defer).
- *
- * Times display in America/New_York, in the site's byline style
- * ("Dec 9, 1:15am ET"). Probabilities arrive as fractions 0..1 and display
- * as percent with one decimal. Changes arrive in percentage points.
- */
 (function (root) {
   'use strict';
 
@@ -19,7 +13,6 @@
   });
   var partsCache = new Map();
 
-  // Wall-clock parts in New York time for a UTC millisecond value.
   function et(ms) {
     var hit = partsCache.get(ms);
     if (hit) return hit;
@@ -48,7 +41,6 @@
     return a.year === b.year && a.month === b.month && a.day === b.day;
   }
 
-  // "1:15am ET" when the moment falls on today's New York date, else "Dec 9, 1:15am ET".
   function stamp(ms, nowMs) {
     if (!Number.isFinite(ms)) return '';
     var p = et(ms);
@@ -57,7 +49,6 @@
     return sameDay(p, today) ? time : dayLabel(p) + ', ' + time;
   }
 
-  // Crosshair label: always dated.
   function moment(ms) {
     var p = et(ms);
     return dayLabel(p) + ', ' + clock(p, true) + ' ET';
@@ -78,7 +69,6 @@
     return pctBare(low) + '–' + pctBare(high) + '%';
   }
 
-  // A change in points. Returns {glyph, text, dir} with dir in up | down | flat | none.
   function change(value) {
     if (value == null || !Number.isFinite(value)) return { glyph: '', text: '—', dir: 'none', value: null };
     var rounded = Math.round(value * 10) / 10;
@@ -97,7 +87,6 @@
     });
   }
 
-  // Short name for direct labels on narrow charts: last name, keeping suffixes.
   function shortName(label) {
     var words = String(label || '').trim().split(/\s+/);
     if (words.length < 2) return label;
@@ -108,10 +97,6 @@
     return last;
   }
 
-  /* Time ticks aligned to New York wall-clock boundaries.
-   * Steps are tried from fine to coarse; the first that yields no more than
-   * maxTicks ticks wins. Hour steps land on hours divisible by the step;
-   * day steps land on midnights. */
   var STEPS = [
     { kind: 'hour', n: 1 }, { kind: 'hour', n: 2 }, { kind: 'hour', n: 3 },
     { kind: 'hour', n: 6 }, { kind: 'hour', n: 12 },
@@ -147,7 +132,7 @@
         var key = p.year + '-' + p.month + '-' + p.day;
         if (key === lastDayKey) continue;
         lastDayKey = key;
-        // Weekly and longer steps anchor on Sundays so ticks stay put as data arrives.
+
         if (step.n >= 7) {
           var weekday = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
           var weekNo = Math.floor(Date.UTC(p.year, p.month - 1, p.day) / (7 * DAY));
@@ -162,7 +147,6 @@
     return out;
   }
 
-  // Nice percent steps for the y axis, in fraction units.
   var Y_STEPS = [0.005, 0.01, 0.02, 0.025, 0.05, 0.1, 0.2, 0.25];
 
   function yScale(minV, maxV, opts) {
@@ -195,20 +179,9 @@
     return (v * 100).toFixed(decimals) + '%';
   }
 
-  // ---------- series identity ----------
-  //
-  // Pure helpers for odds.js, kept here so they can be tested without a page.
-  // A line's identity is a color class (party ramp and step), a dash class
-  // (chart rank, or faller slot) and, for a faller outside the top 8, the
-  // faller width class (brand book ch. 19, amended 2026-12-10).
-
   var NOMINEE = { D: 'president-2028-democratic-nominee', R: 'president-2028-republican-nominee' };
   var MAX_FALLERS = 2;
 
-  // Party membership for one board generation: the nominee sections' board
-  // outcome ids, plus the contest keys and fallers of a history accepted for
-  // this board (null when the history on screen is stale or pending). A
-  // missing nominee section leaves that party null, and then no id resolves.
   function partySets(board, hist) {
     var out = {};
     Object.keys(NOMINEE).forEach(function (party) {
@@ -226,7 +199,6 @@
     return out;
   }
 
-  // 'D', 'R', or null for unknown: in both sets, in neither, or a section missing.
   function partyOf(sets, id) {
     if (!sets || !sets.D || !sets.R) return null;
     var d = sets.D.has(id), r = sets.R.has(id);
@@ -234,8 +206,6 @@
     return d ? 'D' : 'R';
   }
 
-  // Fallers outside the top lines: the two with the largest drop are drawn
-  // (ties by id); the rest get no line and go to the under-table note.
   function pickFallers(fallers, topIds) {
     var outside = (fallers || []).filter(function (f) { return topIds.indexOf(f.id) < 0; });
     outside.sort(function (a, b) {
@@ -246,10 +216,6 @@
     return { drawn: outside.slice(0, MAX_FALLERS), extra: outside.slice(MAX_FALLERS) };
   }
 
-  // lines: the top lines in board order, then the drawn fallers ({outside: true}).
-  // partyFor(line) gives 'D', 'R' or null. Step comes from order within the
-  // line's ramp: 1st is step 1, 2nd-3rd step 2, 4th on step 3. Dash comes from
-  // chart rank (k1..k8); fallers outside the top take f1, f2 and step 3.
   function identify(lines, partyFor) {
     var seen = {};
     var rank = 0, fell = 0;

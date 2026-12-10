@@ -73,17 +73,13 @@
   overflow: hidden;
 }
 
-// Progress fills are data marks, so they read the party ramps in _tokens.scss
-// (brand book ch. 19, amended 2026-12-10). The dashboard uses step 3, per Matt
-// on 12-10 (step 1 was too dark): R for the Trump-term bars, D for .biden, and
-// the gray ramp for the no-party election countdowns.
 .progress-fill {
   height: 100%;
   background: var(--c-party-r3);
   transition: width 0.3s ease;
 
-  &.biden { background: var(--c-party-d3); }     // partisan-D data (Law I)
-  &.election { background: var(--c-party-u3); }  // no-party data: gray ramp
+  &.biden { background: var(--c-party-d3); }
+  &.election { background: var(--c-party-u3); }
 }
 
 // Mobile

@@ -1,18 +1,3 @@
-/* What Are the Odds? — page controller (classic script, defer).
- *
- * Reads #odds-config (feed URL, refresh cadence, copy from _data/odds.yml),
- * polls board.json, fetches history-{window}.json for the chart on screen,
- * and renders the hero, leader cards, charts, tables and method tab.
- *
- * Polling follows the Dear 2040 poller (public/js/dear-2040/shared.js):
- * nominal interval with ±20% jitter, one request in flight, paused while the
- * tab is hidden and refreshed at once on return, backoff 10/20/40/60 s on
- * failure. Fetches follow public/js/collect/kit.js: no-store, no credentials,
- * 15 s abort, and HTTP / network / timeout told apart.
- *
- * Test hook: ?odds_refresh=<seconds> (minimum 2) shortens the board interval
- * so a browser test can watch a second poll. It changes nothing else.
- */
 (function (root) {
   'use strict';
 
@@ -44,23 +29,16 @@
   var DEFAULT_VISIBLE = 5;
   var MAX_LINES = 8;
 
-  var refreshOverride = (function () {
-    var m = /[?&]odds_refresh=(\d+)/.exec(root.location.search);
-    return m ? Math.max(2, Number(m[1])) * 1000 : null;
-  })();
-
   var state = {
     board: null,
-    asOf: null,          // board.data_as_of string
+    asOf: null,
     lastFailed: false,
     failures: 0,
     active: 'overview',
-    history: new Map()   // window -> { asOf, data } | pending promise under key window+'@'+asOf
+    history: new Map()
   };
   var pending = new Map();
   var panels = {};
-
-  // ---------- small DOM helpers ----------
 
   function h(name, cls, text) {
     var node = document.createElement(name);
@@ -72,7 +50,6 @@
   function q(sel, scope) { return (scope || mount).querySelector(sel); }
   function qa(sel, scope) { return Array.prototype.slice.call((scope || mount).querySelectorAll(sel)); }
 
-  // "▴ 1.0" for the eye, "up 1.0 points" for the ear.
   function changeNode(value, opts) {
     var c = F.change(value);
     var wrap = h('span', 'odds-change odds-change--' + c.dir);
@@ -83,7 +60,7 @@
       seen.textContent = '—';
       heard.textContent = copy.change.unknown;
     } else {
-      // The glyph gets its own span so only the arrow takes the direction color.
+
       if (c.glyph) {
         seen.appendChild(h('span', 'odds-change__glyph', c.glyph));
         seen.appendChild(document.createTextNode('\u2009'));
@@ -108,8 +85,6 @@
     return null;
   }
 
-  // ---------- fetch ----------
-
   function getJson(path) {
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, GET_TIMEOUT_MS);
@@ -128,20 +103,16 @@
       .then(function (out) { clearTimeout(timer); return out; });
   }
 
-  // ---------- poller ----------
-
   var poll = (function () {
     var timer = null;
     var inFlight = null;
     var visible = function () { return document.visibilityState !== 'hidden'; };
     function interval() {
-      if (refreshOverride) return refreshOverride;
       var s = state.board && Number(state.board.refresh_seconds);
       return (s > 0 ? s : Number(cfg.refreshSeconds) || 60) * 1000;
     }
     function delay() {
       var base = state.failures ? BACKOFF_MS[Math.min(state.failures, BACKOFF_MS.length) - 1] : interval();
-      if (refreshOverride && state.failures) base = Math.min(base, refreshOverride);
       return Math.round(base * (0.8 + 0.4 * Math.random()));
     }
     function schedule() {
@@ -169,7 +140,7 @@
       if (visible()) now();
       else if (timer !== null) { clearTimeout(timer); timer = null; }
     });
-    // Back online: refresh at once instead of waiting out a backoff delay.
+
     root.addEventListener('online', function () {
       if (visible()) now();
     });
@@ -194,8 +165,6 @@
     });
   }
 
-  // ---------- status ----------
-
   function renderStatus() {
     var box = q('.odds-status');
     var label = q('[data-odds-status-label]');
@@ -210,10 +179,6 @@
     } else if (state.lastFailed) {
       status = 'stale';
       noteText = F.fill(copy.status.failed_note, { time: F.stamp(asOfMs) });
-    } else if (cfg.sample === true) {
-      // Saved sample files (feed_url in _data/odds.yml); their age is expected.
-      status = 'sample';
-      noteText = F.fill(copy.status.sample_note, { time: F.stamp(asOfMs) });
     } else if (state.board.status === 'stale' || !(Date.now() - asOfMs <= STALE_MS)) {
       status = 'stale';
       noteText = F.fill(copy.status.stale_note, { minutes: Math.round(STALE_MS / 60000) });
@@ -235,14 +200,8 @@
     if (status !== 'loading') mount.setAttribute('aria-busy', 'false');
   }
 
-  // The age of the data changes while nothing is fetched; keep the label honest.
   setInterval(function () { if (state.board) renderStatus(); }, 30000);
 
-  // ---------- board rendering ----------
-
-  // The rebuild below replaces cards, tables and sometimes toggles. Focus on a
-  // replaced node falls to <body>; put it back on the node with the same
-  // data-odds-key (card slug, line id) and hold the scroll position.
   function renderBoard() {
     var active = document.activeElement;
     var key = active && mount.contains(active) ? active.getAttribute('data-odds-key') : null;
@@ -306,10 +265,6 @@
     body.appendChild(split);
   }
 
-  // Leaders: one full-width block per race, its top 3 as rows of
-  // name | bar | % | change. The bars share one scale across the three races
-  // so their lengths compare, and take the line identity rules' color: the
-  // party ramp step by in-party rank (ch. 19, amended 2026-12-10).
   function renderCards() {
     var box = q('[data-odds-cards]');
     box.textContent = '';
@@ -345,7 +300,7 @@
         li.appendChild(name);
         var track = h('span', 'odds-card__track');
         track.setAttribute('aria-hidden', 'true');
-        var bar = h('span', 'odds-card__bar ' + ids[i].colorClass);
+        var bar = h('span', 'odds-card__bar odds-c-' + (ids[i].party ? ids[i].party.toLowerCase() : 'u') + '3');
         bar.style.width = (Math.min(1, Math.max(0, (o.p || 0) / scale)) * 100).toFixed(2) + '%';
         track.appendChild(bar);
         li.appendChild(track);
@@ -446,16 +401,14 @@
     wrap.appendChild(table);
   }
 
-  // ---------- charts ----------
-
   function setupPanel(node) {
     var slug = node.getAttribute('data-odds-chart-panel');
     var p = panels[slug] = {
       slug: slug,
       node: node,
       range: node.getAttribute('data-odds-range-default') || '7d',
-      visible: null,      // Set of outcome ids, created from the board on first draw
-      touched: false,     // true once the reader toggles a line in this chart
+      visible: null,
+      touched: false,
       toggleIds: '',
       chart: NS.createChart(node, { copy: copy })
     };
@@ -489,18 +442,6 @@
     });
   }
 
-  // ---------- lines, fallers and defaults ----------
-  //
-  // A contest chart draws the board's top 8, then up to 2 of this window's
-  // fallers that are not among them. A faller is a name in the history file's
-  // `fallers` list for the contest (feed contract, "Fallers"; Matt 2026-12-10).
-  // The party chart has no fallers and keeps both lines on.
-  //
-  // Each line's identity (color, dash, faller width) is computed once here
-  // from the ordered line set, never from which lines are on (ch. 19, amended
-  // 2026-12-10). Party comes from the outcome on the party chart, from the
-  // contest on a nomination chart, and from partyOf on any other chart.
-
   function fallersFor(p, c) {
     if (c.kind === 'party') return [];
     var entry = state.history.get(p.range);
@@ -513,8 +454,6 @@
     return fallback;
   }
 
-  // Party sets for this board generation: the history on screen counts only
-  // when it was accepted for the current board.
   function partySetsFor(p) {
     var entry = state.history.get(p.range);
     return S.partySets(state.board, entry && entry.asOf === state.asOf ? entry.data : null);
@@ -560,9 +499,6 @@
     return ids;
   }
 
-  // Untouched toggles follow the defaults for the current range and data.
-  // Once the reader toggles a line, their choice stands, unless none of their
-  // lines is still drawn; then the defaults come back (review finding 5).
   function ensureVisible(p, c) {
     if (p.visible && p.touched) {
       var drawn = lineSet(p, c).some(function (l) { return p.visible.has(l.id); });
@@ -580,10 +516,9 @@
     ensureVisible(p, c);
     var lines = lineSet(p, c);
     var key = lines.map(function (l) { return l.id + (l.faller ? '*' : '') + '=' + l.cls; }).join('|');
-    if (key === p.toggleIds) { syncToggles(p); return; }   // same lines: keep the buttons (and focus)
+    if (key === p.toggleIds) { syncToggles(p); return; }
     p.toggleIds = key;
-    // A redraw that changes the line set replaces the chips; put focus back
-    // on the chip with the same data-odds-key, or the group's first chip.
+
     var active = document.activeElement;
     var focusKey = active && box.contains(active) ? active.getAttribute('data-odds-key') : null;
     box.setAttribute('data-odds-key-group', 'lines:' + slug);
@@ -600,7 +535,7 @@
       if (l.faller) btn.appendChild(h('span', 'odds-chip__cue', copy.chart.faller_cue));
       btn.addEventListener('click', function () {
         var on = p.visible.has(l.id);
-        if (on && p.visible.size === 1) return;   // one line always stays on
+        if (on && p.visible.size === 1) return;
         if (on) p.visible.delete(l.id); else p.visible.add(l.id);
         p.touched = true;
         syncToggles(p);
@@ -615,8 +550,6 @@
     }
   }
 
-  // "Biggest move" over the default lines for this range. Plain text, not a
-  // live region: it changes with the data, and nobody needs it re-announced.
   function renderMove(p, c, series) {
     var node = q('[data-odds-move]', p.node);
     if (!node) return;
@@ -645,8 +578,6 @@
     node.hidden = false;
   }
 
-  // Under the table: fallers drawn on the chart but outside the board's top 12,
-  // then the fallers past the cap of 2, which get no line.
   function renderAlso(slug, c, lines) {
     var node = q('[data-odds-also="' + slug + '"]');
     if (!node) return;
@@ -689,7 +620,6 @@
     return { from: Date.parse(raw.from), to: Date.parse(raw.to), bucket_minutes: Number(raw.bucket_minutes) || null, contests: out, fallers: fallers };
   }
 
-  // History is cached per window for one data_as_of; a new board invalidates it.
   function history(win) {
     var hit = state.history.get(win);
     if (hit && hit.asOf === state.asOf) return Promise.resolve(hit);
@@ -700,7 +630,7 @@
       pending.delete(key);
       if (!res.ok) throw new Error(res.error);
       var entry = { asOf: asOf, data: parseHistory(res.data) };
-      // A newer board may have landed while this was in flight; keep the newer cache.
+
       if (asOf === state.asOf) state.history.set(win, entry);
       return entry;
     }, function (err) { pending.delete(key); throw err; });
@@ -713,7 +643,7 @@
     if (!p || !state.board) return;
     var win = p.range;
     var cached = state.history.get(win);
-    if (cached) drawChart(slug);        // show what we have while a fresher copy loads
+    if (cached) drawChart(slug);
     else p.chart.loading();
     history(win).then(function (entry) {
       if (p.range === win && entry.asOf === state.asOf) drawChart(slug);
@@ -751,7 +681,7 @@
     renderAlso(slug, c, lines);
     p.chart.setData({
       series: series,
-      // The feed names its bucket size; 'all' widens as the history grows.
+
       bucketMs: (Number(entry.data.bucket_minutes) * 60000) || BUCKET_MS[p.range] || 3600000,
       fromMs: entry.data.from,
       toMs: entry.data.to,
@@ -764,8 +694,6 @@
     var slug = CHART_TAB[state.active];
     if (slug) loadChart(slug);
   }
-
-  // ---------- tabs ----------
 
   var tabs = qa('[data-odds-tab]');
 
@@ -806,8 +734,6 @@
     return TABS.indexOf(name) >= 0 ? name : null;
   }
 
-  // A card link ("#president") or a pasted deep link opens its tab and
-  // brings the tabs back into view.
   root.addEventListener('hashchange', function () {
     var name = fromHash();
     if (!name) return;
@@ -819,11 +745,8 @@
     if (panel) panel.focus({ preventScroll: true });
   });
 
-  // ---------- boot ----------
-
   qa('[data-odds-chart-panel]').forEach(setupPanel);
 
-  // Redraw on a theme flip so measured labels and marks stay exact.
   new MutationObserver(function () {
     Object.keys(panels).forEach(function (slug) {
       if (state.history.get(panels[slug].range)) panels[slug].chart.render();

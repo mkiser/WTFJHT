@@ -1,15 +1,5 @@
-# Draft copy for Matt to edit. Every reader-visible string on /odds/ lives here.
-#
-# The page at /odds/ reads this file through Liquid (_includes/odds/dashboard.html)
-# and hands it to public/js/odds/odds.js as JSON. Words in {braces} are filled in
-# by the script; keep the braces when you edit a string.
-
-# Live PasteUp feed. To preview offline, use /public/odds/sample/ and set sample: true.
 feed_url: https://pasteup.whatthefuckjusthappenedtoday.com/odds/feed/v1/
-# true only while feed_url points at the saved sample files.
-sample: false
 
-# Machinery, not copy. The feed's own refresh_seconds wins when it sends one.
 refresh_seconds: 60
 stale_minutes: 15
 method_defaults:
@@ -28,8 +18,6 @@ copy:
     degraded: Partial data
     stale: Stale
     offline: Offline
-    sample: Sample data
-    sample_note: Saved prices from {time}. Live prices arrive when the odds feed goes live.
     degraded_note: At least one market did not report. The averages use the rest.
     stale_note: These prices are more than {minutes} minutes old.
     failed_note: The latest refresh failed. These prices are from {time}.
@@ -87,8 +75,6 @@ copy:
       30d: in 30 days
       all: since {date}
     latest: Latest
-    # DRAFT for Matt (2026-12-10): the party letter after a name on the
-    # President chart's end labels and readout only. Not final copy.
     party_letter:
       d: "D"
       r: "R"

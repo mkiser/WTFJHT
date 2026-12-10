@@ -1,18 +1,4 @@
-// ==========================================================================
-// What Are the Odds? — /odds/ (odds/index.html, _includes/odds/*)
-// ==========================================================================
-// An instrument in the prose column (brand book ch. 24), built on the Ulcer
-// Index vocabulary: chart panel (title / dek / toolbar; no eyebrow), chip
-// controls, module skeletons, static fallback. Square and flat throughout
-// (Laws II, V). Series draw from the three matched party ramps in
-// _sass/_tokens.scss (ch. 19, amended 2026-12-10): D blue is partisan-D data
-// only (Law I), R crimson, U gray for no party. Lightness carries rank, a dash
-// pattern carries each line, and a direct label names it, so the charts read
-// in grayscale (Law IV). Direction carries ▴/▾.
-
 .odds {
-  // Party ramps: step 1 leads. The values and their night flip live in
-  // _tokens.scss; this page defines no series hexes of its own.
   --odds-d1: var(--c-party-d1);
   --odds-d2: var(--c-party-d2);
   --odds-d3: var(--c-party-d3);
@@ -31,8 +17,6 @@
   }
 }
 
-// ---------- status line ----------
-
 .odds-status {
   margin: -1rem 0 0;
 }
@@ -43,7 +27,7 @@
   align-items: baseline;
   gap: 0.15rem 0.9rem;
   margin: 0;
-  font-size: 0.8rem; // meta
+  font-size: 0.8rem;
   line-height: 1.4;
   color: var(--c-meta);
 }
@@ -80,7 +64,6 @@
   border-color: var(--c-link);
 }
 
-.odds-status[data-odds-status="sample"] .odds-status__dot,
 .odds-status[data-odds-status="loading"] .odds-status__dot {
   background: transparent;
   border-color: var(--c-meta);
@@ -89,7 +72,7 @@
 .odds .odds-status__note {
   margin: 0.4rem 0 0;
   padding-left: 0.75rem;
-  border-left: 3px solid var(--c-ink-strong); // the "marked" callout tier (ch. 18)
+  border-left: 3px solid var(--c-ink-strong);
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--c-ink-strong);
@@ -98,8 +81,6 @@
 .odds[data-odds-state="stale"] .odds-hero__stat-value {
   color: var(--c-ink-medium);
 }
-
-// ---------- boot fallback / noscript / offline ----------
 
 .odds .odds-fallback,
 .odds .odds-noscript {
@@ -133,8 +114,6 @@
     display: none;
   }
 }
-
-// ---------- tabs ----------
 
 .odds-tabs {
   display: flex;
@@ -186,7 +165,7 @@
 
   &:focus-visible {
     outline: 2px solid var(--c-focus);
-    outline-offset: -2px; // the strip scrolls, so the ring sits inside it
+    outline-offset: -2px;
   }
 }
 
@@ -197,8 +176,6 @@
   outline-offset: 2px;
 }
 
-// ---------- shared heads ----------
-
 .odds-section-title,
 .odds-hero__title,
 .odds-chart-panel__title {
@@ -206,12 +183,10 @@
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--c-line-strong);
   color: var(--c-ink-strong);
-  font-size: 1.2rem; // heading role (the Ulcer panel title)
+  font-size: 1.2rem;
   font-weight: 600;
   line-height: 1.3;
 }
-
-// ---------- overview: hero ----------
 
 .odds-hero {
   margin: 0 0 2.25rem;
@@ -247,7 +222,6 @@
   line-height: 1.4;
 }
 
-// The Dashboard counter numeral (ch. 24 amendment 2026-11-06).
 .odds-hero__stat-value {
   font-size: 2rem;
   font-weight: 600;
@@ -283,28 +257,24 @@
 }
 
 .odds-split__seg--dem {
-  background: var(--odds-d1);
+  background: var(--odds-d3);
 }
 
 .odds-split__seg--rep {
-  background: var(--odds-r1);
+  background: var(--odds-r3);
 }
 
 .odds .odds-hero__note {
   margin: 0.6rem 0 0;
   color: var(--c-meta);
-  font-size: 0.9rem; // footnotes hold the secondary floor
+  font-size: 0.9rem;
   line-height: 1.5;
 }
-
-// ---------- overview: leader cards ----------
 
 .odds-leaders {
   margin: 0 0 2.25rem;
 }
 
-// One full-width block per race, stacked: a heading link, then hairline rows
-// of name | bar | % | change in fixed columns (ch. 19). No boxes (Law V).
 .odds-cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -378,8 +348,6 @@
   line-height: 1.3;
 }
 
-// The bar: p on one scale shared by the three races, in the line's ramp step,
-// over a flat track.
 .odds-card__track {
   grid-area: bar;
   display: block;
@@ -416,8 +384,6 @@
   }
 }
 
-// ---------- change readout ----------
-
 .odds-change {
   font-family: $brand-fonts-mono;
   font-size: 0.8rem;
@@ -426,11 +392,6 @@
   white-space: nowrap;
 }
 
-// Direction of travel (Matt 2026-12-10): only the ▴/▾ glyph takes the trend
-// color, up in --c-success and down in --c-danger (ch. 19's instrument trend
-// pair; ch. 24's dark-instrument red at night). The number stays meta, and the
-// glyph always stays, so direction never rests on color alone (Law IV). A
-// change of 0.0 has no glyph.
 .odds-change--up .odds-change__glyph {
   color: var(--c-success);
 }
@@ -438,8 +399,6 @@
 .odds-change--down .odds-change__glyph {
   color: var(--c-danger);
 }
-
-// ---------- chart panel ----------
 
 .odds-chart-panel {
   display: grid;
@@ -518,7 +477,6 @@
     outline-offset: 2px;
   }
 
-  // The chosen range wears ink, not alarm (ch. 16; Law III).
   &[aria-checked="true"] {
     border-color: var(--c-ink);
     background: var(--c-ink);
@@ -526,8 +484,6 @@
   }
 }
 
-// Line toggles keep a light ground so each swatch reads on it. State is a
-// tick box plus border weight, never hue (ch. 17 selection cards).
 .odds-chip__cue {
   color: var(--c-meta);
   font-size: 0.75rem;
@@ -583,8 +539,6 @@
   flex: 0 0 auto;
   overflow: visible;
 }
-
-// ---------- the chart ----------
 
 .odds-chart {
   display: grid;
@@ -668,7 +622,7 @@
 .odds-chart__tick {
   fill: var(--c-axis);
   font-family: $brand-fonts-mono;
-  font-size: 0.7rem; // the data role's hard floor for chart annotation (ch. 28)
+  font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -706,7 +660,6 @@
   cursor: crosshair;
 }
 
-// Series marks. `color` carries the series hue so lines, dots and swatches share it.
 .odds-line {
   fill: none;
   stroke: currentColor;
@@ -726,8 +679,6 @@
   stroke-width: 2;
 }
 
-// Identity classes, layered so each sets one property (odds.js lineIdentity).
-// Color: the party ramp step. Step 1 is the leader and draws heavier.
 .odds-c-d1 { color: var(--odds-d1); }
 .odds-c-d2 { color: var(--odds-d2); }
 .odds-c-d3 { color: var(--odds-d3); }
@@ -742,7 +693,6 @@
 .odds-line.odds-c-r1,
 .odds-line.odds-c-u1 { stroke-width: 2.5; }
 
-// Dash: one pattern per chart rank; only rank 1 is solid. Caps stay butt.
 .odds-line.odds-k1 { stroke-dasharray: none; }
 .odds-line.odds-k2 { stroke-dasharray: 9 2.5; }
 .odds-line.odds-k3 { stroke-dasharray: 3.5 2; }
@@ -752,16 +702,10 @@
 .odds-line.odds-k7 { stroke-dasharray: 5 4; }
 .odds-line.odds-k8 { stroke-dasharray: 1 1; }
 
-// Fallers (coordinator decision, 2026-12-10): names that left the top in
-// this range and sit outside the top 8 take their party's faintest step at
-// 1.5px, or U3 with no party, with their own dash. At most two are drawn.
-// Declared after the color classes so the width wins; the color class stays.
 .odds-line.odds-line--faller { stroke-width: 1.5; }
 .odds-line.odds-f1 { stroke-dasharray: 10 2.5; }
 .odds-line.odds-f2 { stroke-dasharray: 4 2 1 2; }
 
-// The D or R letter on the President chart: a category glyph in meta, never
-// a ramp color (Law IV).
 .odds-party {
   color: var(--c-meta);
   fill: var(--c-meta);
@@ -773,8 +717,6 @@
   stroke: currentColor;
   stroke-width: 1.5;
 }
-
-// ---------- tables ----------
 
 .odds-table-wrap {
   margin-top: 0.5rem;
@@ -862,8 +804,6 @@ td.odds-table__chance {
   line-height: 1.5;
 }
 
-// ---------- how this works ----------
-
 .odds .odds-method__text {
   margin: 1rem 0 0;
   font-size: 1rem;
@@ -885,8 +825,6 @@ td.odds-table__chance {
 .odds-table--venues {
   max-width: var(--w-module);
 }
-
-// ---------- skeletons (flat, no shimmer — Law V) ----------
 
 .odds-skeleton {
   display: grid;
@@ -937,8 +875,6 @@ td.odds-table__chance {
   height: 44px;
 }
 
-// ---------- widths ----------
-
 @media (max-width: $medium-breakpoint) {
   .odds {
     --odds-chart-h: 240px;
@@ -954,6 +890,12 @@ td.odds-table__chance {
 
   .odds-hero__stat-value {
     font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .odds-hero__stats {
+    flex-wrap: wrap;
   }
 }
 

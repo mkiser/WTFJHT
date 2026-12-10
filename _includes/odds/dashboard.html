@@ -1,14 +1,8 @@
-{%- comment -%}
-  What Are the Odds? — the /odds/ dashboard.
-  Copy: _data/odds.yml (copy:). Styles: _sass/_odds.scss. Script: public/js/odds/.
-  The feed (board.json + history-{window}.json) is fetched at runtime from feed_url.
-{%- endcomment -%}
 {%- assign odds = site.data.odds -%}
 {%- assign oc = odds.copy -%}
-{%- assign odds_feed = odds.feed_url | default: "/public/odds/sample/" | relative_url -%}
+{%- assign odds_feed = odds.feed_url | relative_url -%}
 <div id="odds" class="odds" data-odds-state="loading" aria-busy="true">
-  {%- capture odds_config -%}{"feedUrl":{{ odds_feed | jsonify }},"refreshSeconds":{{ odds.refresh_seconds | default: 60 | jsonify }},"staleMinutes":{{ odds.stale_minutes | default: 15 | jsonify }},"sample":{{ odds.sample | default: false | jsonify }},"copy":{{ oc | jsonify }}}{%- endcapture %}
-  {%- comment -%} Escape every "<" in the whole config, feedUrl included, so no value can close the script tag. {%- endcomment %}
+  {%- capture odds_config -%}{"feedUrl":{{ odds_feed | jsonify }},"refreshSeconds":{{ odds.refresh_seconds | default: 60 | jsonify }},"staleMinutes":{{ odds.stale_minutes | default: 15 | jsonify }},"copy":{{ oc | jsonify }}}{%- endcapture %}
   <script type="application/json" id="odds-config">{{ odds_config | replace: '<', '\u003c' }}</script>
 
   <div class="odds-status" data-odds-status="loading">

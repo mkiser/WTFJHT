@@ -1,17 +1,3 @@
-/* What Are the Odds? — hand-built SVG line chart (classic script, defer).
- *
- * One chart per panel. Each series carries one identity class string from
- * odds.js (a party ramp color .odds-c-{d,r,u}{1,2,3}, a dash .odds-k1..k8 or
- * .odds-f1/f2, and .odds-line--faller for a faller outside the top lines;
- * _sass/_odds.scss). The path, its dots, the peak ring and every sample draw
- * from that one string, so the night printing restyles the marks without a
- * redraw; the page still redraws on a theme flip so measured label widths
- * stay exact. On the President chart a series also carries a D or R letter.
- *
- * Reading the chart: hover or tap moves a crosshair that reports every visible
- * line at that moment; with the chart focused, Left/Right step one point
- * (Shift steps ten), Home/End jump, Escape clears.
- */
 (function (root) {
   'use strict';
 
@@ -33,7 +19,6 @@
     return node;
   }
 
-  // A 16×8 line sample in a series' stroke and dash, for readouts and toggles.
   function swatch(cls) {
     var s = el('svg', { class: 'odds-swatch', width: '18', height: '8', viewBox: '0 0 18 8', 'aria-hidden': 'true', focusable: 'false' });
     el('line', { x1: '1', y1: '4', x2: '17', y2: '4', class: 'odds-line ' + cls }, s);
@@ -65,9 +50,9 @@
     svg.style.display = 'none';
     frame.appendChild(svg);
 
-    var data = null;        // { series, bucketMs, fromMs, toMs, zero, rangeName }
-    var geo = null;         // last layout
-    var cursor = -1;        // index into geo.times, -1 = none
+    var data = null;
+    var geo = null;
+    var cursor = -1;
     var pinnedTouch = false;
     var lastWidth = 0;
 
@@ -103,7 +88,7 @@
     function render() {
       if (!data) return;
       var width = frame.clientWidth;
-      if (width < 40) return;          // panel hidden; render again when shown
+      if (width < 40) return;
       lastWidth = width;
       var series = visibleSeries();
       if (!series.length) {
@@ -122,7 +107,6 @@
       svg.setAttribute('width', width);
       svg.setAttribute('height', height);
 
-      // y domain
       var lo = Infinity, hi = -Infinity, t0 = Infinity, t1 = -Infinity;
       series.forEach(function (s) {
         s.points.forEach(function (pt) {
@@ -137,7 +121,6 @@
       if (toMs - fromMs < data.bucketMs) fromMs = toMs - data.bucketMs;
       var ys = F.yScale(lo, hi, { zero: data.zero, maxLines: height < 260 ? 4 : 5 });
 
-      // Measure labels so the right margin fits the longest direct label.
       var labels = series.map(function (s) {
         return { s: s, name: narrow || s.note ? s.shortLabel : s.label, letter: s.letter || '', value: F.pct(s.current != null ? s.current : s.points[s.points.length - 1][1]), note: s.note || '', wrap: narrow && !!s.note };
       });
@@ -149,7 +132,7 @@
         var chars = l.name.length + (l.letter ? l.letter.length + 1 : 0) + l.value.length + l.note.length + 2;
         l.width = t.getComputedTextLength ? t.getComputedTextLength() : chars * 7;
         if (l.wrap && t.lastChild && t.lastChild.getComputedTextLength) {
-          // On narrow charts a faller's "· was …" sits on its own second line.
+
           var noteW = t.lastChild.getComputedTextLength();
           l.width = Math.max(l.width - noteW, noteW);
         }
@@ -167,7 +150,6 @@
       var x = function (t) { return m.left + (t - fromMs) / (toMs - fromMs) * pw; };
       var y = function (v) { return m.top + (1 - (v - ys.min) / (ys.max - ys.min)) * ph; };
 
-      // gridlines + y labels
       var grid = el('g', { class: 'odds-chart__grid' }, svg);
       ys.values.forEach(function (v) {
         var yy = Math.round(y(v)) + 0.5;
@@ -176,7 +158,6 @@
         label.textContent = F.yLabel(v, ys.step);
       });
 
-      // x ticks
       var maxTicks = Math.max(2, Math.floor(pw / 74));
       var xt = F.ticks(fromMs, toMs, maxTicks);
       var xg = el('g', { class: 'odds-chart__xaxis' }, svg);
@@ -187,13 +168,12 @@
         var tx = el('text', { x: xx, y: m.top + ph + 17, class: 'odds-chart__tick', 'text-anchor': 'middle' }, xg);
         tx.textContent = tk.label;
         var w = tx.getComputedTextLength ? tx.getComputedTextLength() : tk.label.length * 7;
-        // Never let a tick label run off either edge or into its neighbor.
+
         if (xx - w / 2 < 0 || xx + w / 2 > width || xx - w / 2 < lastRight + 6) { xg.removeChild(tx); return; }
         lastRight = xx + w / 2;
       });
 
-      // lines
-      var gapMs = data.bucketMs * 2;   // a gap longer than 2 buckets breaks the line (feed contract)
+      var gapMs = data.bucketMs * 2;
       var lines = el('g', { class: 'odds-chart__lines' }, svg);
       series.forEach(function (s) {
         var d = '';
@@ -214,13 +194,12 @@
         });
         var last = s.points[s.points.length - 1];
         el('circle', { cx: x(last[0]), cy: y(last[1]), r: 3, class: 'odds-dot odds-dot--end ' + s.cls }, lines);
-        // A faller's peak in this window: an open ring, so "was" has a place on the line.
+
         if (s.peak && s.peak[0] >= fromMs && s.peak[0] <= toMs && Number.isFinite(s.peak[1])) {
           el('circle', { cx: x(s.peak[0]), cy: y(s.peak[1]), r: 3.5, class: 'odds-dot odds-dot--peak ' + s.cls }, lines);
         }
       });
 
-      // direct labels with collision avoidance
       var lh = 16;
       var top = m.top + 6, bottom = m.top + ph;
       labels.forEach(function (l) {
@@ -230,7 +209,7 @@
         l.y = l.want;
       });
       labels.sort(function (a, b) { return a.want - b.want; });
-      // y is the middle of a label's first line; a wrapped label is two lines tall.
+
       labels.forEach(function (l) { l.h = l.wrap ? lh * 2 - 2 : lh; });
       for (var i = 0; i < labels.length; i++) {
         if (i === 0) labels[i].y = Math.max(labels[i].y, top);
@@ -251,7 +230,6 @@
         writeLabel(t, l, lx + 18);
       });
 
-      // crosshair + hit area
       var cross = el('g', { class: 'odds-chart__cross', visibility: 'hidden' }, svg);
       var crossLine = el('line', { y1: m.top, y2: m.top + ph, class: 'odds-chart__crossline' }, cross);
       var crossDots = series.map(function (s) {
@@ -259,7 +237,6 @@
       });
       var hit = el('rect', { x: m.left, y: m.top, width: pw, height: ph, class: 'odds-chart__hit' }, svg);
 
-      // master timeline: every timestamp any visible line has
       var set = new Set();
       series.forEach(function (s) { s.points.forEach(function (pt) { set.add(pt[0]); }); });
       var times = Array.from(set).sort(function (a, b) { return a - b; });
@@ -282,8 +259,7 @@
       var name = document.createElementNS(SVG, 'tspan');
       name.textContent = l.name + ' ';
       if (l.letter) {
-        // <tspan>Ossoff <tspan class="odds-party">D</tspan> </tspan>: the note
-        // stays the text node's lastChild, which the label measurement reads.
+
         var party = document.createElementNS(SVG, 'tspan');
         party.setAttribute('class', 'odds-party');
         party.textContent = l.letter;
@@ -355,7 +331,6 @@
       if (announce && live) live.textContent = text;
     }
 
-    // The readout: "Latest" values by default, the crosshair moment otherwise.
     function writeReadout(t) {
       readout.textContent = '';
       var series = geo ? geo.series : visibleSeries();

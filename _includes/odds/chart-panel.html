@@ -1,9 +1,3 @@
-{%- comment -%}
-  One chart panel: header, range chips, line toggles, the SVG chart and its readout.
-  Params: slug (party | president | democratic-nomination | republican-nomination),
-  title (optional; the script fills the contest title from the feed when absent),
-  dek, toggles (true to show line toggles), range (default range key).
-{%- endcomment -%}
 {%- assign oc = site.data.odds.copy -%}
 {%- assign panel_range = include.range | default: "7d" -%}
 <section class="odds-chart-panel" data-odds-chart-panel="{{ include.slug }}" data-odds-range-default="{{ panel_range }}" aria-labelledby="odds-chart-title-{{ include.slug }}">
@@ -12,7 +6,6 @@
     <p class="odds-chart-panel__dek">{{ include.dek }}</p>
   </header>
 
-  {%- comment -%} Order (Matt 2026-12-10): finding, range, chart, legend, line controls, hint. Source order is visual order, so tab order follows it. {%- endcomment %}
   <p class="odds-chart-panel__move" data-odds-move hidden></p>
 
   <div class="odds-chart-panel__toolbar">

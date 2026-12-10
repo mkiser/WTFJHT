@@ -1,13 +1,4 @@
 .odds {
-  --odds-d1: var(--c-party-d1);
-  --odds-d2: var(--c-party-d2);
-  --odds-d3: var(--c-party-d3);
-  --odds-r1: var(--c-party-r1);
-  --odds-r2: var(--c-party-r2);
-  --odds-r3: var(--c-party-r3);
-  --odds-u1: var(--c-party-u1);
-  --odds-u2: var(--c-party-u2);
-  --odds-u3: var(--c-party-u3);
   --odds-chart-h: 300px;
 
   margin-bottom: 2rem;
@@ -231,11 +222,11 @@
 }
 
 .odds-hero__stat--dem .odds-hero__stat-value {
-  color: var(--odds-d1);
+  color: var(--c-party-d);
 }
 
 .odds-hero__stat--rep .odds-hero__stat-value {
-  color: var(--odds-r1);
+  color: var(--c-party-r);
 }
 
 .odds-hero__stat .odds-change {
@@ -257,11 +248,11 @@
 }
 
 .odds-split__seg--dem {
-  background: var(--odds-d3);
+  background: var(--c-party-d);
 }
 
 .odds-split__seg--rep {
-  background: var(--odds-r3);
+  background: var(--c-party-r);
 }
 
 .odds .odds-hero__note {
@@ -663,7 +654,7 @@
 .odds-line {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.75;
   stroke-linejoin: round;
   stroke-linecap: butt;
 }
@@ -679,32 +670,21 @@
   stroke-width: 2;
 }
 
-.odds-c-d1 { color: var(--odds-d1); }
-.odds-c-d2 { color: var(--odds-d2); }
-.odds-c-d3 { color: var(--odds-d3); }
-.odds-c-r1 { color: var(--odds-r1); }
-.odds-c-r2 { color: var(--odds-r2); }
-.odds-c-r3 { color: var(--odds-r3); }
-.odds-c-u1 { color: var(--odds-u1); }
-.odds-c-u2 { color: var(--odds-u2); }
-.odds-c-u3 { color: var(--odds-u3); }
+.odds-c-d { color: var(--c-party-d); }
+.odds-c-r { color: var(--c-party-r); }
+.odds-c-u { color: var(--c-party-u); }
 
-.odds-line.odds-c-d1,
-.odds-line.odds-c-r1,
-.odds-line.odds-c-u1 { stroke-width: 2.5; }
+.odds-line.odds-w1 { stroke-width: 2.5; }
+.odds-line.odds-line--faller { stroke-width: 1.5; }
 
 .odds-line.odds-k1 { stroke-dasharray: none; }
-.odds-line.odds-k2 { stroke-dasharray: 9 2.5; }
-.odds-line.odds-k3 { stroke-dasharray: 3.5 2; }
-.odds-line.odds-k4 { stroke-dasharray: 1.5 2; }
-.odds-line.odds-k5 { stroke-dasharray: 6 1.5 1.5 1.5; }
-.odds-line.odds-k6 { stroke-dasharray: 1.5 1.5 1.5 4; }
-.odds-line.odds-k7 { stroke-dasharray: 5 4; }
-.odds-line.odds-k8 { stroke-dasharray: 1 1; }
-
-.odds-line.odds-line--faller { stroke-width: 1.5; }
-.odds-line.odds-f1 { stroke-dasharray: 10 2.5; }
-.odds-line.odds-f2 { stroke-dasharray: 4 2 1 2; }
+.odds-line.odds-k2 { stroke-dasharray: 8 2; }
+.odds-line.odds-k3 { stroke-dasharray: 3 2; }
+.odds-line.odds-k4 { stroke-dasharray: 6 2 1.5 2; }
+.odds-line.odds-k5 { stroke-dasharray: 1.5 2; }
+.odds-line.odds-k6 { stroke-dasharray: 1.5 2 1.5 2 6 2; }
+.odds-line.odds-f1 { stroke-dasharray: 3 5; }
+.odds-line.odds-f2 { stroke-dasharray: 1.5 4.5; }
 
 .odds-party {
   color: var(--c-meta);

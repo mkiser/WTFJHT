@@ -75,11 +75,11 @@
 
 .progress-fill {
   height: 100%;
-  background: var(--c-party-r3);
+  background: var(--c-party-r);
   transition: width 0.3s ease;
 
-  &.biden { background: var(--c-party-d3); }
-  &.election { background: var(--c-party-u3); }
+  &.biden { background: var(--c-party-d); }
+  &.election { background: var(--c-party-u); }
 }
 
 // Mobile

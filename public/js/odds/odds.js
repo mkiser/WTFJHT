@@ -27,7 +27,7 @@
   var TABS = ['overview', 'president', 'democratic-nomination', 'republican-nomination', 'method'];
   var CHART_TAB = { overview: 'party', president: 'president', 'democratic-nomination': 'democratic-nomination', 'republican-nomination': 'republican-nomination' };
   var DEFAULT_VISIBLE = 5;
-  var MAX_LINES = 8;
+  var MAX_LINES = 6;
 
   var state = {
     board: null,
@@ -300,7 +300,7 @@
         li.appendChild(name);
         var track = h('span', 'odds-card__track');
         track.setAttribute('aria-hidden', 'true');
-        var bar = h('span', 'odds-card__bar odds-c-' + (ids[i].party ? ids[i].party.toLowerCase() : 'u') + '3');
+        var bar = h('span', 'odds-card__bar ' + ids[i].colorClass);
         bar.style.width = (Math.min(1, Math.max(0, (o.p || 0) / scale)) * 100).toFixed(2) + '%';
         track.appendChild(bar);
         li.appendChild(track);

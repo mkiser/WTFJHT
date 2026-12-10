@@ -47,15 +47,9 @@
   --c-grid: #aeb6bd;
   --c-axis: #64707a;
 
-  --c-party-d1: #0052a5;
-  --c-party-d2: #0060c0;
-  --c-party-d3: #0076e8;
-  --c-party-r1: #96101d;
-  --c-party-r2: #b50f22;
-  --c-party-r3: #e0162b;
-  --c-party-u1: #515151;
-  --c-party-u2: #636363;
-  --c-party-u3: #767676;
+  --c-party-d: #0076e8;
+  --c-party-r: #e0162b;
+  --c-party-u: #767676;
 
   // focus
   --c-focus: #{$brand-colors-ink};
@@ -105,15 +99,9 @@
   --c-warning: #e3973f;
   --c-grid: #333b42;
   --c-axis: #9aa0a6;
-  --c-party-d1: #8eb7ed;
-  --c-party-d2: #72a1df;
-  --c-party-d3: #4d87d3;
-  --c-party-r1: #ed9b94;
-  --c-party-r2: #e67a75;
-  --c-party-r3: #cf5a55;
-  --c-party-u1: #b8b4ac;
-  --c-party-u2: #a29e96;
-  --c-party-u3: #88847d;
+  --c-party-d: #72a1df;
+  --c-party-r: #e67a75;
+  --c-party-u: #a29e96;
   --c-focus: #cdc9c1;
   --c-link-underline: rgba(230, 122, 117, 0.45);  // derived from night link
   --c-away-wash: rgba(205, 201, 193, 0.05);       // derived from night ink

@@ -217,29 +217,25 @@
   }
 
   function identify(lines, partyFor) {
-    var seen = {};
     var rank = 0, fell = 0;
     return lines.map(function (l) {
       var party = partyFor(l);
-      var ramp = party === 'D' ? 'd' : party === 'R' ? 'r' : 'u';
-      var step, dash;
+      var color = 'odds-c-' + (party === 'D' ? 'd' : party === 'R' ? 'r' : 'u');
+      var dash, weight = '';
       if (l.outside) {
         fell++;
-        step = 3;
         dash = 'odds-f' + fell;
       } else {
         rank++;
-        var k = seen[ramp] = (seen[ramp] || 0) + 1;
-        step = k === 1 ? 1 : k <= 3 ? 2 : 3;
         dash = 'odds-k' + rank;
+        if (rank === 1) weight = 'odds-w1';
       }
-      var color = 'odds-c-' + ramp + step;
       return {
         party: party,
         colorClass: color,
         dashClass: dash,
         faller: !!l.outside,
-        cls: color + ' ' + dash + (l.outside ? ' odds-line--faller' : '')
+        cls: color + ' ' + dash + (weight ? ' ' + weight : '') + (l.outside ? ' odds-line--faller' : '')
       };
     });
   }

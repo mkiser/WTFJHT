@@ -1,6 +1,12 @@
 ---
 title: Day 2150
 date: 2026-12-09 16:17:57 -08:00
+tags:
+- "economy"
+- "congress"
+- "foreign-policy"
+- "russia"
+- "ukraine"
 description: '"Ungrateful."'
 image: "/uploads/day2150trump-4b97c6.jpg"
 todayInOneSentence: 'Trump accused the Federal Reserve of "doing everything possible

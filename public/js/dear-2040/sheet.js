@@ -51,6 +51,16 @@ export function renderSheet(document, letter, {
     date.querySelector('.d40-rd')?.remove();
   }
   date.appendChild(document.createTextNode(letter.dateLabel ?? ''));
+  const yours = own ? msg('letter.yours', undefined, document) : '';
+  if (yours) {
+    const part = document.createElement('span');
+    part.className = 'd40-rs';
+    const dot = document.createElement('span');
+    dot.className = 'd40-rd';
+    dot.textContent = '\u00a0·\u00a0';
+    part.append(dot, yours);
+    date.after(document.createElement('wbr'), part);
+  }
 
   const stamp = slot(sheet, 'stamp');
   if (siteRelative(href)) {

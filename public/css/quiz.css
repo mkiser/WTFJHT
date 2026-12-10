@@ -20,6 +20,7 @@
   --q-gray-2:      var(--c-line-strong, #cccccc); /* gray-2 */
   --q-accent:      var(--c-link, #e0162b); /* brand crimson (OKLCH H24.8) */
   --q-accent-dk:   var(--c-link-hover, #b50f22); /* crimson dark */
+  --q-focus:       var(--c-focus, #1a1a1a);
   --q-accent-wash: var(--c-red-wash, #f6e9e8); /* references the site token directly — drift impossible */
 
   /* Success signal — muted editorial green, WCAG AA 5:1 on white.
@@ -126,7 +127,7 @@
 }
 
 .quiz-returning__btn:focus-visible {
-  outline: 2px solid var(--q-accent);
+  outline: 2px solid var(--q-focus);
   outline-offset: 2px;
   border-radius: 0; /* square (Law II; quiz migration) */
 }
@@ -236,7 +237,7 @@
 }
 
 .quiz-option:focus-visible {
-  outline: 2px solid var(--q-accent);
+  outline: 2px solid var(--q-focus);
   outline-offset: 2px;
 }
 
@@ -414,7 +415,7 @@
 
 .quiz-next-btn:hover  { background: #fff; color: #111; } /* invert — the flat-ink hover */
 .quiz-next-btn:focus-visible {
-  outline: 2px solid var(--q-accent);
+  outline: 2px solid var(--q-focus);
   outline-offset: 2px;
 }
 
@@ -568,7 +569,7 @@
 
 .quiz-share-btn:hover { background: #fff; color: #111; } /* invert — the flat-ink hover */
 .quiz-share-btn:focus-visible {
-  outline: 2px solid var(--q-accent);
+  outline: 2px solid var(--q-focus);
   outline-offset: 2px;
 }
 .quiz-share-btn:disabled {
@@ -594,7 +595,7 @@
 
 .quiz-retake-btn:hover { color: var(--q-accent); text-decoration: underline; }
 .quiz-retake-btn:focus-visible {
-  outline: 2px solid var(--q-accent);
+  outline: 2px solid var(--q-focus);
   outline-offset: 2px;
   border-radius: 0; /* square (Law II; quiz migration) */
 }
@@ -659,7 +660,7 @@
 }
 
 .quiz-subscribe .subscribe-form__input:focus {
-  outline: 2px solid var(--q-accent);
+  outline: 2px solid var(--q-focus);
   outline-offset: 2px;
 }
 

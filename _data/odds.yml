@@ -1,0 +1,133 @@
+# Draft copy for Matt to edit. Every reader-visible string on /odds/ lives here.
+#
+# The page at /odds/ reads this file through Liquid (_includes/odds/dashboard.html)
+# and hands it to public/js/odds/odds.js as JSON. Words in {braces} are filled in
+# by the script; keep the braces when you edit a string.
+
+# Switch to https://pasteup.whatthefuckjusthappenedtoday.com/odds/feed/v1/ once the PasteUp feed ships.
+feed_url: /public/odds/sample/
+# true while feed_url points at the saved sample files; set false with the switch above.
+sample: true
+
+# Machinery, not copy. The feed's own refresh_seconds wins when it sends one.
+refresh_seconds: 60
+stale_minutes: 15
+method_defaults:
+  spread: 10
+  age: 15
+
+copy:
+  headline: What Are the Odds?
+  dek: The 2028 presidential race as the prediction markets price it.
+
+  status:
+    updated: Updated {time}
+    refresh: Refreshes every minute
+    loading: Loading
+    ok: Live
+    degraded: Partial data
+    stale: Stale
+    offline: Offline
+    sample: Sample data
+    sample_note: Saved prices from {time}. Live prices arrive when the odds feed goes live.
+    degraded_note: At least one market did not report. The averages use the rest.
+    stale_note: These prices are more than {minutes} minutes old.
+    failed_note: The latest refresh failed. These prices are from {time}.
+    offline_note: The odds could not load. The page will keep trying.
+    fallback: The odds did not load. Reload the page to try again.
+    noscript: This page needs JavaScript to show the odds.
+
+  tabs:
+    label: Sections
+    overview: Overview
+    president: President
+    democratic-nomination: Democratic nomination
+    republican-nomination: Republican nomination
+    method: How this works
+
+  overview:
+    split_label: "{d_label} {d}, {r_label} {r}"
+    split_note: The two prices can add up to more than 100% because each market sets its own prices.
+    cards_title: Who leads each race
+    card_link: All names
+    chart_title: Party chances over time
+    chart_kicker: Party
+    chart_dek: The average market price for each party to win the White House.
+
+  contests:
+    president:
+      kicker: General election
+      dek: The average market price for each person to win the presidency.
+    democratic-nomination:
+      kicker: Democratic primary
+      dek: The average market price for each person to win the Democratic nomination.
+    republican-nomination:
+      kicker: Republican primary
+      dek: The average market price for each person to win the Republican nomination.
+
+  chart:
+    range_label: Range
+    lines_label: Lines
+    ranges:
+      24h: 24H
+      7d: 7D
+      30d: 30D
+      all: All
+    range_names:
+      24h: Last 24 hours
+      7d: Last 7 days
+      30d: Last 30 days
+      all: All available history
+    line_toggle: "Show {name}"
+    faller_toggle: "Show {name}, who fell in this range"
+    faller_cue: fell
+    faller_was: "· was {peak}"
+    biggest_move: "Biggest move: {name}, {direction} {points} points {range_phrase}."
+    move_up: up
+    move_down: down
+    range_phrases:
+      24h: in 24 hours
+      7d: in 7 days
+      30d: in 30 days
+      all: since {date}
+    latest: Latest
+    hint: Hover or tap the chart to read a moment. With the chart focused, the arrow keys step through time.
+    summary: "{range}. {count} lines: {lines}."
+    loading: Loading the chart.
+    empty: No history for this range yet.
+    error: The chart could not load. It will try again on the next refresh.
+
+  table:
+    caption: "Every name with a price in this race, ranked by chance"
+    rank: "#"
+    name: Name
+    chance: Chance
+    range: Range
+    change_24h: 24h
+    change_7d: 7d
+    venues: Markets
+    showing: Showing the top {shown} of {total} names with a price.
+    also: "Also on the chart: {name}, {value}, down from {peak}."
+
+  change:
+    up: up {value} points
+    down: down {value} points
+    flat: no change
+    unknown: not available
+    unit: pts
+    suffix_24h: in 24 hours
+    column_suffix: change
+
+  method:
+    title: How this works
+    paragraphs:
+      - Each number is an equal average of the prices on three prediction markets, Kalshi, Polymarket and PredictIt.
+      - A market is left out when its gap between the best offer to buy and the best offer to sell is wider than {spread} points, or when its latest price is more than {age} minutes old.
+      - The range is the lowest and highest price among the markets in the average.
+      - These are market prices, not forecasts or polls.
+    as_of: Prices as of {time}.
+    venues_title: Party prices by market
+    venues_caption: Each market's price for the party contest
+    venue: Market
+    average: Average
+    venue_note: A dash means that market was left out of the average.

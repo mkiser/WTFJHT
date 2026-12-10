@@ -93,6 +93,7 @@
       "post_type": {{ post.post_type | default: '' | jsonify }},
       "previewText": {{ post.previewText | default: '' | jsonify }},
       "signoff": {{ post.signoff | default: '' | jsonify }},
+      "lastWeekInOneSentence": {{ post.lastWeekInOneSentence | default: '' | jsonify }},
       "titleDisplay": {{ title_display | jsonify }},
       "contentHtml"  : {{ post.content | jsonify }},
       "dayLabel": {{ norm_title | jsonify }},

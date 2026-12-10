@@ -6,7 +6,7 @@ head_include: collect/head.html
 {% include collect/modules.html %}
 <article class="page d2040-page os-page">
 <div id="one-sentence" class="d2040 os{% if page.os_class %} {{ page.os_class }}{% endif %}" data-view="letters"{% if os_edition %} data-year="{{ os_edition.year }}" data-source="{{ os_edition.data_url | escape }}"{% endif %}>
-<h1 id="os-h1" class="page-title d40-h1"{% if page.os_h1_focus %} tabindex="-1"{% endif %}>{% if page.collect_arrival %}<span data-d40-arrival-when="default">{{ site.data[page.os_data].edition.title | escape }}</span><span data-d40-arrival-when="own">{{ site.data[page.os_data].edition.copy.result | escape }}</span>{% elsif page.os_data %}{{ site.data[page.os_data].edition.title | escape }}{% else %}{{ page.title | escape }}{% endif %}</h1>
+<h1 id="os-h1" class="page-title d40-h1"{% if page.os_h1_focus %} tabindex="-1"{% endif %}>{% if page.os_title_link %}<a href="{{ site.data[page.os_data].landing_url | relative_url }}">{% endif %}{% if page.collect_arrival %}<span data-d40-arrival-when="default">{{ site.data[page.os_data].edition.title | escape }}</span><span data-d40-arrival-when="own">{{ site.data[page.os_data].edition.copy.result | escape }}</span>{% elsif page.os_data %}{{ site.data[page.os_data].edition.title | escape }}{% else %}{{ page.title | escape }}{% endif %}{% if page.os_title_link %}</a>{% endif %}</h1>
 {{ content }}
 {%- if os_edition and page.os_elsewhere != false %}
 {%- for os_other in site.data.one_sentence.editions %}

@@ -13,19 +13,15 @@ import {
   firstOpen,
   formatCount,
   optionsFor,
-  ownRow,
   promptParts,
   publishOutcome,
   pulsePhase,
-  readbackScreen,
-  runsOf,
   submission,
   usedChars,
   createAdapter,
   createOwnStore,
   justKey,
   make,
-  paint,
   readJson,
 } from './live-shared.js';
 
@@ -41,10 +37,12 @@ export function mountLive(win = globalThis.window) {
   const CHALLENGE_WAIT_MS = Number(CONFIG.limits?.challengeWaitMs) || 90000;
   const COPY = ED.copy;
   const SLOTS = ED.slots;
-  const ALL_URL = typeof CONFIG.allUrl === 'string' && CONFIG.allUrl ? CONFIG.allUrl : new URL('all/', win.location.href).pathname;
+  const ALL_URL = typeof CONFIG.allUrl === 'string' && CONFIG.allUrl ? CONFIG.allUrl : new URL('../all/', win.location.href).pathname;
+  const LANDING_URL = typeof CONFIG.landingUrl === 'string' && CONFIG.landingUrl ? CONFIG.landingUrl : new URL('../', win.location.href).pathname;
   const byId = id => document.getElementById(id);
   const calm = win.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = win.matchMedia('(hover: hover) and (pointer: fine)');
+  const phone = win.matchMedia('(max-width: 47.99em)');
 
   if (ALL_URL) {
     const linked = parseLinkedNumber(win.location.search);
@@ -66,7 +64,7 @@ export function mountLive(win = globalThis.window) {
     }
   }
   function showChallenge() {
-    if (!gate || S.view !== 'compose' || S.screen !== readbackScreen(ED)) return;
+    if (!gate || S.view !== 'compose' || S.screen !== endingScreen(ED)) return;
     gate.container.scrollIntoView({ block: 'nearest', behavior: 'auto' });
   }
 
@@ -77,20 +75,18 @@ export function mountLive(win = globalThis.window) {
   const ta = byId('os-ending');
   const counter = byId('os-counter');
   const endErrEl = byId('os-enderr');
-  const finishedEl = byId('os-finished');
   const commit = byId('os-commit');
   const errEl = byId('os-err');
   const publishBtn = byId('os-publish');
   const h1 = byId('os-h1');
 
   const S = {
-    phase: html.dataset.d40State === 'closed' ? 'closed' : 'loading', view: 'compose', screen: 0, holding: false, holdTimer: null, bounce: null,
-    answers: SLOTS.map(() => null), ending: '', error: '', canRetry: false, blocked: false,
+    phase: html.dataset.d40State === 'closed' ? 'closed' : 'loading', view: 'compose', screen: 1, holding: false, holdTimer: null, bounce: null,
+    answers: SLOTS.map(() => null), ending: '', endError: '', error: '', canRetry: false, blocked: false,
     published: false, letter: null, pending: null, sending: false, floor: 0, terms: null, attempt: 0,
     closesAt: typeof CONFIG.closesAt === 'string' ? CONFIG.closesAt : null,
   };
   const ENDING = endingScreen(ED);
-  const READBACK = readbackScreen(ED);
   const problemText = kind => (kind === 'empty' ? COPY.emptyEnding : kind === 'over' ? fill(COPY.overLimit, { limit: formatCount(ED.ending.limit) }) : '');
 
   function showPrompt(text) {
@@ -146,7 +142,7 @@ export function mountLive(win = globalThis.window) {
     ta.style.height = `${Math.max(ta.scrollHeight, S.floor || 0)}px`;
   }
   function markInvalid() {
-    const err = Boolean(S.error) && S.screen === ENDING;
+    const err = Boolean(S.endError) && S.screen === ENDING;
     const over = usedChars(ta.value) > ED.ending.limit;
     endWrap.classList.toggle('is-error', err);
     if (err || over) ta.setAttribute('aria-invalid', 'true');
@@ -159,27 +155,22 @@ export function mountLive(win = globalThis.window) {
       const retry = make(document, 'button', 'd40-link', COPY.retry);
       retry.type = 'button';
       retry.id = 'os-fail-retry';
-      retry.addEventListener('click', sendSentence);
+      retry.addEventListener('click', attemptPublish);
       errEl.append(retry);
     }
     publishBtn.textContent = COPY.publish;
     publishBtn.removeAttribute('aria-busy');
     publishBtn.hidden = S.canRetry || S.blocked;
+    ta.readOnly = S.sending;
   }
   function renderCompose() {
     const k = S.screen;
     const isWord = k >= 1 && k <= SLOTS.length;
     const isEnding = k === ENDING;
-    const isReadback = k === READBACK;
-    byId('os-start').hidden = k > 0;
-    byId('os-flow').hidden = k === 0;
     choicesEl.replaceChildren();
-    promptEl.hidden = isReadback;
     endStep.hidden = !isEnding;
-    finishedEl.hidden = !isReadback;
-    commit.hidden = !isReadback;
-    if (k === 0) return;
-    byId('os-count').textContent = isReadback ? '' : fill(COPY.slotCount, { count: formatCount(k), total: formatCount(SLOTS.length + 1) });
+    commit.hidden = !isEnding;
+    byId('os-count').textContent = fill(COPY.slotCount, { count: formatCount(k), total: formatCount(SLOTS.length + 1) });
     if (isWord) {
       showPrompt(SLOTS[k - 1].prompt);
       renderChoices(k - 1);
@@ -191,24 +182,25 @@ export function mountLive(win = globalThis.window) {
       renderCounter();
       boxFloor();
       autosize();
-      endErrEl.textContent = S.error;
+      endErrEl.textContent = S.endError;
       markInvalid();
-    }
-    if (isReadback) {
-      paint(document, finishedEl, runsOf(ownRow(ED, S.answers, S.ending), ED), 1);
       renderCommit();
     }
   }
+  function flowTop() {
+    const top = root.getBoundingClientRect().top + win.scrollY;
+    const rem = parseFloat(win.getComputedStyle(html).fontSize) || 16;
+    const masthead = document.querySelector('.masthead');
+    const floor = masthead ? masthead.getBoundingClientRect().bottom + win.scrollY : 0;
+    return Math.max(0, floor, top - (phone.matches ? 0 : 3 * rem));
+  }
   function settleScreen(back = false) {
     const k = S.screen;
-    const anchor = root;
-    win.scrollTo(0, Math.max(0, anchor.getBoundingClientRect().top + win.scrollY));
-    if (k === 0) h1.focus({ preventScroll: true });
-    else if (k === READBACK) finishedEl.focus({ preventScroll: true });
-    else if (k === ENDING && finePointer.matches) ta.focus({ preventScroll: true });
+    win.scrollTo(0, flowTop());
+    if (k === ENDING && finePointer.matches) ta.focus({ preventScroll: true });
     else promptEl.focus({ preventScroll: true });
     const body = byId('os-body');
-    if (k > 0 && !calm.matches && typeof body.animate === 'function') {
+    if (!calm.matches && typeof body.animate === 'function') {
       body.animate([{ opacity: 0, transform: `translateY(${back ? '-0.35rem' : '0.35rem'})` }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' });
     }
   }
@@ -217,6 +209,7 @@ export function mountLive(win = globalThis.window) {
     S.holding = false;
     const back = k < S.screen;
     S.screen = k;
+    S.endError = '';
     S.error = '';
     S.canRetry = false;
     S.blocked = false;
@@ -238,7 +231,11 @@ export function mountLive(win = globalThis.window) {
     showScreen(k);
   }
   function goBack() {
-    if (S.holding || S.screen === 0) return;
+    if (S.holding) return;
+    if (S.screen <= 1) {
+      win.location.assign(LANDING_URL);
+      return;
+    }
     showScreen(S.screen - 1);
     if (H.on && H.depth > 0) {
       H.depth -= 1;
@@ -254,10 +251,13 @@ export function mountLive(win = globalThis.window) {
   win.addEventListener('popstate', event => {
     if (S.published || S.view !== 'compose') return;
     H.depth = event.state?.osDepth ?? 0;
-    const k = Math.min(event.state?.osScreen ?? 0, firstOpen(ED, S.answers, S.ending));
+    const k = Math.min(event.state?.osScreen ?? 1, nextOpen());
     if (k !== S.screen) showScreen(k);
   });
 
+  function nextOpen() {
+    return Math.min(firstOpen(ED, S.answers, S.ending), ENDING);
+  }
   function armBounce(el, extraMs) {
     const box = el.getBoundingClientRect();
     S.bounce = { until: win.performance.now() + BOUNCE_MS + extraMs, left: box.left, right: box.right, top: box.top, bottom: box.bottom };
@@ -276,13 +276,8 @@ export function mountLive(win = globalThis.window) {
     S.holding = true;
     S.holdTimer = win.setTimeout(() => {
       S.holding = false;
-      go(firstOpen(ED, S.answers, S.ending));
+      go(nextOpen());
     }, HOLD_MS);
-  }
-  function begin(event) {
-    armBounce(event.currentTarget, 0);
-    gate?.start();
-    go(1);
   }
   choicesEl.addEventListener('click', event => {
     const b = event.target.closest('.os-choice');
@@ -290,11 +285,10 @@ export function mountLive(win = globalThis.window) {
     pick(S.screen - 1, b);
   });
   byId('os-back').addEventListener('click', goBack);
-  byId('os-begin').addEventListener('click', begin);
 
   ta.addEventListener('input', () => {
     S.ending = ta.value;
-    S.error = '';
+    S.endError = '';
     endErrEl.textContent = '';
     renderCounter();
     autosize();
@@ -306,21 +300,21 @@ export function mountLive(win = globalThis.window) {
   ta.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
     event.preventDefault();
-    byId('os-next').focus();
+    publishBtn.focus();
   });
-  byId('os-next').addEventListener('click', event => {
-    S.error = problemText(endingProblem(ED, S.ending));
-    endErrEl.textContent = S.error;
+  function showEndError(kind) {
+    S.endError = problemText(kind);
+    endErrEl.textContent = S.endError;
     markInvalid();
-    if (S.error) {
-      if (finePointer.matches) ta.focus();
-      return;
-    }
-    armBounce(event.currentTarget, 0);
-    go(READBACK);
-  });
+    if (S.endError && finePointer.matches) ta.focus();
+    return Boolean(S.endError);
+  }
+  function attemptPublish() {
+    if (S.sending || showEndError(endingProblem(ED, S.ending))) return;
+    sendSentence();
+  }
   publishBtn.addEventListener('click', event => {
-    if (!isBounce(event)) sendSentence();
+    if (!isBounce(event)) attemptPublish();
   });
   function closedNow() {
     const at = S.closesAt ? Date.parse(S.closesAt) : NaN;
@@ -398,6 +392,10 @@ export function mountLive(win = globalThis.window) {
     if (outcome.kind === 'retry') {
       S.error = COPY.failed;
       S.canRetry = true;
+    } else if (outcome.kind === 'over' || outcome.kind === 'empty') {
+      renderCommit();
+      showEndError(outcome.kind);
+      return;
     } else {
       S.error = outcome.kind === 'closed' ? COPY.closed : problemText(outcome.kind);
       S.blocked = true;
@@ -429,7 +427,7 @@ export function mountLive(win = globalThis.window) {
   function startOver() {
     win.clearTimeout(S.holdTimer);
     Object.assign(S, {
-      screen: 0, holding: false, holdTimer: null, answers: SLOTS.map(() => null), ending: '', error: '',
+      screen: 1, holding: false, holdTimer: null, answers: SLOTS.map(() => null), ending: '', endError: '', error: '',
       canRetry: false, blocked: false, published: false, letter: null, pending: null, sending: false,
     });
     H.depth = 0;
@@ -442,10 +440,10 @@ export function mountLive(win = globalThis.window) {
     S.view = view;
     byId('v-compose').hidden = view !== 'compose';
     byId('v-closed').hidden = view !== 'closed';
-    root.dataset.screen = view === 'compose' && S.screen > 0 ? 'flow' : 'start';
+    root.dataset.screen = view === 'compose' ? 'flow' : 'start';
     if (view === 'compose') renderCompose();
     if (focusTop) {
-      win.scrollTo(0, Math.max(0, root.getBoundingClientRect().top + win.scrollY - 8));
+      win.scrollTo(0, flowTop());
       h1.focus({ preventScroll: true });
     }
   }
@@ -461,18 +459,22 @@ export function mountLive(win = globalThis.window) {
     closeWatch = null;
     if (S.published) return;
     if (S.phase === 'closed') {
-      if (S.view === 'compose' && S.screen > 0) {
+      if (S.view === 'compose') {
         win.clearTimeout(S.holdTimer);
         S.holding = false;
         S.attempt += 1;
         S.sending = false;
         collapseHistory();
-        S.screen = 0;
+        S.screen = 1;
       }
       setView('closed', true);
       return;
     }
     if (S.phase === 'paused' || S.phase === 'unknown') {
+      if (!S.answers.some(Boolean)) {
+        win.location.replace(LANDING_URL);
+        return;
+      }
       setView('compose', false);
       return;
     }
@@ -483,8 +485,13 @@ export function mountLive(win = globalThis.window) {
     }
   }
 
+  if (BROKEN && S.phase !== 'closed') {
+    win.location.replace(LANDING_URL);
+    return { ready: Promise.resolve() };
+  }
   setView(S.phase === 'closed' ? 'closed' : 'compose', false);
-  if (BROKEN) applyPhase('unknown');
+  win.scrollTo(0, flowTop());
+  if (S.phase !== 'closed') gate?.start();
   const ready = adapter.pulseCounts().then(result => {
     const phase = pulsePhase(result);
     applyPhase(phase || 'unknown', result?.data?.closesAt || null);

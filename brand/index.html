@@ -346,7 +346,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
     <tr><td>link hover</td><td class="mono">#ef8d88 — hover goes LIGHTER on dark</td><td class="mono">7.42:1</td></tr>
     <tr><td>accent (borders/fills only, never text)</td><td class="mono">#da4b49</td><td class="mono">4.27:1 UI</td></tr>
     <tr><td>success / warning</td><td class="mono">#5cb389 · #e3973f</td><td class="mono">6.94 · 7.36</td></tr>
-    <tr><td>grid / axis / focus</td><td class="mono">#333b42 · #9aa0a6 · #e67a75</td><td class="mono">— · 6.68 · 6.22</td></tr>
+    <tr><td>grid / axis / focus</td><td class="mono">#333b42 · #9aa0a6 · #cdc9c1</td><td class="mono">— · 6.68 · 10.68</td></tr>
   </table>
   <div class="spec night"><div class="spec-head"><span>night preview · strong steps 700→600 against halation · scoped grayscale antialiasing</span></div>
     <div class="spec-body"><div style="font-weight:600;font-size:1.3rem;line-height:1.25">Day 1947: “A little bit nasty.”</div>
@@ -446,7 +446,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
   <div class="spec"><div class="spec-head"><span>THE PROSE — Georgia · the news itself</span><span>Georgia, 'Times New Roman', Times, serif</span></div>
     <div class="spec-body" style="font-family:Georgia,'Times New Roman',serif;font-size:1.1rem;line-height:1.62">Warm, sturdy, screen-native serif. Every paragraph of every daily edition. The texture of Georgia against flat sans chrome <em>is</em> the reading identity.</div></div>
   <div class="spec"><div class="spec-head"><span>THE INSTRUMENT — system mono · data, counts, keyboard hints</span><span>Menlo, Monaco, "Courier New", monospace</span></div>
-    <div class="spec-body" style="font-family:Menlo,Monaco,monospace;font-size:.85rem;font-variant-numeric:tabular-nums">653 posts · PRESS 1–4 TO ANSWER · 68,469 external links</div></div>
+    <div class="spec-body" style="font-family:Menlo,Monaco,monospace;font-size:.85rem;font-variant-numeric:tabular-nums">653 posts · Press 1–4 to answer · 68,469 external links</div></div>
   <p>The fourth voice is paper: print sets body in Times at 11pt — its own hand-tuned
      system, exempt from the screen scale (Chapter 27). The root font-size is fluid and
      rem-based — <span class="mono">clamp(1.0625rem, 1.0125rem + 0.2vw, 1.125rem)</span>
@@ -477,7 +477,8 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
   <div class="spec"><div class="spec-head"><span>label · sans 600 · 0.75rem · lh 1.25 · CAPS +0.06em · standing labels — the floor</span><span>12.75–13.5px</span></div>
     <div class="spec-body" style="font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b6b6b">About · Resources · Latest Episode · Follow</div></div>
   <div class="spec"><div class="spec-head"><span>data · MONO · 0.85rem standalone / max(0.85em, 0.8rem) inline · tabular-nums</span><span>counts, kbd, readouts</span></div>
-    <div class="spec-body"><span style="font-family:Menlo,Monaco,monospace;font-size:.85rem;font-variant-numeric:tabular-nums">1,087</span> · <span style="font-family:Menlo,Monaco,monospace;font-size:.85em">PRESS 1–4 TO ANSWER</span></div></div>
+    <div class="spec-body"><span style="font-family:Menlo,Monaco,monospace;font-size:.85rem;font-variant-numeric:tabular-nums">1,087</span> · <span style="font-family:Menlo,Monaco,monospace;font-size:.85em">Press 1–4 to answer</span></div></div>
+  <p>Amended 2026-12-07: caps belong only to standing site chrome, such as the footer column heads. Content furniture, a game's or a page's own labels included, takes the meta role in sentence case. The data role never changes case: a keyboard hint reads as written, "Press 1–4 to answer".</p>
 </section>
 
 <section class="chap" id="c9">
@@ -542,7 +543,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
       footnote marker<a href="#" style="color:#e0162b;font-weight:700;margin-left:.1rem;text-decoration:none">1</a></div></div>
   <div class="spec"><div class="spec-head"><span>code · mono 85% #9d4450 on surface, square · pre · kbd hints → data role</span></div>
     <div class="spec-body" style="font-size:1rem">Inline <code style="color:#9d4450;border-radius:0">--c-link: #e0162b</code> ·
-      <span style="font-family:Menlo,Monaco,monospace;font-size:.8rem;letter-spacing:.04em;color:#6b6b6b">PRESS 1–4 TO ANSWER</span></div></div>
+      <span style="font-family:Menlo,Monaco,monospace;font-size:.85rem;color:#6b6b6b">Press 1–4 to answer</span></div></div>
   <p style="font-size:.88rem"><code>small</code>, <code>sub</code>, <code>sup</code>,
      <code>s</code>, <code>u</code> ride browser defaults inside their context's role —
      styling them would be a tenth size by the back door.</p>
@@ -561,7 +562,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
     <tr><td><b>The aside list</b></td><td>secondary 0.9rem sans</td><td>Notables, related, sub-story lists — subordinate to prose by editorial design. The editor declares hierarchy; the role table supplies the size.</td></tr>
     <tr><td><b>The sources line</b></td><td>prose, inline</td><td>(<a href="#" style="color:#e0162b">New York Times</a> / <a href="#" style="color:#e0162b">Bloomberg</a>) — parenthesized crimson links at full prose size. Never footnoted, never shrunk.</td></tr>
     <tr><td><b>Byline / dateline</b></td><td>meta 0.8rem sans</td><td>"By Matt Kiser · May 20, 2026, 3:39pm PT" — quiet furniture under the headline.</td></tr>
-    <tr><td><b>Kicker / eyebrow</b></td><td>label · caps</td><td>LATEST EPISODE · always above the thing it announces, never interactive. Amended 2026-11-06: never above a display headline. A page, a post, and a site banner open on the headline.</td></tr>
+    <tr><td><b>Kicker / eyebrow</b></td><td>label · caps</td><td>LATEST EPISODE · always above the thing it announces, never interactive. Amended 2026-11-06: never above a display headline. A page, a post, and a site banner open on the headline. Amended 2026-12-07: caps only on standing site chrome (Ch. 08); a kicker on content takes the meta role in sentence case.</td></tr>
     <tr><td><b>The deck</b></td><td>1.25rem sans, lh 1.7</td><td>The standing intro paragraph (subscribe module). Serif-italic decks are reserved for editorial pages.</td></tr>
     <tr><td><b>Georgia italic</b></td><td>—</td><td>Belongs to the editorial apparatus: TIOS kicker, quoted titles, deck moments. Never random emphasis, never UI.</td></tr>
     <tr><td><b>Captions &amp; footnotes</b></td><td>secondary</td><td>Content, not furniture — 0.9rem floor.</td></tr>
@@ -659,7 +660,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
   <h3>Links &amp; focus</h3>
   <p>Prose links: crimson with a 40%-crimson underline, full color on hover. Tags and
      index links are underlined text that hover crimson — links speak link. On dark
-     grounds links wear white with a soft white underline. Focus: 2px crimson outline on
+     grounds links wear white with a soft white underline. Focus: 2px ink outline on
      light, 2px white on dark, offset 2px — everywhere, no exceptions.</p>
   <p>Amended 2026-11-06: in a site banner, a bold link is the call to action. It follows the masthead CTA (Ch. 16): the ground's strong ink with a soft underline that fills to solid on hover, on every ground. Plain banner links keep the link color of their ground (Plate VIII).</p>
 </section>
@@ -693,6 +694,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
      and <code>--c-ink</code> text at weight 600. On hover and focus-visible it inverts:
      day takes a #111 fill with white text; night takes a white fill with #111 text. It is
      scoped to the bookshelf entry; the one primary button rule is unchanged.</p>
+  <p>Amended 2026-12-07: any surface may carry one framed secondary button, on the bookshelf spec, under its one primary. WTF is Civics? uses it for "play another round".</p>
   <p>Amended 2026-11-06: a site banner may carry action cards. They are the money object, not a second primary button. On slate, navy, and night wash the card inverts at rest: white fill, ink type, #d9d9d9 hover. A lone card takes one grid cell, and an aside list may sit beside it. Other banner calls to action take a bold link (Ch. 15).</p>
 </section>
 
@@ -880,6 +882,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
      their labels and captions hold the role scale. Two brand-chrome sizes are
      ratified off-scale: the masthead title and the author hero, both 2rem.</p>
   <p>Amended 2026-11-06: the Dashboard's counter numeral is the reference: sans 600, 2rem, 1.75rem on small screens. The site banner's counter uses that numeral with tabular and lining figures, and its captions follow the counter label: 0.8rem, no caps. Mono stays the data role at 0.85rem (Ch. 08).</p>
+  <p>Amended 2026-12-07: a share grid is an instrument. A right answer is a filled ink square, a miss is a 2px <code>--c-line-strong</code> outline, and the grid never uses crimson. Its legend takes the secondary role.</p>
   <p><b>Current Mood (2026-11-23):</b> All Time reuses the Big Grid's Sunday-first weeks,
      month labels, neutral empty cells, and crimson minimap viewport. A sent mood carries its
      leading glyph and a mono count when it has repeats or multiple emojis. Missing sends and
@@ -908,9 +911,10 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
      cannot drift from this book. Square throughout, flat throughout, the one button
      spec with the invert hover, the prose column. Motion is color shift, fade and
      short vertical travel: the question panel lifts 6px as it fades out, feedback rises 8px
-     in, the score reveal rises 12px. A wrong answer shakes 4px side to side. Nothing scales. Serif questions at heading scale, crimson
-     selection, success green only as machinery, mono keyboard hints. Every state —
+     in, the score reveal rises 12px. A wrong answer shakes 4px side to side. Nothing scales. Serif questions at heading scale, ink
+     selection (Ch. 17), success green only as machinery, mono keyboard hints. Every state —
      unanswered, correct, incorrect, results, retake — passes the contrast floors.</p>
+  <p>Amended 2026-12-07: every selection card follows Chapter 17, an ink-strong border and surface fill; crimson marks only wrong answers and links. A misconception note sits right under the verdict in the body role, with no box and no label, before the Georgia explainer. Keyboard hints show only on devices with a mouse or trackpad and a hover state.</p>
 </section>
 
 <section class="chap" id="c26">
@@ -1020,14 +1024,14 @@ link #e0162b · hover #b50f22 · accent #b50f22
 danger #b50f22 · deep #96101d
 wash #f6e9e8 · tint #ebccc9
 blue #0052a5 · success #2f7d5c · warning #b45309
-grid #aeb6bd · axis #64707a · focus #e0162b
+grid #aeb6bd · axis #64707a · focus #1a1a1a
 
 /* night */
 bg #16191d · surface #22262b · line #2c3138
 ink #cdc9c1 · meta #9aa0a6
 link #e67a75 · hover #ef8d88
 accent #da4b49 (borders/fills only)
-success #5cb389 · warning #e3973f · focus #e67a75
+success #5cb389 · warning #e3973f · focus #cdc9c1
 
 /* site banner — slate and navy pinned at night */
 slate #3a414a · meta #c3ccd6 · rule #64707a

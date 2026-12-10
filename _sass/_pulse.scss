@@ -90,9 +90,9 @@
   transition: border-color $transition-fast;
 
   &:focus {
-    outline: none;
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
     border-color: $gray-3;
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
   }
 
   &::placeholder {
@@ -132,7 +132,7 @@
   }
 
   &:focus {
-    outline: 2px solid $red;
+    outline: 2px solid var(--c-focus);
     outline-offset: 2px;
   }
 

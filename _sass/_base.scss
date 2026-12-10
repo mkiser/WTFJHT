@@ -38,9 +38,20 @@ a {
     text-decoration: underline;
   }
 
+  &:focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+
   strong {
     color: inherit;
   }
+}
+
+.site-nav,
+.masthead,
+.footer {
+  --c-focus: #fff;
 }
 
 table {

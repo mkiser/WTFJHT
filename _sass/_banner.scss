@@ -5,6 +5,7 @@
   --b-meta: #c3ccd6;
   --b-rule: #64707a;
   --b-link: #fff;
+  --c-focus: #fff;
   --b-line: rgba(255, 255, 255, 0.55);
   --b-alarm: #fff;
 }
@@ -16,6 +17,7 @@
   --b-meta: #aac7ee;
   --b-rule: #aac7ee;
   --b-link: #fff;
+  --c-focus: #fff;
   --b-line: rgba(255, 255, 255, 0.55);
   --b-alarm: #fff;
 }
@@ -177,7 +179,7 @@
 .banner__body strong a:hover { text-decoration-color: currentColor; }
 
 .banner__body a:focus-visible {
-  outline: 2px solid var(--b-link);
+  outline: 2px solid var(--c-focus);
   outline-offset: 2px;
 }
 
@@ -226,6 +228,8 @@
   text-decoration: none;
 }
 
+.banner__body .pkg > a:focus-visible { outline-color: #fff; }
+
 .banner--slate .banner__body .pkg,
 .banner--navy .banner__body .pkg,
 [data-theme="night"] .banner--wash .banner__body .pkg { background: #fff; }
@@ -241,7 +245,7 @@
 .banner--slate .banner__body .pkg > a:focus-visible,
 .banner--navy .banner__body .pkg > a:focus-visible,
 [data-theme="night"] .banner--wash .banner__body .pkg > a:focus-visible {
-  outline-color: #111;
+  outline-color: #{$brand-colors-ink};
   outline-offset: -6px;
 }
 

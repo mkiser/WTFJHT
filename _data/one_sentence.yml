@@ -4,7 +4,7 @@ editions:
   dek: "Two years after Election Day 2024."
   url: /one-sentence/2026/
   count:
-  visible: false
+  visible: true
   data_url: ""
 - year: 2025
   title: "Your Last Year in One Sentence."

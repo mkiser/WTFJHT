@@ -185,8 +185,16 @@
 
 // Very small mobile
 @media (max-width: 380px) {
+  // At 200% zoom a phone is ~195px wide: let the links drop to a second row
+  // instead of running off the screen (WCAG 1.4.10 reflow).
+  .nav-container {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
   .nav-links {
     gap: 0.4rem;
+    flex-wrap: wrap;
 
     // Hide "About" on very small screens to save space
     li:first-child {

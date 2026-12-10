@@ -1,0 +1,51 @@
+{%- comment -%}
+  One chart panel: header, range chips, line toggles, the SVG chart and its readout.
+  Params: slug (party | president | democratic-nomination | republican-nomination),
+  kicker, title (optional; the script fills the contest title from the feed when absent),
+  dek, toggles (true to show line toggles), range (default range key).
+{%- endcomment -%}
+{%- assign oc = site.data.odds.copy -%}
+{%- assign panel_range = include.range | default: "7d" -%}
+<section class="odds-chart-panel" data-odds-chart-panel="{{ include.slug }}" data-odds-range-default="{{ panel_range }}" aria-labelledby="odds-chart-title-{{ include.slug }}">
+  <header class="odds-chart-panel__header">
+    <p class="odds-chart-panel__kicker">{{ include.kicker }}</p>
+    <h2 class="odds-chart-panel__title" id="odds-chart-title-{{ include.slug }}" data-odds-contest-title="{% unless include.title %}{{ include.slug }}{% endunless %}">{% if include.title %}{{ include.title }}{% else %}<span class="odds-skeleton-line odds-skeleton-line--title" aria-hidden="true"></span>{% endif %}</h2>
+    <p class="odds-chart-panel__dek">{{ include.dek }}</p>
+  </header>
+
+  <div class="odds-chart-panel__toolbar">
+    <div class="odds-control">
+      <span class="odds-control__label" id="odds-range-label-{{ include.slug }}">{{ oc.chart.range_label }}</span>
+      <div class="odds-chips" role="radiogroup" aria-labelledby="odds-range-label-{{ include.slug }}" data-odds-ranges>
+        {%- for r in oc.chart.ranges %}
+        <button type="button" class="odds-chip" role="radio" aria-checked="{% if r[0] == panel_range %}true{% else %}false{% endif %}" tabindex="{% if r[0] == panel_range %}0{% else %}-1{% endif %}" data-odds-range="{{ r[0] }}" aria-label="{{ oc.chart.range_names[r[0]] }}">{{ r[1] }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- if include.toggles %}
+    <div class="odds-control odds-control--lines">
+      <span class="odds-control__label" id="odds-lines-label-{{ include.slug }}">{{ oc.chart.lines_label }}</span>
+      <div class="odds-chips" role="group" aria-labelledby="odds-lines-label-{{ include.slug }}" data-odds-toggles>
+        <span class="odds-skeleton-line odds-skeleton-line--chips" aria-hidden="true"></span>
+      </div>
+    </div>
+    {%- endif %}
+  </div>
+
+  <p class="odds-chart-panel__move" data-odds-move hidden></p>
+
+  <div class="odds-chart" data-odds-chart>
+    <p class="odds-readout" data-odds-readout></p>
+    <div class="odds-chart__frame" tabindex="0" role="group" aria-labelledby="odds-chart-title-{{ include.slug }}" aria-describedby="odds-chart-summary-{{ include.slug }} odds-chart-hint-{{ include.slug }}" data-odds-frame>
+      <div class="odds-skeleton odds-skeleton--chart" aria-hidden="true" data-odds-skeleton>
+        <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+        <span class="odds-skeleton-line"></span>
+        <span class="odds-skeleton-line odds-skeleton-line--narrow"></span>
+      </div>
+      <p class="odds-chart__message" data-odds-chart-message hidden></p>
+    </div>
+    <p class="odds-chart__summary sr-only" id="odds-chart-summary-{{ include.slug }}" data-odds-summary>{{ oc.chart.loading }}</p>
+    <p class="sr-only" data-odds-live aria-live="polite" aria-atomic="true"></p>
+    <p class="odds-chart__hint" id="odds-chart-hint-{{ include.slug }}">{{ oc.chart.hint }}</p>
+  </div>
+</section>

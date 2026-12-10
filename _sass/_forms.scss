@@ -35,9 +35,9 @@
   box-sizing: border-box;
 
   &:focus {
-    outline: none;
-    border-color: $gray-3;
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+    box-shadow: none;
   }
 }
 
@@ -151,7 +151,7 @@
   }
 
   &:focus {
-    outline: 2px solid $red;
+    outline: 2px solid var(--c-focus);
     outline-offset: 2px;
   }
 

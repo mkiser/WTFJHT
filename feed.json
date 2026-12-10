@@ -26,10 +26,11 @@ sitemap: false
     {% for post in site.posts limit:50 %}
     {% assign canonical = site.url | append: site.baseurl | append: post.url %}
     {% assign tios = post.todayInOneSentence %}
+    {%- assign lwios = '' %}{% if post.post_type == 'week-in-review' %}{% assign lwios = post.lastWeekInOneSentence | default: '' %}{% endif %}
     {% assign image = site.url | append: site.baseurl | append: post.image %}
 
     {% capture summary_text -%}
-      {{ tios | default: post.description | default: post.excerpt | strip_html | strip | smartify | replace: "\n"," " }}
+      {{ tios | default: lwios | default: post.description | default: post.excerpt | strip_html | strip | smartify | replace: "\n"," " }}
     {%- endcapture %}
 
     {% capture href_abs %}href="{{ site.url }}{{ site.baseurl }}/{% endcapture %}
@@ -72,6 +73,10 @@ sitemap: false
 
       {% if tios and tios != '' %}
         <p><em><strong>Today in one sentence</strong>: {{ tios | smartify }}</em></p>
+        <hr>
+      {% endif %}
+      {%- if lwios and lwios != '' %}
+        <p><em><strong>Last week in one sentence</strong>: {{ lwios | smartify }}</em></p>
         <hr>
       {% endif %}
 

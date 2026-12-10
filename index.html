@@ -55,6 +55,14 @@ seo:
         </p>
         <hr>
         {% endif %}
+        {%- if page.post_type == 'week-in-review' and page.lastWeekInOneSentence and page.lastWeekInOneSentence != '' %}
+        <p class="tios">
+          <span class="tios__title"><span class="tios__prefix">Last Week in </span><strong>One Sentence</strong><span class="tios__dot">.</span></span>
+          <span class="tios__divider"></span>
+          {% assign lwios_raw = page.lastWeekInOneSentence | smartify | strip %}{% assign lwios_last = lwios_raw | slice: -1 %}{% if lwios_last == '.' %}{% assign lwios_len = lwios_raw.size | minus: 1 %}{% assign lwios_text = lwios_raw | truncate: lwios_len, '' | replace: '; ', '<span class="sr-only">; </span> <span class="tios__pilcrow" aria-hidden="true">¶</span> ' %}{% else %}{% assign lwios_text = lwios_raw | replace: '; ', '<span class="sr-only">; </span> <span class="tios__pilcrow" aria-hidden="true">¶</span> ' %}{% endif %}<span class="tios__body">{{ lwios_text }}<span class="tios__dot">.</span></span>
+        </p>
+        <hr>
+        {% endif %}
       {{ page.content | extlinks }}
     </div>
 

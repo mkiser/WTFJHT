@@ -1,7 +1,8 @@
 collect_live: true
 api_base: "https://whatthefuckjusthappenedtoday.com/api/collect/one-sentence"
 turnstile_site_key: "0x4AAAAAAFw5FyxcorsUucbq"
-write_url: "/one-sentence/2026/"
+landing_url: "/one-sentence/2026/"
+write_url: "/one-sentence/2026/write/"
 all_url: "/one-sentence/2026/all/"
 limits:
   pageSize: 24
@@ -15,11 +16,11 @@ edition:
   series:
     url: "/one-sentence/"
   intro:
+    - "Most days, you just hear from me. But today, you get to hear from each other."
     - "In 2025, I asked readers to reflect on how they felt one year after Trump won the presidential election. Your Last Year in One Sentence was an exercise that asked you to reflect on how you felt before the election, immediately after the results, a year later, and as you look toward the future."
     - "Now, two years since Election Day 2024, I'm asking you the same questions: How did you feel then? How are you feeling now? And how are you thinking about the future as we head into 2027?"
-    - "I'll guide you through choosing a few words, and then you'll finish the sentence yourself."
-    - "Once you publish your anonymous \"one sentence,\" it will immediately join the public WTFJHT time capsule for others to read and reflect on about how we felt and what we thought might come next."
-    - "Most days, you just hear from me. But today, you get to hear from each other."
+    # - "I'll guide you through choosing a few words, and then you'll finish the sentence yourself."
+    - "Once you publish your anonymous \"one sentence,\" it will immediately join the public WTFJHT time capsule for others to read and reflect on about how we felt and what we think comes next."
     - "Thanks for being part of and adding your voice to this project. I’m glad you’re here."
   signature: "–MATT"
   frame:
@@ -175,7 +176,7 @@ edition:
     readOthers: "Read the others →"
     closed: "This one’s closed. I’m not taking new sentences, and everything you wrote stays up."
     writeYours: "Write your sentence"
-    wallFrame: "Two years since Election Day 2024, I asked how you felt then, how you’re feeling now, and how you’re thinking about the future as we head into 2027. Below is everything you’ve told me so far."
+    wallFrame: "It's been two years since Election Day 2024. How did you feel then? How you’re feeling now? And how are you thinking about the future as we head into 2027? Below is everything you’ve told me so far."
     wallFrameOwn: "Most days, you just hear from me. But today, you get to hear from each other. Below is everything everyone else has told me so far."
     pinnedLabel: "One of {total} sentences from {title}"
     pinnedMore: "Explore all {total}"
@@ -229,7 +230,6 @@ edition:
     permalink: "whatthefuckjusthappenedtoday.com/one-sentence/2026/?n={n}"
     back: "Back"
     start: "Start"
-    seeSentence: "See your sentence"
     choose: "Choose one"
     required: "Choose a word here first."
     noscript: "JavaScript is required. Turn on JavaScript in your browser to write and read the sentences."

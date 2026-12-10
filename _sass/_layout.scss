@@ -652,7 +652,7 @@ div.flex-item ul.package {
     min-height: 46px;
 
     &:focus {
-      outline: 2px solid $link-color;
+      outline: 2px solid var(--c-focus);
       outline-offset: 2px;
     }
   }
@@ -673,6 +673,11 @@ div.flex-item ul.package {
     &:hover {
       background-color: #fff; // invert — the flat-ink hover
       color: #111;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--c-focus);
+      outline-offset: 2px;
     }
   }
 

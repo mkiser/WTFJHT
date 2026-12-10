@@ -81,7 +81,7 @@ html:not(.os-js):not(.d40-js) .os-needs-js { display: none; }
 .page .os p.os-edition-dek { margin: 0.5rem 0 0; font-family: var(--d40-serif); font-size: $font-size-xl; line-height: $line-height-prose; color: var(--d40-ink); }
 .page .os p.os-edition-stamp { margin: 1rem 0 0; }
 
-.os #os-dlg { --d40-focus: #e67a75; box-sizing: border-box; width: min(32rem, calc(100% - 1.5rem)); max-width: none; padding: 0; background: transparent; border: 0; color: rgba(255, 255, 255, 0.7); font-family: $carousel-sans; }
+.os #os-dlg { --d40-focus: #cdc9c1; box-sizing: border-box; width: min(32rem, calc(100% - 1.5rem)); max-width: none; padding: 0; background: transparent; border: 0; color: rgba(255, 255, 255, 0.7); font-family: $carousel-sans; }
 .os #os-dlg[open] { display: grid; gap: 0.5rem; }
 .os #os-dlg::backdrop { background: linear-gradient(rgba(0, 0, 0, 0.97), rgba(0, 0, 0, 0.97)), rgba(0, 0, 0, 0.97); }
 .os #os-dlg :focus-visible { outline: 2px solid var(--d40-focus); outline-offset: 2px; }

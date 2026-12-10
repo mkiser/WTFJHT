@@ -5,7 +5,7 @@ description: "Two years after Election Day 2024."
 image: "/uploads/og-image.jpg"
 permalink: /one-sentence/2026/
 sitemap: false
-os_view: live
+os_view: live-landing
 os_year: 2026
 os_class: os-live
 os_data: one_sentence_2026
@@ -13,8 +13,8 @@ os_h1_focus: true
 os_elsewhere: false
 collect_mode: worker
 collect_data: one_sentence_2026
-collect_entry: one-sentence/live
-collect_modules: [collect/base, collect/kit, collect/turnstile, one-sentence/shared, one-sentence/live-shared]
+collect_entry: one-sentence/live-landing
+collect_modules: [collect/base, collect/kit, one-sentence/shared, one-sentence/live-shared]
 collect_lazy: [collect/share, letterhead, one-sentence/share]
 collect_reads: [counts]
 ---
@@ -22,7 +22,6 @@ collect_reads: [counts]
 {%- assign ed = os_live.edition -%}
 {%- assign copy = ed.copy -%}
 {% include one-sentence/live-data.html %}
-<noscript><p class="d40-pubnote os-noscript">{{ copy.noscript | escape }}</p></noscript>
 <div class="d40-state os-unavailable" data-d40-block="load-failure" hidden>
 {%- assign load_failed = copy.loadFailed | split: '{retry}' %}
 <p>{{ load_failed[0] | escape }}<button type="button" class="d40-link os-inline">{{ copy.retry | escape }}</button>{{ load_failed[1] | escape }}</p>
@@ -34,43 +33,8 @@ collect_reads: [counts]
 {%- endfor %}
 <p class="d40-sig">{{ ed.signature | escape }}</p>
 <div class="os-start-actions">
-<button type="button" id="os-begin" class="jaq-btn" data-d40-script>{{ copy.start | escape }}</button>
+<a id="os-begin" class="jaq-btn" href="{{ os_live.write_url | relative_url }}" data-d40-script>{{ copy.start | escape }}</a>
 <a id="os-read" class="d40-link d40-quiet" href="{{ os_live.all_url | relative_url }}">{{ copy.readAll | escape }}</a>
-</div>
-</div>
-<div id="os-flow" class="os-flow" hidden>
-<div class="os-flowtop">
-<button type="button" id="os-back" class="d40-link d40-quiet os-back">{{ copy.back | escape }}</button>
-<p id="os-count" class="os-count"></p>
-</div>
-<div id="os-sheet" class="d40-item os-flowsheet" data-tilt="0">
-<div class="d40-sheet">
-<div id="os-body" class="d40-body">
-<p id="os-prompt" class="os-prompt" tabindex="-1"></p>
-<div id="os-choices" class="survey-options os-choices" role="group" aria-labelledby="os-prompt"></div>
-<div id="os-endstep" hidden>
-<div id="os-endwrap" class="os-endwrap">
-<textarea id="os-ending" class="os-endbox" rows="3" enterkeyhint="done" autocapitalize="none" aria-labelledby="os-prompt" aria-describedby="os-hint os-counter" placeholder="{{ ed.ending.placeholder | escape }}"></textarea>
-</div>
-<div id="os-under" class="os-under">
-<p id="os-hint" class="os-hint"></p>
-<p id="os-counter" class="d40-counter" hidden></p>
-</div>
-<div id="os-enderr" class="d40-err os-enderr" role="alert"></div>
-<button type="button" id="os-next" class="jaq-btn os-endnext">{{ copy.seeSentence | escape }}</button>
-</div>
-<p id="os-finished" class="d40-para os-sentence os-finished" tabindex="-1" hidden></p>
-</div>
-</div>
-</div>
-<div id="os-commit" class="d40-commit" hidden>
-<div id="os-terms" class="d40-confirm">
-<p class="d40-notice">{{ copy.confirmNotice | escape }}</p>
-<p>{{ copy.confirmCaution | escape }}</p>
-</div>
-<div id="os-gate" class="os-gate"></div>
-<button type="button" id="os-publish" class="jaq-btn">{{ copy.publish | escape }}</button>
-<div id="os-err" class="d40-err" role="alert"></div>
 </div>
 </div>
 </section>

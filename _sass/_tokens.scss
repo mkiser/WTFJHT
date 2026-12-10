@@ -48,7 +48,7 @@
   --c-axis: #64707a;
 
   // focus
-  --c-focus: #e0162b;
+  --c-focus: #{$brand-colors-ink};
 
   // functional overlays (alpha allowed here — never for light reds)
   --c-link-underline: #{$brand-colors-link-underline};
@@ -95,7 +95,7 @@
   --c-warning: #e3973f;
   --c-grid: #333b42;
   --c-axis: #9aa0a6;
-  --c-focus: #e67a75;
+  --c-focus: #cdc9c1;
   --c-link-underline: rgba(230, 122, 117, 0.45);  // derived from night link
   --c-away-wash: rgba(205, 201, 193, 0.05);       // derived from night ink
 }

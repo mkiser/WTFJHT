@@ -1,0 +1,930 @@
+// ==========================================================================
+// What Are the Odds? — /odds/ (odds/index.html, _includes/odds/*)
+// ==========================================================================
+// An instrument in the prose column (brand book ch. 24), built on the Ulcer
+// Index vocabulary: chart panel (kicker / title / dek / toolbar), chip
+// controls, module skeletons, static fallback. Square and flat throughout
+// (Laws II, V). Blue is the partisan-D series only (Law I); every other
+// mark is crimson family or ink, told apart by dash pattern and a direct
+// label so the charts read in grayscale (Law IV). Direction carries ▴/▾.
+
+.odds {
+  // Law I: #0052a5 by day; the ratified night accent #4d87d3 at night (ch. 06, 2026-06-12).
+  --odds-dem: var(--c-brand-blue);
+  --odds-rep: var(--c-link);
+  // Candidate series, assigned by rank. Blue and crimson mean Democratic and
+  // Republican on this page, so candidate lines stay neutral: ink steps plus
+  // the dash pattern of each rank tell them apart, in color or in grayscale.
+  --odds-s1: var(--c-ink);
+  --odds-s2: var(--c-ink-medium);
+  --odds-s3: var(--c-axis);
+  --odds-s4: var(--c-ink);
+  --odds-s5: var(--c-ink-medium);
+  --odds-s6: var(--c-axis);
+  --odds-s7: var(--c-ink);
+  --odds-s8: var(--c-ink-medium);
+  --odds-chart-h: 300px;
+
+  margin-bottom: 2rem;
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+[data-theme="night"] .odds {
+  --odds-dem: #4d87d3;
+}
+
+// ---------- status line ----------
+
+.odds-status {
+  margin: -1rem 0 0;
+}
+
+.odds .odds-status__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+  margin: 0;
+  font-size: 0.8rem; // meta
+  line-height: 1.4;
+  color: var(--c-meta);
+}
+
+.odds-status__badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--c-ink-strong);
+}
+
+.odds-status__dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid currentColor;
+  vertical-align: 0.05em;
+}
+
+.odds-status[data-odds-status="ok"] .odds-status__dot {
+  background: var(--c-success);
+  border-color: var(--c-success);
+}
+
+.odds-status[data-odds-status="degraded"] .odds-status__dot,
+.odds-status[data-odds-status="stale"] .odds-status__dot {
+  background: var(--c-warning);
+  border-color: var(--c-warning);
+}
+
+.odds-status[data-odds-status="offline"] .odds-status__dot {
+  background: var(--c-link);
+  border-color: var(--c-link);
+}
+
+.odds-status[data-odds-status="sample"] .odds-status__dot,
+.odds-status[data-odds-status="loading"] .odds-status__dot {
+  background: transparent;
+  border-color: var(--c-meta);
+}
+
+.odds .odds-status__note {
+  margin: 0.4rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--c-ink-strong); // the "marked" callout tier (ch. 18)
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--c-ink-strong);
+}
+
+.odds[data-odds-state="stale"] .odds-hero__stat-value {
+  color: var(--c-ink-medium);
+}
+
+// ---------- boot fallback / noscript / offline ----------
+
+.odds .odds-fallback,
+.odds .odds-noscript {
+  display: none;
+  margin: 1.5rem 0 0;
+  padding: 1rem;
+  background: var(--c-surface);
+  font-size: 0.9rem;
+  color: var(--c-ink-strong);
+}
+
+.odds .odds-noscript {
+  display: block;
+}
+
+.odds[data-odds-state="fallback"] {
+  .odds-fallback {
+    display: block;
+  }
+
+  .odds-status,
+  .odds-tabs,
+  .odds-panels {
+    display: none;
+  }
+}
+
+.odds[data-odds-state="offline"] {
+  .odds-tabs,
+  .odds-panels {
+    display: none;
+  }
+}
+
+// ---------- tabs ----------
+
+.odds-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin: 1.5rem 0 1.75rem;
+  border-bottom: 1px solid var(--c-line-strong);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.odds-tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  margin: 0 0 -1px;
+  padding: 0.5rem 0.4rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--c-ink-medium);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  &:first-child {
+    padding-left: 0;
+  }
+
+  &:last-child {
+    padding-right: 0;
+  }
+
+  &:hover {
+    color: var(--c-ink);
+  }
+
+  &[aria-selected="true"] {
+    color: var(--c-ink-strong);
+    border-bottom-color: var(--c-ink-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: -2px; // the strip scrolls, so the ring sits inside it
+  }
+}
+
+.odds-panel:focus-visible,
+.odds-chart__frame:focus-visible,
+.odds-table-wrap:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+// ---------- shared heads ----------
+
+.odds-section-title,
+.odds-hero__title,
+.odds-chart-panel__title {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--c-line-strong);
+  color: var(--c-ink-strong);
+  font-size: 1.2rem; // heading role (the Ulcer panel title)
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+// ---------- overview: hero ----------
+
+.odds-hero {
+  margin: 0 0 2.25rem;
+}
+
+.odds-hero__body {
+  min-height: 7.5rem;
+  padding-top: 1rem;
+}
+
+.odds-hero__stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.odds-hero__stat {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.odds-hero__stat--rep {
+  justify-items: end;
+  text-align: right;
+}
+
+.odds-hero__label {
+  color: var(--c-ink-strong);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+// The Dashboard counter numeral (ch. 24 amendment 2026-11-06).
+.odds-hero__stat-value {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--c-ink);
+}
+
+.odds-hero__stat--dem .odds-hero__stat-value {
+  color: var(--odds-dem);
+}
+
+.odds-hero__stat--rep .odds-hero__stat-value {
+  color: var(--odds-rep);
+}
+
+.odds-hero__stat .odds-change {
+  font-size: 0.8rem;
+}
+
+.odds-split {
+  display: flex;
+  gap: 2px;
+  height: 0.75rem;
+  margin: 0.75rem 0 0;
+  background: var(--c-bg);
+}
+
+.odds-split__seg {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 2px;
+}
+
+.odds-split__seg--dem {
+  background: var(--odds-dem);
+}
+
+.odds-split__seg--rep {
+  background: var(--odds-rep);
+}
+
+.odds .odds-hero__note {
+  margin: 0.6rem 0 0;
+  color: var(--c-meta);
+  font-size: 0.9rem; // footnotes hold the secondary floor
+  line-height: 1.5;
+}
+
+// ---------- overview: leader cards ----------
+
+.odds-leaders {
+  margin: 0 0 2.25rem;
+}
+
+.odds-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.odds-card {
+  min-width: 0;
+  padding: 0.75rem 0.8rem 0.5rem;
+  border: 1px solid var(--c-line);
+  background: var(--c-bg);
+}
+
+.odds-card--skeleton {
+  display: grid;
+  gap: 0.7rem;
+  min-height: 9.5rem;
+  align-content: start;
+}
+
+.odds-card__title {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.odds-card__link {
+  color: var(--c-ink-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-strong);
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--c-link);
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+}
+
+.page .odds-card__list,
+.odds-card__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.page .odds-card__list li,
+.odds-card__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name value" "name change";
+  column-gap: 0.5rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--c-line-light);
+  list-style: none;
+}
+
+.odds-card__name {
+  grid-area: name;
+  align-self: center;
+  color: var(--c-ink);
+  line-height: 1.3;
+}
+
+.odds-card__value {
+  grid-area: value;
+  justify-self: end;
+  font-family: $brand-fonts-mono;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink);
+}
+
+.odds-card__row .odds-change {
+  grid-area: change;
+  justify-self: end;
+}
+
+// ---------- change readout ----------
+
+.odds-change {
+  font-family: $brand-fonts-mono;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-meta);
+  white-space: nowrap;
+}
+
+// ---------- chart panel ----------
+
+.odds-chart-panel {
+  display: grid;
+  gap: 0.66rem;
+  margin: 0 0 1.5rem;
+}
+
+.odds-chart-panel__header {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.odds .odds-chart-panel__kicker {
+  order: -1;
+  margin: 0;
+  color: var(--c-meta);
+  font-size: 0.8rem; // meta, sentence case (ch. 08 amendment 2026-12-07)
+  line-height: 1.4;
+}
+
+.odds .odds-chart-panel__dek {
+  margin: 0.2rem 0 0;
+  color: var(--c-ink-medium);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.odds-chart-panel__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.6rem 1.5rem;
+  padding-top: 0.2rem;
+}
+
+.odds-control {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.odds-control--lines {
+  flex: 1 1 100%;
+}
+
+.odds-control__label {
+  color: var(--c-meta);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.odds-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem 0.36rem;
+}
+
+.odds-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.4rem 0.72rem;
+  border: 1px solid var(--c-ink-medium);
+  border-radius: 0;
+  background: transparent;
+  color: var(--c-ink-medium);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--c-surface);
+    color: var(--c-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+
+  // The chosen range wears ink, not alarm (ch. 16; Law III).
+  &[aria-checked="true"] {
+    border-color: var(--c-ink);
+    background: var(--c-ink);
+    color: var(--c-bg);
+  }
+}
+
+// Line toggles keep a light ground so each swatch reads on it. State is a
+// tick box plus border weight, never hue (ch. 17 selection cards).
+.odds-chip__cue {
+  color: var(--c-meta);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.odds .odds-chart-panel__move {
+  margin: 0.2rem 0 0;
+  color: var(--c-ink-strong);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.odds-chip--line {
+  border-color: var(--c-line-strong);
+  color: var(--c-meta);
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 1px solid currentColor;
+    font-size: 0.7rem;
+    line-height: 0.8rem;
+    text-align: center;
+  }
+
+  .odds-swatch {
+    opacity: 0.4;
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--c-ink-strong);
+    background: var(--c-surface);
+    color: var(--c-ink);
+
+    &::before {
+      content: "\2713";
+    }
+
+    .odds-swatch {
+      opacity: 1;
+    }
+  }
+
+  &.is-locked {
+    cursor: default;
+  }
+}
+
+.odds-swatch {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+// ---------- the chart ----------
+
+.odds-chart {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.odds .odds-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.85rem;
+  min-height: 1.5rem;
+  margin: 0.25rem 0 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--c-ink);
+}
+
+.odds-readout__time {
+  font-weight: 600;
+  color: var(--c-ink-strong);
+}
+
+.odds-readout__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.odds-readout__value {
+  font-family: $brand-fonts-mono;
+  font-variant-numeric: tabular-nums;
+}
+
+.odds-chart__frame {
+  position: relative;
+  min-height: var(--odds-chart-h);
+}
+
+.odds-chart__svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.odds .odds-chart__message {
+  display: grid;
+  place-items: center;
+  min-height: var(--odds-chart-h);
+  margin: 0;
+  background: var(--c-surface);
+  color: var(--c-ink-medium);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.odds .odds-chart__hint {
+  margin: 0;
+  color: var(--c-meta);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.odds-chart__gridline {
+  stroke: var(--c-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+  opacity: 0.6;
+}
+
+.odds-chart__axis {
+  stroke: var(--c-axis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.odds-chart__tick {
+  fill: var(--c-axis);
+  font-family: $brand-fonts-mono;
+  font-size: 0.7rem; // the data role's hard floor for chart annotation (ch. 28)
+  font-variant-numeric: tabular-nums;
+}
+
+.odds-chart__label {
+  fill: var(--c-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.odds-chart__label-note {
+  fill: var(--c-meta);
+  font-weight: 400;
+}
+
+.odds-chart__label-value {
+  font-family: $brand-fonts-mono;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.odds-chart__leader {
+  fill: none;
+  stroke: var(--c-grid);
+  stroke-width: 1;
+}
+
+.odds-chart__crossline {
+  stroke: var(--c-axis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.odds-chart__hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+// Series marks. `color` carries the series hue so lines, dots and swatches share it.
+.odds-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: butt;
+}
+
+.odds-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.odds-dot--cross {
+  fill: var(--c-bg);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.odds-line--dem { color: var(--odds-dem); }
+.odds-line--rep { color: var(--odds-rep); }
+.odds-line--s1 { color: var(--odds-s1); }
+.odds-line--s2 { color: var(--odds-s2); }
+.odds-line--s3 { color: var(--odds-s3); }
+.odds-line--s4 { color: var(--odds-s4); }
+.odds-line--s5 { color: var(--odds-s5); }
+.odds-line--s6 { color: var(--odds-s6); }
+.odds-line--s7 { color: var(--odds-s7); }
+.odds-line--s8 { color: var(--odds-s8); }
+
+.odds-line.odds-line--s1 { stroke-width: 2.5; }
+.odds-line.odds-line--s3 { stroke-dasharray: 6 3; }
+.odds-line.odds-line--s4 { stroke-dasharray: 1.5 3; stroke-linecap: round; stroke-width: 2.25; }
+.odds-line.odds-line--s5 { stroke-dasharray: 12 3 2 3; }
+.odds-line.odds-line--s6 { stroke-dasharray: 6 3; }
+.odds-line.odds-line--s7 { stroke-dasharray: 10 4; }
+.odds-line.odds-line--s8 { stroke-dasharray: 1.5 3; stroke-linecap: round; stroke-width: 2.25; }
+
+// Fallers (Matt 2026-12-10): names that left the top 5 in this range. Thinner
+// and lighter than the leaders, neutral meta gray (never party blue or
+// crimson); a second faller adds a short dash so the two differ in grayscale.
+.odds-line--faller { color: var(--c-meta); }
+.odds-line.odds-line--faller { stroke-width: 1.5; stroke-dasharray: none; stroke-linecap: butt; }
+.odds-line.odds-line--faller2 { stroke-dasharray: 3 2; }
+
+.odds-dot--peak {
+  fill: var(--c-bg);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+// ---------- tables ----------
+
+.odds-table-wrap {
+  margin-top: 0.5rem;
+  overflow-x: auto;
+}
+
+.odds-table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th,
+  td {
+    padding: 0.5rem 0.4rem;
+    border: 0;
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  tbody tr:nth-child(odd) td,
+  tbody tr:nth-child(odd) th {
+    background: none;
+  }
+
+  thead th {
+    border-bottom-color: var(--c-line-strong);
+    color: var(--c-meta);
+    font-size: 0.8rem;
+    font-weight: 400;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+
+  tbody th {
+    color: var(--c-ink);
+    font-weight: 400;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 0;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+}
+
+.odds-table__num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+td.odds-table__num,
+td.odds-table__rank {
+  font-family: $brand-fonts-mono;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+td.odds-table__rank {
+  width: 1.75rem;
+  color: var(--c-meta);
+}
+
+td.odds-table__chance {
+  color: var(--c-ink-strong);
+  font-weight: 600;
+}
+
+.odds-table__total th,
+.odds-table__total td {
+  font-weight: 600;
+  border-bottom-color: var(--c-line-strong);
+}
+
+.odds .odds-table-note {
+  margin: 0.6rem 0 0;
+  color: var(--c-meta);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+// ---------- how this works ----------
+
+.odds .odds-method__text {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.odds .odds-method__asof {
+  margin: 1rem 0 0;
+  color: var(--c-meta);
+  font-size: 0.9rem;
+}
+
+.odds-method__subtitle {
+  margin: 2rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.odds-table--venues {
+  max-width: var(--w-module);
+}
+
+// ---------- skeletons (flat, no shimmer — Law V) ----------
+
+.odds-skeleton {
+  display: grid;
+  gap: 0.7rem;
+  width: 100%;
+}
+
+.odds-skeleton--chart {
+  align-content: end;
+  min-height: var(--odds-chart-h);
+  padding-bottom: 1.5rem;
+}
+
+.odds-skeleton--hero {
+  padding-top: 0.5rem;
+}
+
+.odds-skeleton--table {
+  padding-top: 0.5rem;
+  min-height: 12rem;
+}
+
+.odds-skeleton-line {
+  display: block;
+  width: 76%;
+  height: 0.72rem;
+  background: var(--c-line);
+}
+
+.odds-skeleton-line--wide {
+  width: 100%;
+}
+
+.odds-skeleton-line--narrow {
+  width: 48%;
+}
+
+.odds-skeleton-line--title {
+  display: inline-block;
+  width: 70%;
+  height: 1rem;
+  vertical-align: middle;
+}
+
+.odds-skeleton-line--chips {
+  width: 18rem;
+  max-width: 100%;
+  height: 44px;
+}
+
+// ---------- widths ----------
+
+@media (max-width: $medium-breakpoint) {
+  .odds {
+    --odds-chart-h: 240px;
+  }
+
+  .odds-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .odds-card--skeleton {
+    min-height: 7rem;
+  }
+
+  .odds-hero__stat-value {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .odds-table__range,
+  .odds-table__venues {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odds-tab,
+  .odds-chip {
+    transition: none;
+  }
+}

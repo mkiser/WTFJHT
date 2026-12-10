@@ -1,0 +1,31 @@
+survey_endpoint: "https://pasteup.whatthefuckjusthappenedtoday.com/api/unsubscribe-feedback"
+reasons:
+  - too-many-emails
+  - news-break
+  - stopped-reading
+  - content-fit
+  - never-signed-up
+  - other
+copy:
+  title: "PLACEHOLDER COPY: page title"
+  heading: "PLACEHOLDER COPY: heading, the unsubscribe is done"
+  lead: "PLACEHOLDER COPY: one line, this address gets no more newsletter emails"
+  resubscribe_prompt: "PLACEHOLDER COPY: changed your mind?"
+  resubscribe_button: "PLACEHOLDER COPY: Resubscribe"
+  resubscribe_sent: "PLACEHOLDER COPY: check your inbox to confirm"
+  resubscribe_failed: "PLACEHOLDER COPY: resubscribe did not go through, try again"
+  survey_heading: "PLACEHOLDER COPY: survey heading"
+  survey_intro: "PLACEHOLDER COPY: optional and anonymous"
+  reason_label: "PLACEHOLDER COPY: why did you unsubscribe?"
+  reason_choose: "PLACEHOLDER COPY: choose one"
+  reasons:
+    too-many-emails: "PLACEHOLDER COPY: too many emails"
+    news-break: "PLACEHOLDER COPY: taking a break from the news"
+    stopped-reading: "PLACEHOLDER COPY: stopped reading"
+    content-fit: "PLACEHOLDER COPY: not for me"
+    never-signed-up: "PLACEHOLDER COPY: never signed up"
+    other: "PLACEHOLDER COPY: other"
+  comment_label: "PLACEHOLDER COPY: anything else? (optional)"
+  survey_submit: "PLACEHOLDER COPY: Send"
+  survey_sent: "PLACEHOLDER COPY: answer received"
+  survey_failed: "PLACEHOLDER COPY: answer not sent; the unsubscribe still applied"

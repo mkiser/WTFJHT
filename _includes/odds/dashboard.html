@@ -1,0 +1,120 @@
+{%- comment -%}
+  What Are the Odds? — the /odds/ dashboard.
+  Copy: _data/odds.yml (copy:). Styles: _sass/_odds.scss. Script: public/js/odds/.
+  The feed (board.json + history-{window}.json) is fetched at runtime from feed_url.
+{%- endcomment -%}
+{%- assign odds = site.data.odds -%}
+{%- assign oc = odds.copy -%}
+{%- assign odds_feed = odds.feed_url | default: "/public/odds/sample/" | relative_url -%}
+<div id="odds" class="odds" data-odds-state="loading" aria-busy="true">
+  {%- capture odds_config -%}{"feedUrl":{{ odds_feed | jsonify }},"refreshSeconds":{{ odds.refresh_seconds | default: 60 | jsonify }},"staleMinutes":{{ odds.stale_minutes | default: 15 | jsonify }},"sample":{{ odds.sample | default: false | jsonify }},"copy":{{ oc | jsonify }}}{%- endcapture %}
+  {%- comment -%} Escape every "<" in the whole config, feedUrl included, so no value can close the script tag. {%- endcomment %}
+  <script type="application/json" id="odds-config">{{ odds_config | replace: '<', '\u003c' }}</script>
+
+  <div class="odds-status" data-odds-status="loading">
+    <p class="odds-status__line">
+      <span class="odds-status__badge"><span class="odds-status__dot" aria-hidden="true"></span><span data-odds-status-label>{{ oc.status.loading }}</span></span>
+      <span class="odds-status__updated" data-odds-updated></span>
+      <span class="odds-status__refresh">{{ oc.status.refresh }}</span>
+    </p>
+    <p class="odds-status__note" data-odds-status-note role="status" hidden></p>
+  </div>
+
+  <p class="odds-fallback" data-odds-fallback role="status">{{ oc.status.fallback }}</p>
+  <noscript>
+    <style>.odds-fallback, .odds-tabs, .odds-panels, .odds-status { display: none !important; }</style>
+    <p class="odds-noscript">{{ oc.status.noscript }}</p>
+  </noscript>
+
+  {%- assign odds_tabs = "overview,president,democratic-nomination,republican-nomination,method" | split: "," %}
+  <div class="odds-tabs" role="tablist" aria-label="{{ oc.tabs.label }}" data-odds-tablist>
+    {%- for t in odds_tabs %}
+    <button type="button" class="odds-tab" role="tab" id="odds-tab-{{ t }}" aria-controls="odds-panel-{{ t }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" data-odds-tab="{{ t }}">{{ oc.tabs[t] }}</button>
+    {%- endfor %}
+  </div>
+
+  <div class="odds-panels">
+    <section class="odds-panel" id="odds-panel-overview" role="tabpanel" aria-labelledby="odds-tab-overview" tabindex="0" data-odds-panel="overview">
+      <section class="odds-hero" aria-labelledby="odds-hero-title" data-odds-hero>
+        <h2 class="odds-hero__title" id="odds-hero-title" data-odds-contest-title="party"><span class="odds-skeleton-line odds-skeleton-line--title" aria-hidden="true"></span></h2>
+        <div class="odds-hero__body" data-odds-hero-body>
+          <div class="odds-skeleton odds-skeleton--hero" aria-hidden="true">
+            <span class="odds-skeleton-line odds-skeleton-line--narrow"></span>
+            <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+            <span class="odds-skeleton-line"></span>
+          </div>
+        </div>
+        <p class="odds-hero__note">{{ oc.overview.split_note }}</p>
+      </section>
+
+      <section class="odds-leaders" aria-labelledby="odds-leaders-title">
+        <h2 class="odds-section-title" id="odds-leaders-title">{{ oc.overview.cards_title }}</h2>
+        <div class="odds-cards" data-odds-cards>
+          {%- for s in (1..3) %}
+          <div class="odds-card odds-card--skeleton" aria-hidden="true">
+            <span class="odds-skeleton-line odds-skeleton-line--narrow"></span>
+            <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+            <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+            <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+          </div>
+          {%- endfor %}
+        </div>
+      </section>
+
+      {% include odds/chart-panel.html slug="party" kicker=oc.overview.chart_kicker title=oc.overview.chart_title dek=oc.overview.chart_dek range="7d" %}
+    </section>
+
+    {%- assign odds_contests = "president,democratic-nomination,republican-nomination" | split: "," %}
+    {%- for slug in odds_contests %}
+    {%- assign cc = oc.contests[slug] %}
+    <section class="odds-panel" id="odds-panel-{{ slug }}" role="tabpanel" aria-labelledby="odds-tab-{{ slug }}" tabindex="0" data-odds-panel="{{ slug }}" hidden>
+      {% include odds/chart-panel.html slug=slug kicker=cc.kicker dek=cc.dek toggles="yes" range="7d" %}
+      <div class="odds-table-wrap" data-odds-table="{{ slug }}" tabindex="0" role="region" aria-label="{{ oc.table.caption | escape }}">
+        <div class="odds-skeleton odds-skeleton--table" aria-hidden="true">
+          <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+          <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+          <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+          <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+          <span class="odds-skeleton-line"></span>
+        </div>
+      </div>
+      <p class="odds-table-note" data-odds-showing="{{ slug }}"></p>
+      <p class="odds-table-note" data-odds-also="{{ slug }}" hidden></p>
+    </section>
+    {%- endfor %}
+
+    <section class="odds-panel odds-method" id="odds-panel-method" role="tabpanel" aria-labelledby="odds-tab-method" tabindex="0" data-odds-panel="method" hidden>
+      <h2 class="odds-section-title">{{ oc.method.title }}</h2>
+      {%- assign spread_span = odds.method_defaults.spread | prepend: '<span data-odds-method="spread">' | append: '</span>' %}
+      {%- assign age_span = odds.method_defaults.age | prepend: '<span data-odds-method="age">' | append: '</span>' %}
+      {%- assign spread_key = "{spread" | append: "}" %}
+      {%- assign age_key = "{age" | append: "}" %}
+      {%- for p in oc.method.paragraphs %}
+      <p class="odds-method__text">{{ p | escape | replace: spread_key, spread_span | replace: age_key, age_span }}</p>
+      {%- endfor %}
+      <p class="odds-method__asof" data-odds-asof></p>
+      <h3 class="odds-method__subtitle">{{ oc.method.venues_title }}</h3>
+      <div class="odds-table-wrap" data-odds-venues>
+        <div class="odds-skeleton odds-skeleton--table" aria-hidden="true">
+          <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+          <span class="odds-skeleton-line odds-skeleton-line--wide"></span>
+          <span class="odds-skeleton-line"></span>
+        </div>
+      </div>
+      <p class="odds-table-note">{{ oc.method.venue_note }}</p>
+    </section>
+  </div>
+</div>
+<script id="odds-boot-guard">
+  (function () {
+    var root = document.getElementById('odds');
+    window.setTimeout(function () {
+      if (!root || root.hasAttribute('data-booted')) return;
+      root.setAttribute('data-odds-state', 'fallback');
+      root.setAttribute('aria-busy', 'false');
+    }, 12000);
+  })();
+</script>
+<script defer src="{{ site.url }}{{ site.baseurl }}{{ '/public/js/odds/format.js' | asset_v }}"></script>
+<script defer src="{{ site.url }}{{ site.baseurl }}{{ '/public/js/odds/chart.js' | asset_v }}"></script>
+<script defer src="{{ site.url }}{{ site.baseurl }}{{ '/public/js/odds/odds.js' | asset_v }}"></script>

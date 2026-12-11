@@ -566,9 +566,12 @@
   outline: 2px solid var(--q-focus);
   outline-offset: 2px;
 }
-.quiz-share-btn:disabled {
+.quiz-share-btn:disabled,
+[data-theme="night"] .quiz-share-btn:disabled { /* disabled state (brand Ch. 16, amended 2026-12-10): fill clears, line-strong border, meta text, no fade */
   cursor: default;
-  background: var(--q-ink-strong);
+  background: transparent;
+  border-color: var(--c-line-strong);
+  color: var(--c-meta);
 }
 
 .quiz-retake-btn {

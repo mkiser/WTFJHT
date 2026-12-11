@@ -135,8 +135,12 @@
   }
 
   &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+    // Disabled state (brand Ch. 16, amended 2026-12-10): shape and place kept,
+    // fill clears, line-strong border, meta text, no hover, default cursor. Never opacity.
+    background-color: transparent;
+    border-color: var(--c-line-strong);
+    color: var(--c-meta);
+    cursor: default;
   }
 }
 
@@ -181,8 +185,9 @@
   }
 
   &:disabled {
-    opacity: 0.6;
-    cursor: wait;
+    // Text-button disabled state (brand Ch. 16, amended 2026-12-10): meta text, default cursor, never opacity.
+    color: var(--c-meta);
+    cursor: default;
   }
 }
 

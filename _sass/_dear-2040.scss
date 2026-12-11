@@ -127,10 +127,9 @@
 .d2040 .d40-data { font-family: var(--d40-sans); font-size: $font-size-sm; line-height: $line-height-snug; color: var(--d40-stamp); font-weight: 400; }
 .d2040 .d40-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
 
-.d2040 .jaq-btn[aria-disabled="true"]:not([aria-busy="true"]) { background: var(--c-ink-medium); border-color: var(--c-ink-medium); color: #fff; cursor: not-allowed; }
-[data-theme="night"] .d2040 .jaq-btn[aria-disabled="true"]:not([aria-busy="true"]) { background: var(--c-ink-medium); border-color: var(--c-ink-medium); color: #111; }
+.d2040 .jaq-btn[aria-disabled="true"]:not([aria-busy="true"]) { background: transparent; border-color: var(--c-line-strong); color: var(--c-meta); cursor: default; } // disabled state (brand Ch. 16, amended 2026-12-10)
+[data-theme="night"] .d2040 .jaq-btn[aria-disabled="true"]:not([aria-busy="true"]) { background: transparent; border-color: var(--c-line-strong); color: var(--c-meta); }
 .d2040 .jaq-btn[aria-busy="true"] { cursor: progress; }
-.d2040 .jaq-btn:disabled { opacity: 1; }
 
 .d2040 .d40-link {
   display: inline-flex;
@@ -342,8 +341,8 @@ body:has(.d2040 .d40-banner:not([hidden])) { padding-bottom: 6rem; }
 .d2040 .d40-dlg .d40-save:not([aria-disabled="true"]):hover { background: #fff; color: #111; }
 [data-theme="night"] .d2040 .d40-dlg .d40-save { background: #fff; color: #111; border-color: #fff; }
 [data-theme="night"] .d2040 .d40-dlg .d40-save:not([aria-disabled="true"]):hover { background: #cfcfcf; border-color: #cfcfcf; color: #111; }
-.d2040 .d40-dlg .d40-save[aria-disabled="true"] { cursor: progress; }
-.d2040 .d40-dlg .d40-save:disabled { opacity: 1; }
+.d2040 .d40-dlg .d40-save[aria-disabled="true"],
+[data-theme="night"] .d2040 .d40-dlg .d40-save[aria-disabled="true"] { background: transparent; border-color: var(--c-line-strong); color: var(--c-meta); cursor: progress; } // disabled state (brand Ch. 16, amended 2026-12-10); progress cursor because aria-disabled marks the render in flight
 .d2040 .d40-dlg .d40-close { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0.5em 0; margin: 0; background: none; border: 0; color: var(--c-ink-medium); font-family: var(--d40-sans); font-size: 1rem; text-decoration: underline; text-decoration-color: var(--c-meta); text-underline-offset: $link-underline-offset; cursor: pointer; }
 .d2040 .d40-dlg .d40-close:hover { color: var(--c-link); text-decoration-color: var(--c-link); }
 .d2040 .d40-dlg :focus-visible { outline: 2px solid var(--d40-focus); outline-offset: 2px; }

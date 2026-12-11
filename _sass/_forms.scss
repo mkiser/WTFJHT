@@ -80,8 +80,11 @@
 .jaq-input:disabled,
 .jaq-select:disabled,
 .jaq-textarea:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  // Disabled state (brand Ch. 16, amended 2026-12-10): fill clears, line-strong border, meta text. Never opacity.
+  background-color: transparent;
+  border-color: var(--c-line-strong);
+  color: var(--c-meta);
+  cursor: default;
 }
 
 .jaq-check {
@@ -162,8 +165,12 @@
   }
 
   &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+    // Disabled state (brand Ch. 16, amended 2026-12-10): shape and place kept,
+    // fill clears, line-strong border, meta text, no hover, default cursor. Never opacity.
+    background-color: transparent;
+    border-color: var(--c-line-strong);
+    color: var(--c-meta);
+    cursor: default;
   }
 }
 
@@ -228,6 +235,13 @@
     background-color: #cfcfcf;
     color: #111;
   }
+
+  &:disabled { // the disabled spec wins over the night white fill (brand Ch. 16, amended 2026-12-10)
+    background-color: transparent;
+    border-color: var(--c-line-strong);
+    color: var(--c-meta);
+    cursor: default;
+  }
 }
 
 // Night printing: all text inputs converge on the dark field spec (the footer's
@@ -245,6 +259,12 @@
 
   &::placeholder {
     color: #aab0b6; // 5.0:1 on #333
+  }
+
+  &:disabled { // the disabled spec wins over the night field fill (brand Ch. 16, amended 2026-12-10)
+    background-color: transparent;
+    border-color: var(--c-line-strong);
+    color: var(--c-meta);
   }
 }
 
@@ -386,7 +406,7 @@
 
   &:hover:not(:disabled) { color: var(--c-link-hover); }
   &:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
+  &:disabled { color: var(--c-meta); cursor: default; } // text-button disabled state (brand Ch. 16, amended 2026-12-10)
 }
 
 #unsubscribed-survey .jaq-select:focus,

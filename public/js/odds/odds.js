@@ -673,8 +673,7 @@
         current: l.p,
         visible: p.visible.has(l.id),
         points: hist[l.id] || [],
-        note: l.faller ? F.fill(copy.chart.faller_was, { peak: F.pct(l.faller.peak) }) : '',
-        peak: l.faller ? [Date.parse(l.faller.peak_at), Number(l.faller.peak)] : null
+        note: l.faller ? F.fill(copy.chart.faller_was, { peak: F.pct(l.faller.peak) }) : ''
       };
     });
     renderMove(p, c, series);

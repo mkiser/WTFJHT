@@ -336,6 +336,7 @@ sitemap: false
       // require one explicit tap before POSTing (form inputs remain locked).
       fallbackBanner.style.display = 'block';
       submitBtn.textContent = 'Sending…'; // keep disabled/locked
+      submitBtn.style.display = 'none'; // the fallback button is the one primary (brand Ch. 17, amended 2026-12-10)
       setTimeout(function () { fallbackBtn.disabled = false; }, 500);
     });
   });

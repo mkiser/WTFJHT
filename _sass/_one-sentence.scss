@@ -26,8 +26,7 @@ html:not(.os-js):not(.d40-js) .os-needs-js { display: none; }
 .os .os-cell:not([aria-pressed="true"]):not(:disabled):hover { background-color: var(--c-surface); }
 .os .os-cell[aria-pressed="true"] { background-color: var(--d40-ia); color: var(--d40-pa); font-weight: 600; }
 .os .os-cell:focus-visible { outline: 2px solid var(--d40-focus); outline-offset: -2px; }
-.os .os-cell[disabled] { color: var(--d40-sa); cursor: default; }
-.os .os-cell[disabled]::before { content: ""; position: absolute; inset: 1px 0 0; background-image: repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 6px); opacity: 0.3; pointer-events: none; }
+.os .os-cell[disabled] { background-color: transparent; color: var(--c-meta); cursor: default; } // disabled state (brand Ch. 16, amended 2026-12-10): no hatch, no opacity
 .os .os-filter:disabled .os-cell { cursor: default; }
 
 .os .os-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; margin: 0; padding: 0.5rem 0.75rem; border: 1px solid var(--os-ink); border-radius: 0; background: var(--os-paper); color: var(--os-ink); font: 600 #{$font-size-base}/1.25 var(--d40-sans); text-align: center; text-decoration: none; cursor: pointer; transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast; }
@@ -46,7 +45,7 @@ html:not(.os-js):not(.d40-js) .os-needs-js { display: none; }
 [data-theme="night"] .os .os-seg:not([aria-pressed="true"]):not(:disabled):hover { background: #fff; border-color: #fff; color: #111; }
 .os .os-seg[aria-pressed="true"] { background: var(--d40-ia); color: var(--d40-pa); }
 .os .os-seg:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--d40-focus); outline-offset: 2px; }
-.os .os-seg:disabled { opacity: 0.45; cursor: default; }
+.os .os-seg:disabled { background: transparent; border-color: var(--c-line-strong); color: var(--c-meta); cursor: default; } // disabled state (brand Ch. 16, amended 2026-12-10)
 
 .os .os-sentences { margin-top: var(--d40-sheet-gap); }
 .os .os-pinned { margin-top: var(--d40-sheet-gap); scroll-margin-top: 1rem; }
@@ -104,7 +103,8 @@ html:not(.os-js):not(.d40-js) .os-needs-js { display: none; }
 .os #os-dlg .carousel-actions__pill:hover::before, .os #os-dlg .carousel-actions__pill[aria-expanded="true"]::before { border-color: rgba(255, 255, 255, 0.3); }
 .os #os-dlg .carousel-actions__card { bottom: 100%; box-sizing: border-box; background: $brand-colors-ink; overflow-y: auto; overscroll-behavior: contain; }
 .os #os-dlg .carousel-actions__option { box-sizing: border-box; min-height: 44px; }
-.os #os-dlg .carousel-actions__option[aria-disabled="true"] { opacity: 0.4; cursor: progress; }
+.os #os-dlg .carousel-actions__option[aria-disabled="true"],
+.os #os-dlg .carousel-actions__option[aria-disabled="true"]:hover { background: none; color: #9aa0a6 !important; cursor: progress; } // disabled state (brand Ch. 16, amended 2026-12-10): no opacity, no hover; the menu card is always ink, so it takes the night meta value; progress cursor while the card image renders
 .os #os-dlg .carousel-actions__option:focus-visible { outline-offset: -2px; }
 .os #os-dlg .d40-fallback { background: $brand-colors-ink; border-color: rgba(255, 255, 255, 0.15); color: rgba(255, 255, 255, 0.85); }
 .os #os-dlg .os-manual { margin: 0; }

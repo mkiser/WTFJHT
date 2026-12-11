@@ -280,7 +280,8 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
   <div class="law"><div class="l-no">Law IV — charts survive grayscale</div><b>Every chart must read with color removed.</b>
     <p>Lightness carries data; direction and category get glyphs (▴/▾) or labels, never hue alone.</p></div>
   <div class="law"><div class="l-no">Law V — flat ink</div><b>No shadows, no gradients, no hover-lifts.</b>
-    <p>State changes are color changes. Depth is for paper, not pixels.</p></div>
+    <p>State changes are color changes. Depth is for paper, not pixels.</p>
+    <p><b>Exception (2026-12-10):</b> letter paper. The Dear 2040 letter papers and the One Sentence sheets keep their paper look as shipped: the slight tilt, the soft shadow, the irregular corner and the settle motion, flattened under reduced motion. They are the system's only paper objects; nothing else borrows the look. Ratified by Matt on 2026-12-10.</p></div>
   <div class="law"><div class="l-no">Law VI — zero webfonts</div><b>No @font-face reaches the reader. Three system stacks, period.</b>
     <p>The page is readable the instant it arrives. Vendor scripts that try to inject fonts get pre-empted (see Chapter 20).</p></div>
   <div class="law"><div class="l-no">Law VII — one box deep</div><b>A surface may group content; surfaces never nest.</b>
@@ -664,6 +665,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
      grounds links wear white with a soft white underline. Focus: 2px ink outline on
      light, 2px white on dark, offset 2px — everywhere, no exceptions.</p>
   <p>Amended 2026-11-06: in a site banner, a bold link is the call to action. It follows the masthead CTA (Ch. 16): the ground's strong ink with a soft underline that fills to solid on hover, on every ground. Plain banner links keep the link color of their ground (Plate VIII).</p>
+  <p>Amended 2026-12-10: inset focus. Focus sits 2px outside, except where an outside ring would be clipped or would cover a neighbour in a gapless grid; there it sits 2px inside (offset -2px). Weight and color never change. Ratified by Matt on 2026-12-10.</p>
 </section>
 
 <section class="chap" id="c16">
@@ -697,6 +699,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
      scoped to the bookshelf entry; the one primary button rule is unchanged.</p>
   <p>Amended 2026-12-07: any surface may carry one framed secondary button, on the bookshelf spec, under its one primary. WTF is Civics? uses it for "play another round".</p>
   <p>Amended 2026-11-06: a site banner may carry action cards. They are the money object, not a second primary button. On slate, navy, and night wash the card inverts at rest: white fill, ink type, #d9d9d9 hover. A lone card takes one grid cell, and an aside list may sit beside it. Other banner calls to action take a bold link (Ch. 15).</p>
+  <p>Amended 2026-12-10: the disabled state. A disabled control keeps its shape and place. Its fill clears; its border takes line-strong (#ccc, night #3a414a) and its text takes meta (#767676, night #9aa0a6). It has no hover and a default cursor. Never opacity: opacity mixes in the ground, so contrast drifts at night. Prefer aria-disabled with a reason line over a silent disabled. Ratified by Matt on 2026-12-10.</p>
 </section>
 
 <section class="chap" id="c17">
@@ -738,6 +741,8 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
      Line breaks are fixed per width, so the sentence never reflows when a number changes. The module opens
      on the paper ground&rsquo;s 3px ink rule (Plate&nbsp;VIII) and puts one hairline before its single
      primary button (Ch&nbsp;16). It has no outer box, no slider, and no typed amount. See Plate&nbsp;IX.</p>
+  <p>Amended 2026-12-10: the visible bot-check fallback. When a reader's browser blocks the invisible bot check, the fallback is a marked callout (3px ink rule) whose button replaces the form's primary. Never two primaries on screen. Ratified by Matt on 2026-12-10.</p>
+  <p>Amended 2026-12-10: the required marker. A required field is marked with a meta-colored asterisk after its label, kept on the label's last line. Never crimson (Law III). Ratified by Matt on 2026-12-10.</p>
 </section>
 
 <section class="chap" id="c18">

@@ -195,9 +195,6 @@
         var last = s.points[s.points.length - 1];
         el('circle', { cx: x(last[0]), cy: y(last[1]), r: 3, class: 'odds-dot odds-dot--end ' + s.cls }, lines);
 
-        if (s.peak && s.peak[0] >= fromMs && s.peak[0] <= toMs && Number.isFinite(s.peak[1])) {
-          el('circle', { cx: x(s.peak[0]), cy: y(s.peak[1]), r: 3.5, class: 'odds-dot odds-dot--peak ' + s.cls }, lines);
-        }
       });
 
       var lh = 16;

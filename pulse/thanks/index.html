@@ -280,7 +280,15 @@ sitemap: false
   // checking the Worker.
   // =====================================================================
 
-  function showTurnstileFallback(promptText, buttonText, onClick) {
+  // The form primary hidden while the fallback shows: never two primaries
+  // on screen (brand Ch. 17, amended 2026-12-10).
+  var fallbackHiddenPrimary = null;
+
+  function showTurnstileFallback(promptText, buttonText, onClick, primaryBtn) {
+    if (primaryBtn) {
+      primaryBtn.style.display = 'none';
+      fallbackHiddenPrimary = primaryBtn;
+    }
     if (fallbackText) fallbackText.textContent = promptText;
     fallbackBtn.textContent = buttonText;
     fallbackBtn.disabled = true;
@@ -301,6 +309,10 @@ sitemap: false
 
   function hideTurnstileFallback() {
     fallbackEl.style.display = 'none';
+    if (fallbackHiddenPrimary) {
+      fallbackHiddenPrimary.style.display = '';
+      fallbackHiddenPrimary = null;
+    }
   }
 
   // No required params — generic message, no vote recording
@@ -747,7 +759,8 @@ sitemap: false
       showTurnstileFallback(
         "Your browser's privacy settings blocked our bot check. One tap to confirm your note:",
         'Send note',
-        function () { stage2Post(note, null, true); }
+        function () { stage2Post(note, null, true); },
+        submitBtn
       );
     };
 

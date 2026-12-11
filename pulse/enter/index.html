@@ -84,6 +84,9 @@ sitemap: false
   function hideFallback() {
     if (fallbackEl) fallbackEl.style.display = 'none';
     if (fallbackBtn) fallbackBtn.disabled = true;
+    // Restore the form's primary once the fallback is gone (brand Ch. 17, amended 2026-12-10).
+    var primary = document.getElementById('giveaway-submit');
+    if (primary) primary.style.display = '';
   }
 
   function el(tag, attrs, children) {
@@ -330,6 +333,8 @@ sitemap: false
         if (statusEl) statusEl.style.display = 'none';
         submitBtn.disabled = false;
         submitBtn.textContent = buttonLabel;
+        // The fallback button is the one primary on screen (brand Ch. 17, amended 2026-12-10).
+        if (fallbackEl) submitBtn.style.display = 'none';
 
         if (fallbackBtn && !fallbackBtn._wired) {
           fallbackBtn._wired = true;

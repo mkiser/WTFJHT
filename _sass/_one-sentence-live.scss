@@ -27,7 +27,7 @@ html.d40-js[data-d40-state="paused"] .os-live #os-begin { display: none; }
 .os-live .os-choice:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
 
 .os-live .os-endwrap { margin-top: 1rem; padding: 0.75rem 1rem; background: var(--c-surface); cursor: text; }
-.os-live .os-endwrap:focus-within { outline: 2px solid var(--d40-focus); outline-offset: 0; }
+.os-live .os-endwrap:focus-within { outline: 2px solid var(--d40-focus); outline-offset: 2px; }
 .os-live .os-endwrap.is-over,
 .os-live .os-endwrap.is-error { outline: 2px solid var(--d40-error-edge); outline-offset: 0; }
 .os-live .os-endbox { display: block; box-sizing: border-box; width: 100%; min-height: calc(#{$font-size-xl} * #{$line-height-prose} * 4); margin: 0; padding: 0; border: 0; border-radius: 0; outline: none; background: transparent; color: var(--d40-ink); font: 400 #{$font-size-xl}/#{$line-height-prose} var(--d40-serif); resize: none; overflow: hidden; -webkit-appearance: none; appearance: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

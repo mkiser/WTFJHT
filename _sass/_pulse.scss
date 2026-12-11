@@ -7,26 +7,26 @@
   margin: 2em 0;
 }
 
-// Vote confirmation banner — matches .tios border-left pattern
+// Vote confirmation banner — "marked" callout tier: surface + 3px ink left rule (brand Ch. 18)
 .pulse-banner {
   display: flex;
   align-items: center;
   gap: 0.5em;
   padding: 0.75em 1em;
-  background-color: $gray-1;
-  border-left: 3px solid $gray-3;
+  background-color: var(--c-surface);
+  border-left: 3px solid var(--c-ink-strong);
   margin-bottom: 2em;
   font-size: 0.9rem; // secondary stop
-  color: $gray-3;
+  color: var(--c-meta-surface);
 }
 
 .pulse-banner .icon {
   flex-shrink: 0;
-  color: $gray-3;
+  color: var(--c-meta-surface);
 }
 
 .pulse-banner-text {
-  color: $gray-3;
+  color: var(--c-meta-surface);
 }
 
 // Animated ellipsis for loading states
@@ -58,11 +58,9 @@
 
 .pulse-vote-label {
   margin: 0 0 0.2em;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.8rem; // meta stop, sentence case — no eyebrow
+  font-weight: 400;
   color: $meta-color;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
 .pulse-vote-value {
@@ -114,10 +112,10 @@
 
 .pulse-btn {
   display: inline-block;
-  min-height: 44px;
+  min-height: 46px;
   padding: 0.6em 1.4em;
   font-family: $root-font-family;
-  font-size: 0.9rem; // secondary stop
+  font-size: 1rem; // body stop (≥16px — iOS safe)
   font-weight: 600;
   color: #fff;
   background-color: #111; // ink square — CTA wears ink, not alarm red
@@ -126,7 +124,7 @@
   cursor: pointer;
   transition: background-color $transition-fast;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: #fff;
     color: #111;
   }
@@ -147,8 +145,8 @@
   margin-top: 0.75em;
   padding: 0.6em 0.85em;
   font-size: 0.9rem; // secondary stop
-  color: $gray-4;
-  background-color: $gray-1;
+  color: var(--c-danger-deep); // errors: deep crimson on wash (brand Ch. 15)
+  background-color: var(--c-red-wash);
   border-radius: 0;
 }
 
@@ -156,9 +154,10 @@
 // Live results
 // ==========================================================================
 
-// Results link — text-style secondary action
+// Results link — link-language secondary action (matches .survey-btn-back)
 .pulse-results-link {
   display: block;
+  min-height: 44px;
   margin-top: 1em;
   font-family: $root-font-family;
   font-size: 0.8rem; // meta stop
@@ -166,11 +165,19 @@
   background: none;
   border: none;
   padding: 0;
+  text-decoration: underline;
+  text-decoration-color: $border-color;
   cursor: pointer;
   transition: color $transition-fast;
 
-  &:hover {
-    color: $gray-4;
+  &:hover:not(:disabled) {
+    color: var(--c-link);
+    text-decoration-color: var(--c-link);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
   }
 
   &:disabled {
@@ -184,12 +191,11 @@
   margin-top: 1em;
 }
 
+// Results heading — sentence case, no eyebrow (brand book; Matt 2026-12-10)
 .pulse-results-label {
-  font-size: 0.8rem; // meta stop
-  font-weight: 600;
-  color: $meta-color;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 1rem; // body stop
+  font-weight: 700;
+  color: var(--c-ink-strong);
   margin: 1.5em 0 1em;
 }
 
@@ -235,7 +241,7 @@
   transition: width 0.5s ease;
 
   &.is-voted {
-    background: $red;
+    background: var(--c-ink-strong); // ink, not crimson (night token flips)
   }
 }
 
@@ -249,6 +255,20 @@
 // Honeypot
 .pulse-hp {
   display: none;
+}
+
+// Bot-check fallback — "marked" callout tier: surface + 3px ink left rule (brand Ch. 18).
+// Display is toggled inline by the page script; the button wears the shared ink square.
+.pulse-fallback {
+  padding: 1em;
+  margin: 1em 0;
+  background: var(--c-surface);
+  border-left: 3px solid var(--c-ink-strong);
+}
+
+.pulse-fallback-text {
+  margin: 0 0 0.6em;
+  color: var(--c-ink);
 }
 
 // Sweepstakes landing page (/pulse/enter/)
@@ -276,11 +296,17 @@
 
 .pulse-enter-input {
   width: 100%;
+  min-height: 46px; // one input spec
   padding: 0.6em 0.75em;
   font-size: 1rem; // body stop
   border: 1px solid var(--c-line-strong);
   border-radius: 0;
   box-sizing: border-box;
+
+  &:focus {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+  }
 }
 
 .pulse-enter-deadline {

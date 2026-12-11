@@ -169,8 +169,6 @@
   font-family: var(--q-sans);
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--q-ink-mute);
 }
 
@@ -315,8 +313,6 @@
   color: var(--q-ink-meta);
   margin: 1rem 0 0;
   text-align: right;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
 /* === Feedback callout ====================================== */
@@ -338,10 +334,8 @@
 .quiz-feedback-result {
   display: inline-block;
   font-family: var(--q-sans);
-  font-size: 0.7rem;
+  font-size: 0.75rem; /* label floor, sentence case */
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   padding: 0.35rem 0.6rem 0.3rem;
   border-radius: 0; /* square (Law II; quiz migration) */
   margin: 0 0 0.85rem;
@@ -567,7 +561,7 @@
   animation: fadeIn 0.4s var(--q-ease) 0.85s both;
 }
 
-.quiz-share-btn:hover { background: #fff; color: #111; } /* invert — the flat-ink hover */
+.quiz-share-btn:hover:not(:disabled) { background: #fff; color: #111; } /* invert — the flat-ink hover */
 .quiz-share-btn:focus-visible {
   outline: 2px solid var(--q-focus);
   outline-offset: 2px;
@@ -655,7 +649,7 @@
   font-size: 1rem; /* body stop (P2; ≥16px — iOS safe) */
   border: 1px solid var(--q-gray-2);
   border-radius: 0; /* square (Law II; quiz migration) */
-  min-height: 40px;
+  min-height: 46px; /* one input spec */
   background: var(--c-bg, #fff);
 }
 
@@ -671,16 +665,17 @@
   font-weight: 600;
   color: #fff;
   background: #111;
-  border: none;
+  border: 1px solid #111; /* matches .subscribe-form__button so the invert keeps its edge */
   border-radius: 0; /* square (Law II; quiz migration) */
   cursor: pointer;
   white-space: nowrap;
-  min-height: 40px;
-  transition: background 0.2s var(--q-ease);
+  min-height: 46px; /* one button spec */
+  transition: background 0.2s var(--q-ease), color 0.2s var(--q-ease);
 }
 
-.quiz-subscribe .subscribe-form__button:hover {
-  background: #333;
+.quiz-subscribe .subscribe-form__button:hover:not(:disabled) {
+  background: #fff; /* invert — the flat-ink hover, matches .subscribe-form__button */
+  color: #111;
 }
 
 .quiz-subscribe .subscribe-form__trust {
@@ -715,8 +710,6 @@
   font-family: var(--q-sans);
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--q-ink-mute);
   margin: 0 0 0.9rem;
 }
@@ -768,8 +761,6 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--q-ink-med);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   line-height: 1.2;
   transition: color 0.15s var(--q-ease);
 }
@@ -851,9 +842,7 @@
   color: #fff;
   font-family: var(--q-sans);
   font-size: 0.75rem; /* label floor (ruling 4; quiz migration) */
-  font-weight: 600; /* label role */
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-weight: 600; /* label role, sentence case */
   border-radius: 0; /* square (Law II; quiz migration) */
   vertical-align: 1px;
 }
@@ -993,8 +982,17 @@
   border-color: #fff;
 }
 [data-theme="night"] .quiz-next-btn:hover,
-[data-theme="night"] .quiz-share-btn:hover,
-[data-theme="night"] .quiz-subscribe .subscribe-form__button:hover {
+[data-theme="night"] .quiz-share-btn:hover:not(:disabled),
+[data-theme="night"] .quiz-subscribe .subscribe-form__button:hover:not(:disabled) {
   background: #cfcfcf; /* dims, stays light */
   color: #111;
+}
+/* Night field spec — KEEP IN SYNC with the night input block in _sass/_forms.scss */
+[data-theme="night"] .quiz-subscribe .subscribe-form__input {
+  background-color: #333;
+  border-color: #444;
+  color: #f9f9f9;
+}
+[data-theme="night"] .quiz-subscribe .subscribe-form__input::placeholder {
+  color: #aab0b6; /* 5.0:1 on #333 */
 }

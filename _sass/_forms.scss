@@ -49,6 +49,11 @@
   padding-right: 2em;
 }
 
+// Night: light chevron stroke (#aab0b6 — the night field placeholder grey) on the #333 field
+[data-theme="night"] .jaq-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23aab0b6' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
 .jaq-textarea {
   min-height: 8em;
   resize: vertical;
@@ -134,6 +139,7 @@
 
 .jaq-btn {
   display: inline-block;
+  min-height: 46px; // Ch.17 input/button pair
   padding: 0.65em 1.5em;
   font-family: $root-font-family;
   font-size: 1rem; // body stop (≥16px — iOS safe)
@@ -145,7 +151,7 @@
   cursor: pointer;
   transition: background-color 0.15s ease;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: #fff;
     color: #111;
   }
@@ -162,14 +168,14 @@
 }
 
 .jaq-error {
-  color: $red;
+  color: var(--c-danger-deep); // deep crimson (brand Ch. 15)
   font-size: 0.9rem; // secondary stop
   margin-top: 0.5em;
 }
 
 .jaq-field-error {
   display: block;
-  color: $red;
+  color: var(--c-danger-deep); // deep crimson (brand Ch. 15)
   font-size: 0.9rem; // secondary stop
   margin-top: 0.25em;
 
@@ -178,6 +184,20 @@
 
 .jaq-hp {
   display: none;
+}
+
+// Bot-check fallback — "marked" callout tier: surface + 3px ink left rule (brand Ch. 18).
+// Display is toggled inline by the page script; the button wears the shared ink square.
+.jaq-fallback {
+  padding: 1em;
+  margin: 1em 0;
+  background: var(--c-surface);
+  border-left: 3px solid var(--c-ink-strong);
+}
+
+.jaq-fallback-text {
+  margin: 0 0 0.6em;
+  color: var(--c-ink);
 }
 
 .jaq-confirmation {
@@ -199,12 +219,12 @@
   background-color: #fff;
   border-color: #fff;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: #cfcfcf; // dims, stays light
     color: #111;
   }
 
-  &:active {
+  &:active:not(:disabled) {
     background-color: #cfcfcf;
     color: #111;
   }
@@ -249,7 +269,7 @@
 .survey-q { border: 0; padding: 0; margin: 0 0 2.5em; }  // generous breathing room between questions
 .survey-q-label { display: block; font-weight: 600; color: $gray-5; padding: 0; margin-bottom: 0.9em; font-size: 1.2rem; line-height: 1.4; }  // the hero — heading stop
 .survey-q-hint { color: $gray-3; font-size: 0.9rem; line-height: 1.5; margin: -0.5em 0 1em; }  // optional helper line under the question
-.survey-req { color: var(--c-danger); font-weight: 400; white-space: nowrap; }  // the " *" span holds its own space: nowrap keeps the asterisk on the label's last line
+.survey-req { color: var(--c-meta); font-weight: 400; white-space: nowrap; }  // the " *" span holds its own space: nowrap keeps the asterisk on the label's last line
 
 .survey-options { display: flex; flex-direction: column; gap: 0.55em; }
 .survey-option {
@@ -328,14 +348,14 @@
   &:focus { outline: 2px solid var(--c-focus); outline-offset: 2px; box-shadow: none; border-color: var(--c-line); }
 }
 
-.survey-error { color: var(--c-danger); font-size: 0.9rem; margin: 0.55em 0 0; min-height: 1px; }
-.survey-q.has-error .survey-q-label { color: var(--c-danger); }
+.survey-error { color: var(--c-danger-deep); font-size: 0.9rem; margin: 0.55em 0 0; min-height: 1px; }
+.survey-q.has-error .survey-q-label { color: var(--c-danger-deep); }
 .survey-q.has-error .survey-option { border-color: var(--c-danger); }
 
 // Visible submit-failure banner (sighted parity with the sr-only live region).
 // Background is the engineered light-red wash (light reds are engineered, never alpha-made).
 .survey-submit-error {
-  color: var(--c-danger); font-size: 0.9rem; font-weight: 600; margin: 1.25em 0 0; // role-scale stop
+  color: var(--c-danger-deep); font-size: 0.9rem; font-weight: 600; margin: 1.25em 0 0; // role-scale stop; deep crimson on wash
   padding: 0.7em 0.9em; border: 1px solid var(--c-danger); background: var(--c-red-wash);
 }
 .survey-checking { color: $gray-3; font-size: 1rem; }
@@ -364,7 +384,7 @@
   min-height: 44px; color: $link-color; text-decoration: underline; cursor: pointer; font-size: 0.9rem; // role-scale stop
   font-family: $root-font-family;
 
-  &:hover { color: var(--c-link-hover); }
+  &:hover:not(:disabled) { color: var(--c-link-hover); }
   &:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }

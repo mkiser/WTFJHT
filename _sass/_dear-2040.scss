@@ -261,7 +261,7 @@
 .d2040 .d40-widget { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; width: unquote("min(100%, 18.75rem)"); max-width: 100%; min-height: 65px; padding: 0; border: 0; background: none; font-size: $font-size-base; color: var(--c-ink); }
 .d2040 .d40-widget:has(> input) { padding: 0 0.9rem; border: 1px solid var(--c-line-strong); background: var(--c-surface); }
 .d2040 .d40-widget input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: #111; }
-.d2040 .d40-widget small { margin-left: auto; font: 600 #{$font-size-xs}/1.25 var(--d40-sans); color: var(--c-meta-surface); text-transform: uppercase; letter-spacing: 0.06em; }
+.d2040 .d40-widget small { margin-left: auto; font: 600 #{$font-size-xs}/1.25 var(--d40-sans); color: var(--c-meta-surface); }
 .d2040 .d40-state { margin: 0; padding: 1.25em; background: var(--c-surface); }
 .d2040 .d40-state:empty { display: none; }
 .d2040 .d40-state .d40-sec { font-weight: 400; }
@@ -296,7 +296,10 @@
 .d2040 .d40-live-text { flex: 1 1 0; min-width: 7rem; font-family: var(--d40-sans); font-size: $font-size-sm; font-weight: 400; line-height: $line-height-snug; color: var(--d40-live-text); }
 
 .d2040 .jaq-btn.d40-banner { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25em 0.75em; max-width: $w-module; min-height: 44px; margin: 0 auto; padding: 0.6em 1em; border: 1px solid var(--c-ink-strong); background: var(--c-ink-strong); color: var(--c-bg); font-family: var(--d40-sans); font-size: 1rem; font-weight: 600; line-height: $line-height-snug; text-align: center; }
-.d2040 .jaq-btn.d40-banner.d40-banner:not([aria-disabled="true"]):hover { background: var(--c-ink-medium); border-color: var(--c-ink-medium); color: var(--c-bg); }
+.d2040 .jaq-btn.d40-banner.d40-banner:not([aria-disabled="true"]):hover { background: #fff; border-color: #111; color: #111; } // ink square inverts on hover (brand Ch. 15)
+// Night: the ink-square family's white-fill spec (KEEP IN SYNC with the night ink-square rule in _forms.scss)
+[data-theme="night"] .d2040 .jaq-btn.d40-banner { background: #fff; border-color: #fff; color: #111; }
+[data-theme="night"] .d2040 .jaq-btn.d40-banner.d40-banner:not([aria-disabled="true"]):hover { background: #cfcfcf; border-color: #cfcfcf; color: #111; }
 .d2040 .jaq-btn.d40-banner[hidden] { display: none; }
 html:has(.d2040 .d40-banner:not([hidden])) { scroll-padding-bottom: 6rem; }
 body:has(.d2040 .d40-banner:not([hidden])) { padding-bottom: 6rem; }
@@ -352,7 +355,7 @@ body:has(.d2040 .d40-banner:not([hidden])) { padding-bottom: 6rem; }
 .d2040 .d40-tally { display: none; }
 .d2040 .d40-status { min-height: 1.5em; margin: 0; font-size: $font-size-sm; color: var(--c-meta); }
 .d2040 .d40-status:empty { min-height: 0; }
-.d2040 .jaq-btn.d40-banner.d40-showheld { top: 1rem; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); width: auto; max-width: calc(100% - 2rem); border-radius: 999px; padding: 0.5em 1.25em; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); }
+.d2040 .jaq-btn.d40-banner.d40-showheld { top: 1rem; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); width: auto; max-width: calc(100% - 2rem); border-radius: 0; padding: 0.5em 1.25em; }
 body:has(.d2040 .d40-showheld:not([hidden])) { padding-bottom: 0; }
 html:has(.d2040 .d40-showheld:not([hidden])) { scroll-padding-bottom: 0; }
 .d2040 .d40-shareicon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--c-meta); cursor: pointer; }
@@ -463,6 +466,7 @@ html[data-theme="night"]:has(.d2040) .d2040 { --c-meta: #a3a8ae; }
 
 .d2040[data-view="letter"] .d40-h1.is-result + .d40-numwrap { margin-top: 0.875rem; }
 :root:not([data-theme="night"]) .d2040 .jaq-btn.d40-banner.d40-showheld { border-color: rgba(255, 255, 255, 0.45); }
+:root:not([data-theme="night"]) .d2040 .jaq-btn.d40-banner.d40-showheld:not([aria-disabled="true"]):hover { border-color: #111; } // keeps the white hover fill's edge now the drop shadow is gone
 .d2040[data-view="letters"] .d40-item > .d40-tomb { background: none; padding: 0; }
 @property --d40-s1 { syntax: "<color>"; inherits: true; initial-value: #dcebff; }
 @property --d40-s2 { syntax: "<color>"; inherits: true; initial-value: #cfe3ff; }

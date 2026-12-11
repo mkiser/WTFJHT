@@ -82,7 +82,7 @@ sitemap: false
 
     <!-- Live results -->
     <div id="pulse-results" style="display:none">
-      <p class="pulse-results-label">So far</p>
+      <h2 class="pulse-results-label">The votes so far…</h2>
       <div id="pulse-results-bars"></div>
       <p id="pulse-results-total" class="pulse-results-total"></p>
     </div>
@@ -619,15 +619,11 @@ sitemap: false
   }
 
   function showResultsGate() {
-    // Only reveal the "See how others voted" affordance if the question
-    // has showResults enabled. When disabled, don't show the button at all.
+    // After a recorded vote the page unfolds in one pass: confirmation,
+    // the note prompt, then the results (Matt 2026-12-10). No reveal click.
+    // Questions with showResults off show no results and no link.
     ensureShowResultsKnown().then(function (allowed) {
-      if (!allowed) return;
-      if (formSection.style.display !== 'none') {
-        resultsBtn.style.display = '';
-      } else {
-        resultsGate.style.display = 'block';
-      }
+      if (allowed) fetchResults();
     });
   }
 
@@ -698,7 +694,7 @@ sitemap: false
       resultsBars.appendChild(row);
     });
 
-    resultsTotal.textContent = data.total.toLocaleString() + ' votes';
+    resultsTotal.textContent = data.total.toLocaleString() + (data.total === 1 ? ' vote' : ' votes');
     resultsSection.style.display = 'block';
   }
 

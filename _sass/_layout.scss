@@ -714,7 +714,7 @@ div.flex-item ul.package {
       top: -0.25rem;
       font-size: 3rem;
       font-family: Georgia, serif;
-      color: $link-color;
+      color: var(--c-line-strong); // decorative glyph — neutral, crimson is for links (brand audit 2026-12-10)
       line-height: 1;
     }
 

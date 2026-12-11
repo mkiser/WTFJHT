@@ -110,6 +110,8 @@
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
   margin: 1.5rem 0 1.75rem;
   border-bottom: 1px solid var(--c-line-strong);
   scrollbar-width: none;
@@ -864,6 +866,35 @@ td.odds-table__chance {
 
   .odds-hero__stat-value {
     font-size: 1.75rem;
+  }
+
+  .odds-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.36rem;
+    overflow: visible;
+    border-bottom: 0;
+  }
+
+  .odds-tab,
+  .odds-tab:first-child,
+  .odds-tab:last-child {
+    margin: 0;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--c-ink-medium);
+    font-size: 0.8rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .odds-tab:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .odds-tab[aria-selected="true"] {
+    border-color: var(--c-ink);
+    background: var(--c-ink);
+    color: var(--c-bg);
   }
 }
 

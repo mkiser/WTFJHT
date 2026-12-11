@@ -1,6 +1,11 @@
 ---
 title: Day 2151
 date: 2026-12-10 15:06:44 -08:00
+tags:
+- "government-shutdown"
+- "congress"
+- "economy"
+- "ethics"
 description: '"Play the hand we''re dealt."'
 image: "/uploads/day2151trump-688450.jpg"
 todayInOneSentence: Senate Majority Leader John Thune said the Senate plans to take

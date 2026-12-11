@@ -18,7 +18,7 @@ onThisDayPick:
   date: '2019-12-10'
   text: The House Judiciary Committee introduced two articles of impeachment against
     Trump, charging him with abuse of power and obstruction of the impeachment inquiry;
-    Mitch McConnel wanted to end the trial as quickly as possible, while Trump wanted
+    Mitch McConnell wanted to end the trial as quickly as possible, while Trump wanted
     a spectacle.
   url: https://whatthefuckjusthappenedtoday.com/2019/12/10/day-1055/
 ---

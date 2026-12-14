@@ -318,7 +318,7 @@
         if (pt) {
           dot.setAttribute('cx', geo.x(pt[0]));
           dot.setAttribute('cy', geo.y(pt[1]));
-          dot.setAttribute('visibility', 'visible');
+          dot.setAttribute('visibility', 'inherit');
         } else {
           dot.setAttribute('visibility', 'hidden');
         }

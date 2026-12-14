@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-10",
-  "release": "2026-12-10-9ac64d3b09c6-1a9d45979e4a",
-  "data_url": "/uploads/ulcer/2026-12-10-9ac64d3b09c6-1a9d45979e4a/",
+  "as_of": "2026-12-14",
+  "release": "2026-12-14-488a7880d577-40f73fdee3e6",
+  "data_url": "/uploads/ulcer/2026-12-14-488a7880d577-40f73fdee3e6/",
   "editions": {
     "2017-02-19": {"u": 40, "zone": "Mild", "stress": 54},
     "2017-02-20": {"u": 40, "zone": "Mild", "stress": 53},
@@ -449,7 +449,7 @@
     "2018-10-18": {"u": 39, "zone": "Mild", "stress": 62},
     "2018-10-19": {"u": 40, "zone": "Mild", "stress": 63},
     "2018-10-22": {"u": 42, "zone": "Mild", "stress": 65},
-    "2018-10-23": {"u": 43, "zone": "Elevated", "stress": 67},
+    "2018-10-23": {"u": 43, "zone": "Mild", "stress": 67},
     "2018-10-24": {"u": 46, "zone": "Elevated", "stress": 73},
     "2018-10-25": {"u": 48, "zone": "Elevated", "stress": 70},
     "2018-10-26": {"u": 49, "zone": "Elevated", "stress": 63},
@@ -1535,7 +1535,7 @@
     "2023-11-14": {"u": 57, "zone": "Elevated", "stress": 49},
     "2023-11-15": {"u": 59, "zone": "Elevated", "stress": 69},
     "2023-11-16": {"u": 59, "zone": "Elevated", "stress": 50},
-    "2023-11-20": {"u": 59, "zone": "Elevated", "stress": 59},
+    "2023-11-20": {"u": 59, "zone": "High", "stress": 59},
     "2023-11-21": {"u": 59, "zone": "High", "stress": 55},
     "2023-11-27": {"u": 60, "zone": "High", "stress": 58},
     "2023-11-28": {"u": 60, "zone": "High", "stress": 59},
@@ -2124,6 +2124,7 @@
     "2026-12-07": {"u": 47, "zone": "Elevated", "stress": 62},
     "2026-12-08": {"u": 45, "zone": "Elevated", "stress": 56},
     "2026-12-09": {"u": 45, "zone": "Elevated", "stress": 56},
-    "2026-12-10": {"u": 45, "zone": "Elevated", "stress": 49}
+    "2026-12-10": {"u": 45, "zone": "Elevated", "stress": 49},
+    "2026-12-14": {"u": 45, "zone": "Elevated", "stress": 58}
   }
 }

@@ -1,6 +1,10 @@
 ---
 title: Day 2155
 date: 2026-12-14 15:11:42 -08:00
+tags:
+- "supreme-court"
+- "justice-department"
+- "white-house"
 description: '"It takes two to tango."'
 image: "/uploads/day2155trump-114f89.jpg"
 todayInOneSentence: 'The Supreme Court allows laws requiring public schools in Texas

@@ -2,7 +2,7 @@
   'use strict';
 
   var NS = root.WTFOdds = root.WTFOdds || {};
-  var TZ = 'America/New_York';
+  var TZ = 'America/Los_Angeles';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var HOUR = 3600 * 1000;
   var DAY = 24 * HOUR;
@@ -45,19 +45,19 @@
     if (!Number.isFinite(ms)) return '';
     var p = et(ms);
     var today = et(Math.floor((nowMs == null ? Date.now() : nowMs) / 60000) * 60000);
-    var time = clock(p, true) + ' ET';
+    var time = clock(p, true) + ' PT';
     return sameDay(p, today) ? time : dayLabel(p) + ', ' + time;
   }
 
   function stampFull(ms) {
     if (!Number.isFinite(ms)) return '';
     var p = et(ms);
-    return dayLabel(p) + ', ' + p.year + ', ' + clock(p, true) + ' ET';
+    return dayLabel(p) + ', ' + p.year + ', ' + clock(p, true) + ' PT';
   }
 
   function moment(ms) {
     var p = et(ms);
-    return dayLabel(p) + ', ' + clock(p, true) + ' ET';
+    return dayLabel(p) + ', ' + clock(p, true) + ' PT';
   }
 
   function pct(p) {

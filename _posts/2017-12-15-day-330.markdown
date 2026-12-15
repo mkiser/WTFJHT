@@ -14,6 +14,7 @@ tags:
 description: Shame.
 image: "/uploads/330.jpg"
 currentMood: "💩"
+onThisDaySummary: 'Marco Rubio and Bob Corker gave Republicans the Senate votes to pass the tax bill; Cambridge Analytica handed employees'' emails to Robert Mueller''s team; Trump called the FBI a "shame" before speaking at its National Academy.'
 ---
 
 **What's in the GOP tax bill.**

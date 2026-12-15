@@ -4,6 +4,8 @@
   var NS = root.WTFOdds = root.WTFOdds || {};
   var F = NS.format;
   var S = NS.series;
+  var SCRIPT = document.currentScript && document.currentScript.src;
+  var SHARE_MODULE = SCRIPT ? new URL('share.js', SCRIPT).href : './share.js';
   var mount = document.getElementById('odds');
   if (!mount || !F || !S || !NS.createChart) return;
   mount.setAttribute('data-booted', '');
@@ -28,6 +30,8 @@
   var CHART_TAB = { overview: 'party', president: 'president', 'democratic-nomination': 'democratic-nomination', 'republican-nomination': 'republican-nomination' };
   var DEFAULT_VISIBLE = 5;
   var MAX_LINES = 6;
+  var RACES = TABS.slice(1, 4);
+  var SHARE_URL = 'https://whatthefuckjusthappenedtoday.com/odds/';
 
   var state = {
     board: null,
@@ -165,29 +169,26 @@
     });
   }
 
+  function freshness(asOfMs) {
+    if (!state.board) return state.lastFailed ? 'offline' : 'loading';
+    if (state.lastFailed || state.board.status === 'stale' || !(Date.now() - asOfMs <= STALE_MS)) return 'stale';
+    return state.board.status === 'degraded' ? 'degraded' : 'ok';
+  }
+
   function renderStatus() {
     var box = q('.odds-status');
     var label = q('[data-odds-status-label]');
     var updated = q('[data-odds-updated]');
     var note = q('[data-odds-status-note]');
     var asOfMs = state.board ? Date.parse(state.board.data_as_of) : NaN;
-    var status, noteText = '';
-
-    if (!state.board) {
-      status = state.lastFailed ? 'offline' : 'loading';
-      if (status === 'offline') noteText = copy.status.offline_note;
-    } else if (state.lastFailed) {
-      status = 'stale';
-      noteText = F.fill(copy.status.failed_note, { time: F.stamp(asOfMs) });
-    } else if (state.board.status === 'stale' || !(Date.now() - asOfMs <= STALE_MS)) {
-      status = 'stale';
-      noteText = F.fill(copy.status.stale_note, { minutes: Math.round(STALE_MS / 60000) });
-    } else if (state.board.status === 'degraded') {
-      status = 'degraded';
-      noteText = copy.status.degraded_note;
-    } else {
-      status = 'ok';
+    var status = freshness(asOfMs);
+    var noteText = '';
+    if (status === 'offline') noteText = copy.status.offline_note;
+    if (status === 'stale') {
+      noteText = state.lastFailed ? F.fill(copy.status.failed_note, { time: F.stamp(asOfMs) }) :
+        F.fill(copy.status.stale_note, { minutes: Math.round(STALE_MS / 60000) });
     }
+    if (status === 'degraded') noteText = copy.status.degraded_note;
 
     box.setAttribute('data-odds-status', status);
     label.textContent = copy.status[status] || status;
@@ -198,6 +199,7 @@
     var pageState = state.board ? (status === 'stale' ? 'stale' : 'ready') : status;
     mount.setAttribute('data-odds-state', pageState);
     if (status !== 'loading') mount.setAttribute('aria-busy', 'false');
+    syncShareButtons();
   }
 
   setInterval(function () { if (state.board) renderStatus(); }, 30000);
@@ -226,20 +228,25 @@
     });
     renderHero();
     renderCards();
-    ['president', 'democratic-nomination', 'republican-nomination'].forEach(function (slug) {
+    RACES.forEach(function (slug) {
       renderTable(slug);
       renderToggles(slug);
     });
     renderMethod();
   }
 
+  function heroOutcomes(c) {
+    if (!c) return [];
+    return ['D', 'R'].map(function (party) {
+      return c.outcomes.find(function (o) { return o.party === party; });
+    }).filter(Boolean);
+  }
+
   function renderHero() {
     var body = q('[data-odds-hero-body]');
-    var c = contestBySlug('party');
-    if (!c) return;
-    var d = c.outcomes.filter(function (o) { return o.party === 'D'; })[0];
-    var r = c.outcomes.filter(function (o) { return o.party === 'R'; })[0];
-    if (!d || !r) return;
+    var outcomes = heroOutcomes(contestBySlug('party'));
+    if (outcomes.length !== 2) return;
+    var d = outcomes[0], r = outcomes[1];
     body.textContent = '';
 
     var stats = h('div', 'odds-hero__stats');
@@ -265,47 +272,67 @@
     body.appendChild(split);
   }
 
+  function leaderCards() {
+    var letters = (copy.chart && copy.chart.party_letter) || {};
+    return RACES.map(function (slug) {
+      var c = contestBySlug(slug);
+      if (!c) return null;
+      var rows = c.outcomes.slice(0, 3);
+      var ids = S.identify(rows.map(function (o) { return { id: o.id, party: o.party, outside: false }; }),
+        partyRule(panels[slug] || { range: '7d' }, c));
+      return {
+        slug: slug,
+        title: copy.tabs[slug],
+        rows: rows.map(function (o, i) {
+          var id = ids[i];
+          return {
+            label: o.label,
+            p: o.p,
+            change: o.change && o.change['24h'],
+            party: id.party,
+            letter: slug === 'president' && id.party ? letters[id.party.toLowerCase()] || '' : '',
+            colorClass: id.colorClass
+          };
+        })
+      };
+    }).filter(Boolean);
+  }
+
   function renderCards() {
     var box = q('[data-odds-cards]');
     box.textContent = '';
-    var slugs = ['president', 'democratic-nomination', 'republican-nomination'];
+    var cards = leaderCards();
     var top = 0;
-    slugs.forEach(function (slug) {
-      var c = contestBySlug(slug);
-      if (c) c.outcomes.slice(0, 3).forEach(function (o) { if (o.p > top) top = o.p; });
+    cards.forEach(function (card) {
+      card.rows.forEach(function (o) { if (o.p > top) top = o.p; });
     });
     var scale = Math.max(0.1, Math.ceil(top * 10) / 10);
-    var letters = (copy.chart && copy.chart.party_letter) || {};
-    slugs.forEach(function (slug) {
-      var c = contestBySlug(slug);
-      if (!c) return;
+    cards.forEach(function (entry) {
+      var slug = entry.slug;
       var card = h('article', 'odds-card');
       var title = h('h3', 'odds-card__title');
-      var link = h('a', 'odds-card__link', copy.tabs[slug]);
+      var link = h('a', 'odds-card__link', entry.title);
       link.href = '#' + slug;
       link.setAttribute('data-odds-key', 'card:' + slug);
       title.appendChild(link);
       card.appendChild(title);
       var list = h('ol', 'odds-card__list');
-      var rows = c.outcomes.slice(0, 3);
-      var ids = S.identify(rows.map(function (o) { return { id: o.id, party: o.party, outside: false }; }),
-        partyRule(panels[slug] || { range: '7d' }, c));
-      rows.forEach(function (o, i) {
+      entry.rows.forEach(function (o) {
         var li = h('li', 'odds-card__row');
         var name = h('span', 'odds-card__name', o.label);
-        if (slug === 'president' && ids[i].party) {
+        if (slug === 'president' && o.party) {
           name.appendChild(document.createTextNode(' '));
-          name.appendChild(h('span', 'odds-party', letters[ids[i].party.toLowerCase()] || ''));
+          name.appendChild(h('span', 'odds-party', o.letter));
         }
         li.appendChild(name);
         var track = h('span', 'odds-card__track');
         track.setAttribute('aria-hidden', 'true');
-        var bar = h('span', 'odds-card__bar ' + ids[i].colorClass);
+        var bar = h('span', 'odds-card__bar ' + o.colorClass);
         bar.style.width = (Math.min(1, Math.max(0, (o.p || 0) / scale)) * 100).toFixed(2) + '%';
         track.appendChild(bar);
         li.appendChild(track);
         li.appendChild(h('span', 'odds-card__value', F.pct(o.p)));
-        li.appendChild(changeNode(o.change && o.change['24h']));
+        li.appendChild(changeNode(o.change));
         list.appendChild(li);
       });
       card.appendChild(list);
@@ -644,7 +671,10 @@
     var win = p.range;
     var cached = state.history.get(win);
     if (cached) drawChart(slug);
-    else p.chart.loading();
+    else {
+      p.chart.loading();
+      syncShareButtons();
+    }
     history(win).then(function (entry) {
       if (p.range === win && entry.asOf === state.asOf) drawChart(slug);
     }, function () {
@@ -678,15 +708,17 @@
     });
     renderMove(p, c, series);
     renderAlso(slug, c, lines);
-    p.chart.setData({
+    var chartData = {
       series: series,
-
       bucketMs: (Number(entry.data.bucket_minutes) * 60000) || BUCKET_MS[p.range] || 3600000,
       fromMs: entry.data.from,
       toMs: entry.data.to,
       zero: c.kind !== 'party',
       rangeName: copy.chart.range_names[p.range]
-    });
+    };
+    p.chart.setData(chartData);
+    p.shareChart = { key: p.range, data: chartData };
+    syncShareButtons();
   }
 
   function loadActiveChart() {
@@ -694,6 +726,369 @@
     if (slug) loadChart(slug);
   }
 
+  function shareChart(unit) {
+    var p = panels[unit];
+    return p && state.history.has(p.range) && p.shareChart && p.shareChart.key === p.range ? p.shareChart : null;
+  }
+
+  function canDraw(s) { return s.visible && s.points.length; }
+
+  function shareReason(unit) {
+    if (!state.board || !Number.isFinite(Date.parse(state.board.data_as_of))) return copy.share.no_time;
+    if (unit === 'overview') return '';
+    var chart = shareChart(unit);
+    if (!chart) return copy.share.no_history;
+    return chart.data.series.some(canDraw) ? '' : copy.share.no_lines;
+  }
+
+  function syncShareButtons() {
+    shareButtons.forEach(function (button) {
+      var reason = shareReason(button.getAttribute('data-odds-share'));
+      var help = document.getElementById(button.getAttribute('aria-describedby'));
+      button.setAttribute('aria-disabled', reason ? 'true' : 'false');
+      if (reason) button.title = reason;
+      else button.removeAttribute('title');
+      help.textContent = reason;
+    });
+  }
+
+  function frozen(value) {
+    if (value && typeof value === 'object') {
+      Object.keys(value).forEach(function (key) { frozen(value[key]); });
+      Object.freeze(value);
+    }
+    return value;
+  }
+
+  function capture(unit) {
+    var asOfMs = Date.parse(state.board.data_as_of);
+    var stamp = F.stampFull(asOfMs);
+    var status = freshness(asOfMs);
+    var chart = unit === 'overview' ? null : shareChart(unit);
+    var contest = contestBySlug(unit === 'overview' ? 'party' : unit);
+    var data = chart && chart.data;
+    var snapshot = {
+      unit: unit,
+      title: unit === 'party' ? copy.overview.chart_title : (contest && contest.title) || copy.tabs[unit],
+      board: state.board,
+      hero: chart ? [] : heroOutcomes(contest),
+      cards: chart ? [] : leaderCards(),
+      range: chart ? {
+        key: chart.key, name: data.rangeName, fromMs: data.fromMs, toMs: data.toMs, bucketMs: data.bucketMs, zero: data.zero
+      } : null,
+      series: chart ? data.series.filter(canDraw).map(function (line) {
+        return {
+          id: line.id, label: line.label, shortLabel: line.shortLabel, cls: line.cls,
+          letter: line.letter, current: line.current, visible: true, points: line.points, note: line.note
+        };
+      }) : [],
+      stamp: stamp,
+      stampLine: F.fill(copy.share.stamp, { stamp: stamp }),
+      badge: status === 'stale' || status === 'degraded' ? copy.status[status] : '',
+      headline: copy.headline,
+      cardsTitle: copy.overview.cards_title,
+      source: copy.share.source,
+      changeUnit: copy.change.unit,
+      changeSuffix: copy.change.suffix_24h,
+      url: SHARE_URL + '#' + (unit === 'party' ? 'overview' : unit)
+    };
+    return frozen(JSON.parse(JSON.stringify(snapshot)));
+  }
+
+  function taggedUrl(url, network) {
+    var tagged = new URL(url);
+    tagged.searchParams.set('utm_source', network);
+    tagged.searchParams.set('utm_medium', 'social');
+    tagged.searchParams.set('utm_campaign', 'share');
+    return tagged.href;
+  }
+
+  function setupShare() {
+    var dialog = document.getElementById('odds-share-dlg');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    var head = dialog.querySelector('.os-dlg-head');
+    var close = document.getElementById('odds-share-close');
+    var image = document.getElementById('odds-share-dlg-image');
+    var wait = document.getElementById('odds-share-dlg-wait');
+    var fail = document.getElementById('odds-share-dlg-fail');
+    var status = document.getElementById('odds-share-dlg-status');
+    var manual = document.getElementById('odds-share-dlg-manual');
+    var manualBox = document.getElementById('odds-share-dlg-box');
+    var copyLink = document.getElementById('odds-share-copy-link');
+    var send = document.getElementById('odds-share-share');
+    var post = document.getElementById('odds-share-save');
+    var story = document.getElementById('odds-share-save-story');
+    var share = { pill: document.getElementById('odds-share-share-pill'), menu: document.getElementById('odds-share-share-menu') };
+    var save = { pill: document.getElementById('odds-share-save-pill'), menu: document.getElementById('odds-share-save-menu') };
+    var social = qa('[data-social]', share.menu);
+    var rowSelector = '.carousel-actions__option';
+    var openEntry = null, current = null, modulePromise = null, previewUrl = null;
+    var renderQueue = Promise.resolve();
+    var outsidePointer = null;
+    send.hidden = typeof root.navigator.share !== 'function';
+
+    var pending = false;
+    function active(item) { return dialog.open && current === item; }
+
+    function setReady(row, ready) {
+      row.setAttribute('aria-disabled', ready ? 'false' : 'true');
+    }
+
+    function fitMenu() {
+      if (!openEntry) return;
+      var menu = openEntry.menu;
+      menu.style.maxHeight = '';
+      menu.style.marginLeft = '';
+      var room = dialog.getBoundingClientRect();
+      var box = menu.getBoundingClientRect();
+      var top = head.getBoundingClientRect().bottom;
+      if (box.top < top) menu.style.maxHeight = Math.max(0, Math.floor(box.bottom - top)) + 'px';
+      var shift = Math.max(0, room.left - box.left) - Math.max(0, box.right - room.right);
+      if (shift) menu.style.marginLeft = Math.round(shift) + 'px';
+    }
+
+    function closeMenu(focus) {
+      if (!openEntry) return false;
+      var entry = openEntry;
+      openEntry = null;
+      entry.menu.classList.remove('is-open');
+      entry.menu.setAttribute('aria-hidden', 'true');
+      entry.pill.setAttribute('aria-expanded', 'false');
+      if (focus) entry.pill.focus();
+      return true;
+    }
+
+    function rows(entry) {
+      return qa(rowSelector, entry.menu).filter(function (row) {
+        return !row.hidden && row.getAttribute('aria-disabled') !== 'true';
+      });
+    }
+
+    [share, save].forEach(function (entry) {
+      entry.pill.addEventListener('click', function (event) {
+        var wasOpen = openEntry === entry;
+        closeMenu(wasOpen);
+        if (wasOpen) return;
+        openEntry = entry;
+        entry.menu.classList.add('is-open');
+        entry.menu.setAttribute('aria-hidden', 'false');
+        entry.pill.setAttribute('aria-expanded', 'true');
+        fitMenu();
+        var first = !event.detail && rows(entry)[0];
+        (first || entry.pill).focus();
+      });
+    });
+
+    function showPreview(node) {
+      wait.hidden = node !== wait;
+      image.hidden = node !== image;
+      fail.hidden = node !== fail;
+      fitMenu();
+    }
+
+    function clearPreview() {
+      closeMenu(false);
+      status.textContent = '';
+      manual.hidden = true;
+      manualBox.value = '';
+      image.alt = '';
+      image.removeAttribute('src');
+      if (previewUrl) root.URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+      [post, story].forEach(function (row) {
+        setReady(row, false);
+        row.removeAttribute('aria-describedby');
+        row.removeAttribute('title');
+      });
+      setReady(send, false);
+      showPreview(wait);
+    }
+
+    function copyCurrent(item) {
+      var token = ++item.action;
+      manual.hidden = true;
+      status.textContent = '';
+      var operation;
+      try {
+        operation = root.navigator.clipboard.writeText(item.snapshot.url);
+      } catch (error) {
+        operation = Promise.reject(error);
+      }
+      Promise.resolve(operation).then(function () {
+        if (active(item) && token === item.action) status.textContent = copy.share.copied;
+      }, function () {
+        if (!active(item) || token !== item.action) return;
+        manualBox.value = item.snapshot.url;
+        manual.hidden = false;
+        manualBox.focus();
+        manualBox.select();
+      });
+    }
+
+    copyLink.addEventListener('click', function () {
+      closeMenu(true);
+      if (current) copyCurrent(current);
+    });
+
+    social.forEach(function (link) {
+      link.addEventListener('click', function () { closeMenu(true); });
+    });
+
+    send.addEventListener('click', function () {
+      var item = current;
+      if (!item || !item.module || !item.postSettled) return;
+      closeMenu(true);
+      var token = ++item.action;
+      item.module.sendCard(document, item.snapshot, item.post).then(function (result) {
+        if (active(item) && token === item.action && !result.ok) copyCurrent(item);
+      });
+    });
+
+    function addSave(row, format) {
+      row.addEventListener('click', function () {
+        var item = current;
+        if (!item || !item[format]) return;
+        closeMenu(true);
+        var token = ++item.action;
+        item.module.saveCard(document, item.snapshot, format, item[format]).then(function (result) {
+          if (!active(item) || token !== item.action || result.cancelled) return;
+          if (result.method === 'download' && result.ok) status.textContent = copy.share.saved;
+          else if (!result.ok) status.textContent = copy.share.save_failed;
+        });
+      });
+    }
+    addSave(post, 'post');
+    addSave(story, 'story');
+
+    function formatFailed(row, format) {
+      var reason = format === 'post' ? 'odds-share-dlg-fail' : 'odds-share-story-failed';
+      row.setAttribute('aria-describedby', reason);
+      row.title = document.getElementById(reason).textContent;
+      if (format === 'post') showPreview(fail);
+      else status.textContent = copy.share.story_failed;
+    }
+
+    async function render(item) {
+      if (!active(item)) return;
+      item.module = await modulePromise;
+      if (!active(item)) return;
+      if (!item.module) {
+        formatFailed(post, 'post');
+        formatFailed(story, 'story');
+        return;
+      }
+      for (var format of ['post', 'story']) {
+        var row = format === 'post' ? post : story;
+        try {
+          var blob = await item.module.renderPng(item.snapshot, { document: document, format: format });
+          if (!active(item)) return;
+          if (format === 'post') {
+            previewUrl = root.URL.createObjectURL(blob);
+            image.alt = item.snapshot.title + ', ' + item.snapshot.stamp;
+            image.src = previewUrl;
+            showPreview(image);
+          }
+          item[format] = blob;
+          setReady(row, true);
+        } catch (error) {
+          if (!active(item)) return;
+          formatFailed(row, format);
+        }
+        if (format === 'post') {
+          item.postSettled = true;
+          setReady(send, true);
+        }
+      }
+    }
+
+    shareButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var unit = button.getAttribute('data-odds-share');
+        if (dialog.open || pending || shareReason(unit)) return;
+        var asOfMs = Date.parse(state.board.data_as_of);
+        if (freshness(asOfMs) !== 'stale' && Date.now() - asOfMs <= 2 * 60000) return openShare(button, unit);
+        pending = true;
+        Promise.race([poll.now(), new Promise(function (resolve) { setTimeout(resolve, 4000); })]).then(function () {
+          pending = false;
+          if (!shareReason(unit)) openShare(button, unit);
+        });
+      });
+    });
+
+    function openShare(button, unit) {
+      {
+        var snapshot = capture(unit);
+        var item = current = { snapshot: snapshot, trigger: button, action: 0 };
+        clearPreview();
+        social.forEach(function (link) {
+          var url = encodeURIComponent(taggedUrl(snapshot.url, link.dataset.social));
+          link.href = link.dataset.share.replace('{url}', url).replace('{title}', encodeURIComponent(snapshot.headline));
+        });
+        dialog.showModal();
+        close.focus();
+        if (!modulePromise) modulePromise = import(SHARE_MODULE).catch(function () { return null; });
+        renderQueue = renderQueue.then(function () { return render(item); });
+      }
+    }
+
+    close.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('close', function () {
+      if (dialog.open || !current) return;
+      var trigger = current.trigger;
+      current = null;
+      outsidePointer = null;
+      clearPreview();
+      trigger.focus();
+    });
+    dialog.addEventListener('cancel', function (event) {
+      if (closeMenu(true)) event.preventDefault();
+    });
+    dialog.addEventListener('keydown', function (event) {
+      var entry = openEntry;
+      if (!entry) return;
+      var row = event.target.closest(rowSelector);
+      var inMenu = row && entry.menu.contains(row);
+      if (event.key === 'Tab') {
+        var controls = [close, share.pill, save.pill];
+        if (!manual.hidden) controls.push(manualBox);
+        var index = controls.indexOf(inMenu ? entry.pill : event.target);
+        if (index < 0) return;
+        event.preventDefault();
+        closeMenu(false);
+        controls[(index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length].focus();
+      } else if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && (inMenu || event.target === entry.pill)) {
+        event.preventDefault();
+        var options = rows(entry);
+        var next = inMenu ? options.indexOf(row) + (event.key === 'ArrowDown' ? 1 : -1) : 0;
+        if (options[next]) options[next].focus();
+      } else if (event.key === ' ' && inMenu && row.tagName === 'A') {
+        event.preventDefault();
+        row.click();
+      }
+    });
+
+    function outside(event) {
+      var box = dialog.getBoundingClientRect();
+      return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+    }
+
+    dialog.addEventListener('pointerdown', function (event) {
+      outsidePointer = event.button === 0 && outside(event) ? event.pointerId : null;
+    });
+    dialog.addEventListener('pointerup', function (event) {
+      if (outsidePointer === event.pointerId && outside(event)) {
+        if (!closeMenu(true)) dialog.close();
+      } else if (openEntry && !openEntry.menu.contains(event.target) && !event.target.closest('.carousel-actions__pill, .os-dlg-close')) {
+        closeMenu(false);
+      }
+      outsidePointer = null;
+    });
+    dialog.addEventListener('pointercancel', function () { outsidePointer = null; });
+    image.addEventListener('load', fitMenu);
+    if (root.ResizeObserver) new root.ResizeObserver(fitMenu).observe(dialog);
+  }
+
+  var shareButtons = copy.share ? qa('[data-odds-share]') : [];
   var tabs = qa('[data-odds-tab]');
 
   function select(name, opts) {
@@ -745,6 +1140,7 @@
   });
 
   qa('[data-odds-chart-panel]').forEach(setupPanel);
+  if (shareButtons.length) setupShare();
 
   new MutationObserver(function () {
     Object.keys(panels).forEach(function (slug) {

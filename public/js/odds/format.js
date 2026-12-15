@@ -49,6 +49,12 @@
     return sameDay(p, today) ? time : dayLabel(p) + ', ' + time;
   }
 
+  function stampFull(ms) {
+    if (!Number.isFinite(ms)) return '';
+    var p = et(ms);
+    return dayLabel(p) + ', ' + p.year + ', ' + clock(p, true) + ' ET';
+  }
+
   function moment(ms) {
     var p = et(ms);
     return dayLabel(p) + ', ' + clock(p, true) + ' ET';
@@ -244,7 +250,7 @@
 
   NS.format = {
     TZ: TZ, HOUR: HOUR, DAY: DAY, day: function (ms) { return dayLabel(et(ms)); },
-    et: et, stamp: stamp, moment: moment, pct: pct, pctBare: pctBare, range: range,
+    et: et, stamp: stamp, stampFull: stampFull, moment: moment, pct: pct, pctBare: pctBare, range: range,
     change: change, fill: fill, shortName: shortName, ticks: ticks, yScale: yScale, yLabel: yLabel
   };
 })(window);

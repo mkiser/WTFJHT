@@ -917,3 +917,170 @@ td.odds-table__chance {
     transition: none;
   }
 }
+
+.odds-hero,
+.odds-chart-panel__header {
+  position: relative;
+}
+
+.odds-hero__title,
+.odds-chart-panel__title {
+  padding-right: 5.5rem;
+}
+
+.odds-share-icon {
+  position: absolute;
+  top: -0.55rem;
+  right: -0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--c-meta);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.odds-share-icon:hover {
+  color: var(--c-ink-strong);
+}
+
+.odds-share-icon:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.odds-share-icon[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.odds-share-icon[aria-disabled="true"]:hover {
+  color: var(--c-meta);
+}
+
+#odds-share-dlg {
+  box-sizing: border-box;
+  width: min(32rem, calc(100% - 1.5rem));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: $carousel-sans;
+
+  &[open] {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.97);
+  }
+
+  :focus-visible {
+    outline: 2px solid #cdc9c1;
+    outline-offset: 2px;
+  }
+
+  .os-dlg-head {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .os-dlg-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .d40-dlg-slot {
+    display: flex;
+    justify-content: center;
+
+    img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 11rem);
+      max-height: calc(100dvh - 11rem);
+      object-fit: contain;
+    }
+  }
+
+  .d40-dlg-wait {
+    display: grid;
+    place-items: center;
+    width: min(100%, calc((100vh - 11rem) * 0.8));
+    width: min(100%, calc((100dvh - 11rem) * 0.8));
+    aspect-ratio: 4 / 5;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .d40-dlg-fail {
+    margin: 0;
+    padding: 1em;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .carousel-actions {
+    padding: 0;
+  }
+
+  .carousel-actions__pill {
+    height: 44px;
+    color: inherit;
+  }
+
+  .carousel-actions__card {
+    bottom: 100%;
+    box-sizing: border-box;
+    background: $brand-colors-ink;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .carousel-actions__option {
+    min-height: 44px;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    &[aria-disabled="true"] {
+      background: none;
+      color: #9aa0a6 !important;
+      cursor: default;
+    }
+  }
+
+  .d40-fallback {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 4em;
+    padding: 0.5em;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: $brand-colors-ink;
+    color: inherit;
+    font: inherit;
+  }
+
+  .d40-dlg-status {
+    min-height: 1.5em;
+    margin: 0;
+    color: inherit;
+    text-align: center;
+  }
+}

@@ -31,6 +31,8 @@
     <section class="odds-panel" id="odds-panel-overview" role="tabpanel" aria-labelledby="odds-tab-overview" tabindex="0" data-odds-panel="overview">
       <section class="odds-hero" aria-labelledby="odds-hero-title" data-odds-hero>
         <h2 class="odds-hero__title" id="odds-hero-title" data-odds-contest-title="party"><span class="odds-skeleton-line odds-skeleton-line--title" aria-hidden="true"></span></h2>
+        <button type="button" class="odds-share-icon" data-odds-share="overview" aria-haspopup="dialog" aria-disabled="true" aria-describedby="odds-share-reason-overview" title="{{ oc.share.no_time | escape }}"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg><span>{{ oc.share.button }}</span></button>
+        <span class="sr-only" id="odds-share-reason-overview">{{ oc.share.no_time }}</span>
         <div class="odds-hero__body" data-odds-hero-body>
           <div class="odds-skeleton odds-skeleton--hero" aria-hidden="true">
             <span class="odds-skeleton-line odds-skeleton-line--narrow"></span>
@@ -98,6 +100,7 @@
       <p class="odds-table-note">{{ oc.method.venue_note }}</p>
     </section>
   </div>
+  {% include odds/share-dialog.html %}
 </div>
 <script id="odds-boot-guard">
   (function () {

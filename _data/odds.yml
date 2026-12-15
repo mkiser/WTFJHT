@@ -10,6 +10,28 @@ copy:
   headline: What Are the Odds?
   dek: The 2028 presidential race as the prediction markets price it.
 
+  share:
+    button: Share
+    dialog_label: Save or share this card
+    close: Close
+    loading: Loading…
+    save: Save
+    post: This card (4:5)
+    story: This card (9:16)
+    send: Send
+    copy_link: Copy link
+    copied: Link copied.
+    manual: Select the link to copy it.
+    failed: Couldn't create the image on this device. You can still copy the link.
+    story_failed: Couldn't create the 9:16 image.
+    save_failed: Couldn't save the image.
+    saved: Your image is downloading.
+    no_time: The data time is unavailable.
+    no_history: History for this range is unavailable.
+    no_lines: No visible lines for this range.
+    stamp: Prices as of {stamp}
+    source: Each number is an equal average of the prices on three prediction markets, Kalshi, Polymarket and PredictIt.
+
   status:
     updated: Updated {time}
     refresh: Refreshes every minute

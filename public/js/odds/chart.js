@@ -37,6 +37,56 @@
     return lo;
   }
 
+  function chartModel(points, visible, range, box) {
+    var ids = new Set(visible);
+    var shown = points.filter(function (s) { return ids.has(s.id) && s.points.length; });
+    var lo = Infinity, hi = -Infinity, t0 = Infinity, t1 = -Infinity;
+    shown.forEach(function (s) {
+      s.points.forEach(function (pt) {
+        if (pt[1] < lo) lo = pt[1];
+        if (pt[1] > hi) hi = pt[1];
+        if (pt[0] < t0) t0 = pt[0];
+        if (pt[0] > t1) t1 = pt[0];
+      });
+    });
+    var fromMs = Math.min(t0, range.toMs);
+    var toMs = Math.max(t1, range.toMs || t1);
+    if (toMs - fromMs < range.bucketMs) fromMs = toMs - range.bucketMs;
+    var ys = F.yScale(lo, hi, { zero: range.zero, maxLines: box.maxLines });
+    var labels = shown.map(function (s) {
+      return {
+        name: box.narrow || s.note ? s.shortLabel : s.label,
+        shortName: s.shortLabel,
+        letter: s.letter || '',
+        value: F.pct(s.current != null ? s.current : s.points[s.points.length - 1][1]),
+        note: s.note || '',
+        wrap: !!(box.narrow && s.note)
+      };
+    });
+    var plot = box.measure ? box.measure(ys, labels) : box;
+    var x = function (t) { return plot.left + (t - fromMs) / (toMs - fromMs) * plot.width; };
+    var y = function (v) { return plot.top + (1 - (v - ys.min) / (ys.max - ys.min)) * plot.height; };
+    var maxTicks = plot.maxTicks || Math.max(2, Math.floor(plot.width / 74));
+    var ticks = F.ticks(fromMs, toMs, maxTicks);
+    ticks.forEach(function (tick) { tick.x = x(tick.t); });
+
+    var gapMs = range.bucketMs * 2;
+    var series = shown.map(function (s, i) {
+      var segments = [], segment, prevT = null;
+      s.points.forEach(function (pt) {
+        if (prevT === null || pt[0] - prevT > gapMs) {
+          segment = [];
+          segments.push(segment);
+        }
+        segment.push({ x: x(pt[0]), y: y(pt[1]) });
+        prevT = pt[0];
+      });
+      return { source: s, cls: s.cls, segments: segments, endLabel: labels[i], end: segment[segment.length - 1] };
+    });
+    return { yDomain: ys, xTicks: ticks, fromMs: fromMs, toMs: toMs, x: x, y: y, series: series, plot: plot };
+  }
+  NS.chartModel = chartModel;
+
   function createChart(panel, opts) {
     var copy = opts.copy;
     var frame = panel.querySelector('[data-odds-frame]');
@@ -107,48 +157,13 @@
       svg.setAttribute('width', width);
       svg.setAttribute('height', height);
 
-      var lo = Infinity, hi = -Infinity, t0 = Infinity, t1 = -Infinity;
-      series.forEach(function (s) {
-        s.points.forEach(function (pt) {
-          if (pt[1] < lo) lo = pt[1];
-          if (pt[1] > hi) hi = pt[1];
-          if (pt[0] < t0) t0 = pt[0];
-          if (pt[0] > t1) t1 = pt[0];
-        });
+      var model = chartModel(series, series.map(function (s) { return s.id; }), data, {
+        narrow: narrow,
+        maxLines: height < 260 ? 4 : 5,
+        measure: function (ys, labels) { return measurePlot(ys, labels, width, height); }
       });
-      var fromMs = Math.min(t0, data.toMs);
-      var toMs = Math.max(t1, data.toMs || t1);
-      if (toMs - fromMs < data.bucketMs) fromMs = toMs - data.bucketMs;
-      var ys = F.yScale(lo, hi, { zero: data.zero, maxLines: height < 260 ? 4 : 5 });
-
-      var labels = series.map(function (s) {
-        return { s: s, name: narrow || s.note ? s.shortLabel : s.label, letter: s.letter || '', value: F.pct(s.current != null ? s.current : s.points[s.points.length - 1][1]), note: s.note || '', wrap: narrow && !!s.note };
-      });
-      var probe = el('g', { class: 'odds-chart__probe' }, svg);
-      var maxLabel = 0;
-      labels.forEach(function (l) {
-        var t = el('text', { class: 'odds-chart__label' }, probe);
-        writeLabel(t, l);
-        var chars = l.name.length + (l.letter ? l.letter.length + 1 : 0) + l.value.length + l.note.length + 2;
-        l.width = t.getComputedTextLength ? t.getComputedTextLength() : chars * 7;
-        if (l.wrap && t.lastChild && t.lastChild.getComputedTextLength) {
-
-          var noteW = t.lastChild.getComputedTextLength();
-          l.width = Math.max(l.width - noteW, noteW);
-        }
-        if (!(l.width > 0)) l.width = chars * 7;
-        maxLabel = Math.max(maxLabel, l.width);
-      });
-      var yProbe = el('text', { class: 'odds-chart__tick' }, probe);
-      yProbe.textContent = F.yLabel(ys.max, ys.step);
-      var yLabelW = (yProbe.getComputedTextLength && yProbe.getComputedTextLength()) || 28;
-      svg.removeChild(probe);
-
-      var m = { top: 10, right: Math.ceil(maxLabel) + 30, bottom: 28, left: Math.ceil(yLabelW) + 8 };
-      var pw = Math.max(60, width - m.left - m.right);
-      var ph = height - m.top - m.bottom;
-      var x = function (t) { return m.left + (t - fromMs) / (toMs - fromMs) * pw; };
-      var y = function (v) { return m.top + (1 - (v - ys.min) / (ys.max - ys.min)) * ph; };
+      var m = model.plot, pw = m.width, ph = m.height;
+      var x = model.x, y = model.y, ys = model.yDomain;
 
       var grid = el('g', { class: 'odds-chart__grid' }, svg);
       ys.values.forEach(function (v) {
@@ -158,12 +173,10 @@
         label.textContent = F.yLabel(v, ys.step);
       });
 
-      var maxTicks = Math.max(2, Math.floor(pw / 74));
-      var xt = F.ticks(fromMs, toMs, maxTicks);
       var xg = el('g', { class: 'odds-chart__xaxis' }, svg);
       var lastRight = -Infinity;
-      xt.forEach(function (tk) {
-        var xx = Math.round(x(tk.t)) + 0.5;
+      model.xTicks.forEach(function (tk) {
+        var xx = Math.round(tk.x) + 0.5;
         el('line', { x1: xx, x2: xx, y1: m.top + ph, y2: m.top + ph + 4, class: 'odds-chart__axis' }, xg);
         var tx = el('text', { x: xx, y: m.top + ph + 17, class: 'odds-chart__tick', 'text-anchor': 'middle' }, xg);
         tx.textContent = tk.label;
@@ -173,37 +186,31 @@
         lastRight = xx + w / 2;
       });
 
-      var gapMs = data.bucketMs * 2;
       var lines = el('g', { class: 'odds-chart__lines' }, svg);
-      series.forEach(function (s) {
+      model.series.forEach(function (s) {
         var d = '';
-        var prevT = null;
-        var segLen = 0;
-        var singles = [];
-        s.points.forEach(function (pt, i) {
-          var cmd = (prevT === null || pt[0] - prevT > gapMs) ? 'M' : 'L';
-          if (cmd === 'M' && segLen === 1) singles.push(s.points[i - 1]);
-          segLen = cmd === 'M' ? 1 : segLen + 1;
-          d += cmd + x(pt[0]).toFixed(1) + ',' + y(pt[1]).toFixed(1);
-          prevT = pt[0];
+        s.segments.forEach(function (segment) {
+          segment.forEach(function (pt, i) {
+            d += (i ? 'L' : 'M') + pt.x.toFixed(1) + ',' + pt.y.toFixed(1);
+          });
         });
-        if (segLen === 1) singles.push(s.points[s.points.length - 1]);
         el('path', { d: d, class: 'odds-line ' + s.cls }, lines);
-        singles.forEach(function (pt) {
-          el('circle', { cx: x(pt[0]), cy: y(pt[1]), r: 1.6, class: 'odds-dot ' + s.cls }, lines);
+        s.segments.forEach(function (segment) {
+          if (segment.length !== 1) return;
+          el('circle', { cx: segment[0].x, cy: segment[0].y, r: 1.6, class: 'odds-dot ' + s.cls }, lines);
         });
-        var last = s.points[s.points.length - 1];
-        el('circle', { cx: x(last[0]), cy: y(last[1]), r: 3, class: 'odds-dot odds-dot--end ' + s.cls }, lines);
-
+        el('circle', { cx: s.end.x, cy: s.end.y, r: 3, class: 'odds-dot odds-dot--end ' + s.cls }, lines);
       });
 
       var lh = 16;
       var top = m.top + 6, bottom = m.top + ph;
-      labels.forEach(function (l) {
-        var last = l.s.points[l.s.points.length - 1];
-        l.want = y(last[1]);
-        l.endX = x(last[0]);
-        l.y = l.want;
+      var labels = model.series.map(function (s) {
+        var label = s.endLabel;
+        label.cls = s.cls;
+        label.want = s.end.y;
+        label.endX = s.end.x;
+        label.y = label.want;
+        return label;
       });
       labels.sort(function (a, b) { return a.want - b.want; });
 
@@ -222,7 +229,7 @@
         if (Math.abs(l.y - l.want) > 2 || l.endX < m.left + pw - 2) {
           el('polyline', { points: [l.endX + 3, l.want, m.left + pw + 2, l.want, lx - 1, l.y].join(' '), class: 'odds-chart__leader' }, lg);
         }
-        el('line', { x1: lx, x2: lx + 14, y1: l.y, y2: l.y, class: 'odds-line ' + l.s.cls }, lg);
+        el('line', { x1: lx, x2: lx + 14, y1: l.y, y2: l.y, class: 'odds-line ' + l.cls }, lg);
         var t = el('text', { x: lx + 18, y: l.y, class: 'odds-chart__label', 'dominant-baseline': 'middle' }, lg);
         writeLabel(t, l, lx + 18);
       });
@@ -238,7 +245,7 @@
       series.forEach(function (s) { s.points.forEach(function (pt) { set.add(pt[0]); }); });
       var times = Array.from(set).sort(function (a, b) { return a - b; });
 
-      geo = { m: m, pw: pw, ph: ph, x: x, y: y, fromMs: fromMs, toMs: toMs, times: times,
+      geo = { m: m, pw: pw, ph: ph, x: x, y: y, fromMs: model.fromMs, toMs: model.toMs, times: times,
         series: series, cross: cross, crossLine: crossLine, crossDots: crossDots, hit: hit };
 
       hit.addEventListener('pointermove', onPointer);
@@ -249,6 +256,34 @@
 
       writeSummary(series);
       setCursor(cursor >= times.length ? times.length - 1 : cursor, false);
+    }
+
+    function measurePlot(ys, labels, width, height) {
+      var probe = el('g', { class: 'odds-chart__probe' }, svg);
+      var maxLabel = 0;
+      labels.forEach(function (l) {
+        var t = el('text', { class: 'odds-chart__label' }, probe);
+        writeLabel(t, l);
+        var chars = l.name.length + (l.letter ? l.letter.length + 1 : 0) + l.value.length + l.note.length + 2;
+        var labelWidth = t.getComputedTextLength ? t.getComputedTextLength() : chars * 7;
+        if (l.wrap && t.lastChild && t.lastChild.getComputedTextLength) {
+
+          var noteW = t.lastChild.getComputedTextLength();
+          labelWidth = Math.max(labelWidth - noteW, noteW);
+        }
+        if (!(labelWidth > 0)) labelWidth = chars * 7;
+        maxLabel = Math.max(maxLabel, labelWidth);
+      });
+      var yProbe = el('text', { class: 'odds-chart__tick' }, probe);
+      yProbe.textContent = F.yLabel(ys.max, ys.step);
+      var yLabelW = (yProbe.getComputedTextLength && yProbe.getComputedTextLength()) || 28;
+      svg.removeChild(probe);
+
+      var m = { top: 10, right: Math.ceil(maxLabel) + 30, bottom: 28, left: Math.ceil(yLabelW) + 8 };
+      return {
+        left: m.left, top: m.top, width: Math.max(60, width - m.left - m.right),
+        height: height - m.top - m.bottom
+      };
     }
 
     function writeLabel(textNode, l, x) {

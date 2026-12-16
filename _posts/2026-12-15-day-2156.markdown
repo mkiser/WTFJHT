@@ -1,6 +1,12 @@
 ---
 title: Day 2156
 date: 2026-12-15 15:04:33 -08:00
+tags:
+- "foreign-policy"
+- "russia"
+- "ukraine"
+- "criminal-justice"
+- "oversight"
 description: '"Totally vulnerable to attack."'
 image: "/uploads/day2156trump-a5db16.jpg"
 todayInOneSentence: 'Minnesota prosecutors charged Border Patrol agent Jesus Ochoa

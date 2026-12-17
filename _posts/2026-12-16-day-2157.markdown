@@ -1,6 +1,12 @@
 ---
 title: Day 2157
 date: 2026-12-16 16:21:28 -08:00
+tags:
+- "supreme-court"
+- "tech-policy"
+- "justice-department"
+- "china"
+- "trump-trials"
 description: '"Playing Russian roulette."'
 image: "/uploads/day2157trump-583db6.jpg"
 todayInOneSentence: 'The Supreme Court agreed to hear the Justice Department''s appeal

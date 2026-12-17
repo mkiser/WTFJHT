@@ -23,6 +23,13 @@ editorsNote: "<p><em><strong>🎁 Give the (free) gift of WTF.</strong>: Last
   know what’s going on without spending all day doomscrolling the news. <strong>If
   WTF has helped you make the news make sense, forward today&#39;s edition and tell
   them to sign-up</strong>. Because sharing WTF is a free gesture that has a big impact!</em></p>"
+onThisDayPick:
+  date: '2020-12-16'
+  text: Nearly 8 million Americans fell into poverty over five months; a Trump advisor
+    urged health officials to let millions of Americans get infected with COVID-19;
+    Trump reportedly pushed for a special counsel to investigate his baseless voter
+    fraud claims.
+  url: https://whatthefuckjusthappenedtoday.com/2020/12/16/day-1427/
 ---
 
 1/ **The Supreme Court agreed to hear the Justice Department's appeal of E. Jean Carroll's $83.3 million defamation judgment against Trump**. The Justice Department wants the federal government to replace Trump as the defendant in the case, claiming Trump was acting within his official duties as president in 2019 when he called Carroll's sexual assault allegation "totally false," and accused her of making it up to sell a book because "she's not my type." Under Biden in 2023, the Justice Department withdrew its support for Trump's defense. A federal appeals court later ruled that the renewed attempt to intervene after Trump returned to office came too late. A decision is expected by the end of June. ([Associated Press](https://apnews.com/article/supreme-court-trump-e-jean-carroll-85555853c50ef52603ab13d1da4f9331) / [New York Times](https://www.nytimes.com/2026/12/16/us/politics/supreme-court-e-jean-carroll-trump.html) / [Washington Post](https://www.washingtonpost.com/politics/2026/12/16/supreme-court-hear-trumps-bid-toss-83m-judgment-e-jean-carroll-case/) / [NBC News](https://www.nbcnews.com/politics/supreme-court/supreme-court-agrees-hear-trump-e-jean-carroll-83-million-verdict-rcna610230) / [Axios](https://www.axios.com/2026/12/16/supreme-court-trump-e-jean-carroll-appeal) / [CNN](https://www.cnn.com/2026/12/16/politics/e-jean-carroll-trump-supreme-court) / [CNBC](https://www.cnbc.com/2026/12/16/supreme-court-trump-carroll-appeal.html) / [CBS News](https://www.cbsnews.com/news/supreme-court-trump-e-jean-carroll/))

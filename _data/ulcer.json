@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-17",
-  "release": "2026-12-17-dc1da101b38a-c88607667f78",
-  "data_url": "/uploads/ulcer/2026-12-17-dc1da101b38a-c88607667f78/",
+  "release": "2026-12-17-4bd4a48c512d-51bdec4a4c31",
+  "data_url": "/uploads/ulcer/2026-12-17-4bd4a48c512d-51bdec4a4c31/",
   "editions": {
     "2017-02-19": {"u": 40, "zone": "Mild", "stress": 54},
     "2017-02-20": {"u": 40, "zone": "Mild", "stress": 53},
@@ -2128,6 +2128,6 @@
     "2026-12-14": {"u": 45, "zone": "Elevated", "stress": 58},
     "2026-12-15": {"u": 44, "zone": "Elevated", "stress": 57},
     "2026-12-16": {"u": 43, "zone": "Mild", "stress": 51},
-    "2026-12-17": {"u": 43, "zone": "Mild", "stress": 42}
+    "2026-12-17": {"u": 43, "zone": "Mild", "stress": 43}
   }
 }

@@ -23,6 +23,7 @@ todayInOneSentence: 'Nearly 8 million Americans fell into poverty over the past 
   pushing to have a special counsel appointed to investigate his baseless allegations
   of voter fraud and allegations surrounding Hunter Biden. '
 currentMood: "👋🤗"
+onThisDaySummary: 'Nearly 8 million Americans fell into poverty over five months; a Trump advisor urged health officials to let millions of Americans get infected with COVID-19; Trump reportedly pushed for a special counsel to investigate his baseless voter fraud claims.'
 ---
 
 1/ **Nearly 8 million Americans fell into poverty over the past five months**. The poverty rate jumped to 11.7% in November – up 2.4 percentage points since June. The federal poverty line is $26,200 for a family of four. ([Washington Post](https://www.washingtonpost.com/business/2020/12/16/poverty-rising/))

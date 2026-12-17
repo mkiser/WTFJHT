@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-16",
-  "release": "2026-12-16-0ea0900bd276-53c664affaa5",
-  "data_url": "/uploads/ulcer/2026-12-16-0ea0900bd276-53c664affaa5/",
+  "as_of": "2026-12-17",
+  "release": "2026-12-17-dc1da101b38a-c88607667f78",
+  "data_url": "/uploads/ulcer/2026-12-17-dc1da101b38a-c88607667f78/",
   "editions": {
     "2017-02-19": {"u": 40, "zone": "Mild", "stress": 54},
     "2017-02-20": {"u": 40, "zone": "Mild", "stress": 53},
@@ -449,7 +449,7 @@
     "2018-10-18": {"u": 39, "zone": "Mild", "stress": 62},
     "2018-10-19": {"u": 40, "zone": "Mild", "stress": 63},
     "2018-10-22": {"u": 42, "zone": "Mild", "stress": 65},
-    "2018-10-23": {"u": 43, "zone": "Mild", "stress": 67},
+    "2018-10-23": {"u": 43, "zone": "Elevated", "stress": 67},
     "2018-10-24": {"u": 46, "zone": "Elevated", "stress": 73},
     "2018-10-25": {"u": 48, "zone": "Elevated", "stress": 70},
     "2018-10-26": {"u": 49, "zone": "Elevated", "stress": 63},
@@ -875,7 +875,7 @@
     "2020-07-09": {"u": 74, "zone": "Severe", "stress": 58},
     "2020-07-10": {"u": 74, "zone": "Severe", "stress": 66},
     "2020-07-13": {"u": 73, "zone": "High", "stress": 68},
-    "2020-07-14": {"u": 73, "zone": "High", "stress": 67},
+    "2020-07-14": {"u": 73, "zone": "Severe", "stress": 67},
     "2020-07-15": {"u": 73, "zone": "High", "stress": 66},
     "2020-07-16": {"u": 72, "zone": "High", "stress": 69},
     "2020-07-17": {"u": 71, "zone": "High", "stress": 64},
@@ -891,7 +891,7 @@
     "2020-08-03": {"u": 73, "zone": "High", "stress": 68},
     "2020-08-04": {"u": 74, "zone": "Severe", "stress": 68},
     "2020-08-05": {"u": 74, "zone": "Severe", "stress": 70},
-    "2020-08-06": {"u": 73, "zone": "High", "stress": 61},
+    "2020-08-06": {"u": 73, "zone": "Severe", "stress": 61},
     "2020-08-07": {"u": 73, "zone": "Severe", "stress": 70},
     "2020-08-10": {"u": 74, "zone": "Severe", "stress": 72},
     "2020-08-11": {"u": 73, "zone": "High", "stress": 57},
@@ -2127,6 +2127,7 @@
     "2026-12-10": {"u": 45, "zone": "Elevated", "stress": 49},
     "2026-12-14": {"u": 45, "zone": "Elevated", "stress": 58},
     "2026-12-15": {"u": 44, "zone": "Elevated", "stress": 57},
-    "2026-12-16": {"u": 43, "zone": "Mild", "stress": 51}
+    "2026-12-16": {"u": 43, "zone": "Mild", "stress": 51},
+    "2026-12-17": {"u": 43, "zone": "Mild", "stress": 42}
   }
 }

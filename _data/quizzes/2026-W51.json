@@ -1,0 +1,173 @@
+{
+  "id": "2026-W51",
+  "week_label": "Dec 14 – Dec 17, 2026",
+  "status": "published",
+  "editions": [
+    2158,
+    2157,
+    2156,
+    2155
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "question": "What does the Epstein files law enacted over Trump’s veto allow survivors, state prosecutors, and members of Congress to do?",
+      "options": [
+        "Require the Justice Department to release every remaining file immediately",
+        "Bar the Justice Department from redacting any names in future releases",
+        "Transfer all unreleased records to state prosecutors",
+        "Sue the Justice Department over improperly withheld or redacted records"
+      ],
+      "correct": 3,
+      "explanation": "The law allows Epstein’s survivors, state prosecutors, and members of Congress to sue over improperly withheld or redacted records. It does not require an immediate release of files.",
+      "source_day": 2158,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/17/day-2158/",
+      "difficulty": "easy",
+      "type": "consequence"
+    },
+    {
+      "number": 2,
+      "question": "What did Marco Rubio say when asked about photos of him and other U.S. figures socializing with Russian Foreign Minister Sergey Lavrov?",
+      "options": [
+        "“In order to end the war in Ukraine, we have to engage with Russia.”",
+        "“Only Putin could end the killing now.”",
+        "The envoys would “let the politicians make the political statements.”",
+        "“We’re mediators. And we’re here to end it.”"
+      ],
+      "correct": 0,
+      "explanation": "Rubio said the U.S. had to engage with Russia to end the war in Ukraine. Russian officials released the photos of Rubio, JD Vance, and Elon Musk with Lavrov.",
+      "source_day": 2156,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/15/day-2156/",
+      "difficulty": "medium",
+      "type": "quotes"
+    },
+    {
+      "number": 3,
+      "question": "Who subpoenaed Nvidia for information about what its board knew about CEO Jensen Huang’s extramarital affairs and dealings with Megaspeed?",
+      "options": [
+        "Commerce Secretary Howard Lutnick",
+        "Treasury Secretary Scott Bessent",
+        "New York Attorney General Letitia James",
+        "Attorney General Todd Blanche"
+      ],
+      "correct": 2,
+      "explanation": "Letitia James subpoenaed Nvidia for information about what its board knew. Investigators also sought communications between Nvidia’s leadership and the White House and several federal departments.",
+      "source_day": 2157,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/16/day-2157/",
+      "difficulty": "medium",
+      "type": "who"
+    },
+    {
+      "number": 4,
+      "question": "What was the effect of the Supreme Court declining to hear challenges to the Ten Commandments classroom laws in Texas and Louisiana?",
+      "options": [
+        "The laws were blocked while the challenges returned to lower courts.",
+        "The Texas law stayed in effect, but the Louisiana law was struck down.",
+        "The Court set a nationwide precedent requiring public schools to display the Ten Commandments.",
+        "The laws stayed in effect without setting a nationwide precedent."
+      ],
+      "correct": 3,
+      "explanation": "The justices declined to hear the challenges, leaving both states’ laws in effect without setting a nationwide precedent.",
+      "source_day": 2155,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/14/day-2155/",
+      "difficulty": "easy",
+      "type": "consequence"
+    },
+    {
+      "number": 5,
+      "question": "What did Howard Lutnick argue was “effectively the same” as the Commerce Department blacklisting Megaspeed?",
+      "options": [
+        "A congressional proposal to tighten chip export restrictions",
+        "A Justice Department indictment of a former Megaspeed executive",
+        "Nvidia’s internal “no-sell” list",
+        "A Treasury Department freeze on Megaspeed’s assets"
+      ],
+      "correct": 2,
+      "explanation": "Lutnick argued that Nvidia’s internal “no-sell” list made a Commerce Department blacklist unnecessary. Senators from both parties rejected that comparison.",
+      "source_day": 2158,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/17/day-2158/",
+      "difficulty": "medium",
+      "type": "quotes"
+    },
+    {
+      "number": 6,
+      "question": "What did a three-member panel do despite the White House acknowledging there was no active Justice Department criminal investigation into Federal Reserve Governor Lisa Cook?",
+      "options": [
+        "It recommended that the Senate vote on Cook’s removal.",
+        "It held a closed-door hearing on whether Trump had grounds to fire Cook.",
+        "It asked the Supreme Court to reopen Cook’s case.",
+        "It referred the mortgage fraud allegations to a federal grand jury."
+      ],
+      "correct": 1,
+      "explanation": "The panel held a closed-door hearing on whether unproven mortgage fraud allegations gave Trump grounds to fire Cook. Cook denied wrongdoing and did not attend.",
+      "source_day": 2155,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/14/day-2155/",
+      "difficulty": "medium",
+      "type": "what happened"
+    },
+    {
+      "number": 7,
+      "question": "Before a federal appeals court ruled that the Justice Department’s renewed attempt to intervene in E. Jean Carroll’s defamation case came too late, what had the department done under Biden?",
+      "options": [
+        "It withdrew its support for Trump’s defense.",
+        "It appealed the $83.3 million judgment on Trump’s behalf.",
+        "It asked the Supreme Court to hear the case.",
+        "It replaced Trump as the defendant."
+      ],
+      "correct": 0,
+      "explanation": "The Justice Department withdrew its support for Trump’s defense in 2023. It sought to intervene again after Trump returned to office, but a federal appeals court ruled that the request came too late.",
+      "source_day": 2157,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/16/day-2157/",
+      "difficulty": "medium",
+      "type": "sequence"
+    },
+    {
+      "number": 8,
+      "question": "What charges did Minnesota prosecutors bring against Border Patrol agent Jesus Ochoa in the killing of Alex Pretti?",
+      "options": [
+        "Two counts of second-degree manslaughter",
+        "One count of second-degree murder and one count of manslaughter",
+        "One count of first-degree murder",
+        "Two counts of second-degree murder"
+      ],
+      "correct": 3,
+      "explanation": "Minnesota prosecutors charged Ochoa with two counts of second-degree murder and alleged that he fired eight of the 10 shots that killed Pretti.",
+      "source_day": 2156,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/15/day-2156/",
+      "difficulty": "easy",
+      "type": "what happened"
+    },
+    {
+      "number": 9,
+      "question": "What record-low rate did U.S. population growth fall to amid Trump’s immigration crackdown?",
+      "options": [
+        "0.15%",
+        "0.05%",
+        "0.25%",
+        "0.50%"
+      ],
+      "correct": 0,
+      "explanation": "U.S. population growth fell to 0.15%. The Census Bureau estimated that about 28,000 more people left the country than arrived, the first net migration loss since 1954.",
+      "source_day": 2158,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/17/day-2158/",
+      "difficulty": "hard",
+      "type": "numbers"
+    },
+    {
+      "number": 10,
+      "question": "What immediate court action did four states seek in their lawsuit against developers of “high-risk AI” models?",
+      "options": [
+        "An order requiring companies to pay fees to bolster Social Security",
+        "A nationwide preliminary injunction blocking the models until independent monitors could verify their safety",
+        "An order requiring community approval before companies could build new data centers",
+        "An order permanently banning the companies from developing any new AI models"
+      ],
+      "correct": 1,
+      "explanation": "The states asked for a nationwide preliminary injunction to block the models until independent monitors could verify they were safe. Community approval for data centers and fees on AI systems were proposals in House Democrats’ separate AI framework.",
+      "source_day": 2157,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/16/day-2157/",
+      "difficulty": "medium",
+      "type": "what happened"
+    }
+  ]
+}

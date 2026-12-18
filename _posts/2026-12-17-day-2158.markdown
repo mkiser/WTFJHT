@@ -1,6 +1,11 @@
 ---
 title: Day 2158
 date: 2026-12-17 14:56:47 -08:00
+tags:
+- "congress"
+- "immigration"
+- "china"
+- "justice-department"
 description: '"Anybody with a brain."'
 image: "/uploads/day2158trump-e09a73.jpg"
 todayInOneSentence: 'The Republican-led Congress overrode Trump''s veto of a second

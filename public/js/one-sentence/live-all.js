@@ -29,6 +29,7 @@ export function mountAll(win = globalThis.window) {
   const COPY = ED.copy;
   const PAGE_SIZE = Number(CONFIG.limits?.pageSize) || 24;
   const MAX_PAGE = Number(CONFIG.limits?.maxPageSize) || PAGE_SIZE;
+  const POLL_MS = Number(CONFIG.limits?.pollIntervalMs) > 0 ? Number(CONFIG.limits.pollIntervalMs) : 30000;
   const byId = id => document.getElementById(id);
   const h1 = byId('os-h1');
   const finePointer = win.matchMedia('(hover: hover) and (pointer: fine)');
@@ -76,6 +77,16 @@ export function mountAll(win = globalThis.window) {
 
   const W = { rows: [], cursor: null, total: null, totalPage: null, goneCounted: false, shown: PAGE_SIZE, failed: false, loaded: false, loading: null, moreFailed: false, recheck: null, refreshing: false };
   const S = { phase: html.dataset.d40State === 'closed' ? 'closed' : 'open', ready: false };
+  const A = { base: null, published: null, live: true, closed: false, showing: false, timer: null, polling: false, lastStart: 0, ownAtMount: new Set(readOwnIds()) };
+
+  function readOwnIds() {
+    try {
+      const value = JSON.parse(win.localStorage?.getItem(own.key) || '[]');
+      return Array.isArray(value) ? value.filter(id => typeof id === 'string') : [];
+    } catch {
+      return [];
+    }
+  }
 
   async function fetchPage(limit) {
     const result = await adapter.list({ cursor: W.cursor || undefined, limit });
@@ -88,6 +99,7 @@ export function mountAll(win = globalThis.window) {
       else if (row && !known.has(row.id)) W.rows.push(row);
     }
     W.cursor = typeof result.data.nextCursor === 'string' ? result.data.nextCursor : null;
+    W.pageCount = Number.isSafeInteger(result.data.publishedCount) ? result.data.publishedCount : null;
     if (Number.isSafeInteger(result.data.publishedCount)) {
       W.total = result.data.publishedCount;
       W.totalPage = result.data.items.map(item => item?.id);
@@ -182,10 +194,15 @@ export function mountAll(win = globalThis.window) {
     W.rows = [];
     W.cursor = null;
     const [listed] = await Promise.all([fetchPage(PAGE_SIZE + (/^\d+$/.test(new URLSearchParams(win.location.search).get('n') || '') ? 1 : 0)), verifyReceipt()]);
+    const firstCount = listed ? W.pageCount : null;
     if (listed) await resolvePin();
     W.failed = !listed;
     W.loaded = listed;
     P.stale = listed && judgeStale();
+    if (listed && Number.isSafeInteger(firstCount)) {
+      A.base = firstCount;
+      A.published = null;
+    }
     if (listed && W.shown > PAGE_SIZE && !(await ensureRows(W.shown))) W.moreFailed = true;
     if (P.stale && !W.recheck) W.recheck = win.setTimeout(() => { loadWall(); }, EDGE_WINDOW_MS + 1000);
     W.refreshing = false;
@@ -251,6 +268,7 @@ export function mountAll(win = globalThis.window) {
   function render() {
     if (!S.ready || W.refreshing) return;
     renderTop();
+    paintArrivals();
     const unavailable = byId('os-unavailable');
     const list = byId('os-list');
     const failed = W.failed || S.phase === 'paused' || BROKEN;
@@ -274,6 +292,80 @@ export function mountAll(win = globalThis.window) {
     byId('os-more-err').hidden = !W.moreFailed;
     byId('os-end').hidden = more || shown.length === 0;
   }
+
+  const arrivals = byId('os-arrivals');
+  function arrivalCount() {
+    if (!A.live || A.closed || S.phase !== 'open' || BROKEN || !W.loaded || W.failed) return 0;
+    if (!Number.isSafeInteger(A.published) || !Number.isSafeInteger(A.base)) return 0;
+    const onWall = new Set(W.rows.map(row => row.id));
+    const ownNew = new Set(readOwnIds().filter(id => !A.ownAtMount.has(id) && !onWall.has(id)));
+    if (P.stale && P.row?.id) ownNew.add(P.row.id);
+    return Math.max(0, A.published - A.base - ownNew.size);
+  }
+  function paintArrivals() {
+    const count = arrivalCount();
+    if (count > 0) {
+      const text = count === 1 ? COPY.heldCountOne : fill(COPY.heldCount, { count: formatCount(count) });
+      const label = byId('os-arrivals-t');
+      if (label.textContent !== text) label.textContent = text;
+      arrivals.hidden = false;
+    } else if (!arrivals.hidden) {
+      if (document.activeElement === arrivals && !A.showing) h1.focus({ preventScroll: true });
+      arrivals.hidden = true;
+    }
+  }
+  function stopPolling() {
+    if (A.timer !== null) win.clearTimeout(A.timer);
+    A.timer = null;
+  }
+  function schedulePoll() {
+    stopPolling();
+    if (!S.ready || A.closed || S.phase !== 'open' || BROKEN || document.visibilityState === 'hidden') return;
+    A.timer = win.setTimeout(pollArrivals, Math.max(0, A.lastStart + POLL_MS - Date.now()));
+  }
+  async function pollArrivals() {
+    A.timer = null;
+    if (A.polling || !S.ready || A.closed || S.phase !== 'open' || BROKEN || document.visibilityState === 'hidden') return;
+    if (Date.now() - A.lastStart < POLL_MS) return schedulePoll();
+    A.polling = true;
+    A.lastStart = Date.now();
+    let result = null;
+    try { result = await adapter.pulseCounts(); } catch { result = null; }
+    A.polling = false;
+    if (result?.ok && result.data) {
+      if (result.data.closed === true) {
+        A.closed = true;
+        A.published = null;
+        paintArrivals();
+        return;
+      }
+      A.live = result.data.live !== false;
+      if (Number.isSafeInteger(result.data.publishedCount)) A.published = result.data.publishedCount;
+      if (!W.loading) paintArrivals();
+    }
+    schedulePoll();
+  }
+  arrivals.addEventListener('click', async () => {
+    if (arrivals.getAttribute('aria-busy') === 'true') return;
+    const list = byId('os-list');
+    const before = new Set([...list.children].map(li => li.dataset.id));
+    arrivals.setAttribute('aria-busy', 'true');
+    A.showing = true;
+    await loadWall();
+    arrivals.removeAttribute('aria-busy');
+    for (const li of list.children) if (!before.has(li.dataset.id)) li.classList.add('os-arrived');
+    const first = list.firstElementChild;
+    const top = list.getBoundingClientRect().top;
+    if (top < 0 || top > win.innerHeight) win.scrollTo(0, Math.max(0, top + win.scrollY - 8));
+    if (first) first.focus({ preventScroll: true });
+    else h1.focus({ preventScroll: true });
+    A.showing = false;
+    paintArrivals();
+  });
+  document.addEventListener('visibilitychange', () => {
+    stopPolling();
+    pollArrivals();
+  });
 
   byId('os-more').addEventListener('click', async () => {
     const button = byId('os-more');
@@ -308,6 +400,7 @@ export function mountAll(win = globalThis.window) {
     S.phase = BROKEN && phase !== 'closed' ? 'unknown' : phase;
     html.dataset.d40State = S.phase;
     render();
+    if (S.phase === 'open') { if (A.timer === null) schedulePoll(); } else stopPolling();
   }
 
   if (P.arrived) {
@@ -315,12 +408,14 @@ export function mountAll(win = globalThis.window) {
     h1.focus({ preventScroll: true });
   }
   if (BROKEN) applyPhase('unknown');
+  A.lastStart = Date.now();
   const phaseReady = adapter.pulseCounts().then(result => applyPhase(pulsePhase(result) || 'unknown'));
   const ready = Promise.all([phaseReady, BROKEN ? null : loadWall()]).then(() => {
     clearLoadFailure(win);
     S.ready = true;
     render();
     releaseHold(document);
+    schedulePoll();
   });
   try { startSky(win); } catch { }
   return { ready };

@@ -30,7 +30,7 @@
   font-size: 1rem; // body stop (≥16px — iOS safe)
   color: $gray-4;
   background: $body-bg;
-  border: 1px solid $border-color;
+  border: 1px solid $gray-3;
   border-radius: 0;
   box-sizing: border-box;
 
@@ -254,7 +254,7 @@
 [data-theme="night"] .pulse-textarea,
 [data-theme="night"] .pulse-enter-input {
   background-color: #333;
-  border-color: #444;
+  border-color: $gray-3;
   color: #f9f9f9;
 
   &::placeholder {
@@ -266,6 +266,22 @@
     border-color: var(--c-line-strong);
     color: var(--c-meta);
   }
+}
+
+.subscribe-form__input,
+.jaq-input,
+.jaq-select,
+.jaq-textarea,
+.pulse-textarea,
+.pulse-enter-input {
+  &[aria-invalid="true"]:not(:disabled),
+  &:user-invalid:not(:disabled) { border-color: var(--c-danger); }
+}
+
+.jaq-field:has(.jaq-field-error:not(:empty)) {
+  .jaq-input,
+  .jaq-select,
+  .jaq-textarea { border-color: var(--c-danger); }
 }
 
 // --- Reader Survey (schema-driven multi-section form, public/js/forms.js) ---
@@ -359,13 +375,10 @@
 }
 .survey-nps-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: $gray-3; margin-top: 0.6em; }
 
-// Inputs inherit the shared jaq-* base (square · 1px border · 46px · night converges on
-// the #333/#444/#f9f9f9 field — input identity beats depth logic). We add only airier
-// padding + the focus ring (2px crimson OUTLINE, offset 2px — never a box-shadow).
 .survey .jaq-input,
 .survey .jaq-textarea {
   padding: 0.65em 0.75em;
-  &:focus { outline: 2px solid var(--c-focus); outline-offset: 2px; box-shadow: none; border-color: var(--c-line); }
+  &:focus { outline: 2px solid var(--c-focus); outline-offset: 2px; box-shadow: none; }
 }
 
 .survey-error { color: var(--c-danger-deep); font-size: 0.9rem; margin: 0.55em 0 0; min-height: 1px; }

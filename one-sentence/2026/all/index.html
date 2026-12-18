@@ -45,6 +45,7 @@ collect_arrival:
 <p><button type="button" id="os-retry" class="d40-link">{{ copy.retry | escape }}</button></p>
 </div>
 <div class="os-wall-rows">
+<p class="d40-live os-arrivals" id="os-arrivals-p" aria-live="polite"><button class="jaq-btn d40-banner d40-showheld" type="button" id="os-arrivals" hidden><span id="os-arrivals-t" data-slot="held-count"></span></button></p>
 <ul id="os-list" class="d40-cards" role="list"></ul>
 <p id="os-none" class="d40-count" hidden>{{ copy.wallNone | escape }}</p>
 <p id="os-more-p" class="d40-more" data-d40-script hidden><button type="button" id="os-more" class="d40-link">{{ copy.wallMore | escape }}</button></p>

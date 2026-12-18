@@ -69,9 +69,13 @@ html.d40-js[data-d40-state="paused"] .os-live #os-begin { display: none; }
 .page .os.os-live .os-unavailable p { font-size: 1rem; line-height: 1.65; }
 
 .page .os.os-live p.os-onenote { margin-top: var(--d40-sheet-gap); }
+.page .os.os-live p.d40-live.os-arrivals { min-height: 0; margin: 0; }
+.os-live .d40-cards > li.os-arrived { animation: os-arrive 400ms ease-out backwards; }
+@keyframes os-arrive { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .os-live .os-flowsheet::before { animation: none; }
+  .os-live .d40-cards > li.os-arrived { animation: none; }
 }
 @media print, (forced-colors: active) {
   .os-live .os-flowsheet::before { animation: none; transform: none; box-shadow: none; }

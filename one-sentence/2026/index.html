@@ -29,7 +29,7 @@ collect_reads: [counts]
 <section id="v-compose" data-d40-when="open paused" aria-label="{{ copy.sectionCompose | escape }}">
 <div id="os-start">
 {%- for paragraph in ed.intro %}
-<p class="os-intro">{{ paragraph | escape }}</p>
+<p class="os-intro">{%- assign bits = paragraph | split: "**" -%}{%- for bit in bits -%}{%- assign odd = forloop.index0 | modulo: 2 -%}{%- if odd == 1 -%}<strong>{{ bit | escape }}</strong>{%- else -%}{{ bit | escape }}{%- endif -%}{%- endfor -%}</p>
 {%- endfor %}
 <p class="d40-sig">{{ ed.signature | escape }}</p>
 <div class="os-start-actions">

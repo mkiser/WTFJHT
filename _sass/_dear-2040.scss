@@ -8,7 +8,7 @@
   --d40-record-strong: var(--c-ink-strong);
   --d40-own-edge: var(--c-ink-strong);
   --d40-write-fill: var(--c-bg);
-  --d40-write-edge: var(--c-ink-medium);
+  --d40-write-edge: #767676;
   --d40-live-text: var(--c-meta);
   --d40-tomb-fill: var(--c-surface);
   --d40-tomb-ink: var(--c-meta-surface);
@@ -57,6 +57,7 @@
 }
 
 [data-theme="night"] .d2040 {
+  --d40-write-edge: #9aa0a6;
   --d40-sheet-fill: var(--c-surface);
   --d40-sheet-edge: var(--c-line);
   --d40-paper-1: #122237;

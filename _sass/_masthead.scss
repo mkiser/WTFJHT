@@ -78,7 +78,7 @@
       width: 100%;
       padding: 0.625rem 1rem 0.625rem 2.5rem;
       background-color: #1a1a1a; // pinned — invariant chrome
-      border: 1px solid $bg-dark;
+      border: 1px solid #9aa0a6;
       border-radius: 0;
       min-height: 46px; // one input spec: all text inputs share height
       color: #fff;
@@ -92,7 +92,6 @@
       &:focus {
         outline: 2px solid #fff;
         outline-offset: 2px;
-        border-color: #515151; // pinned — invariant chrome
         background-color: $bg-darker;
       }
     }

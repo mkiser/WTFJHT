@@ -138,10 +138,40 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
   .bible .demo-btn:hover { background: #fff; color: #111; }
   .demo-btn--inv { background: #fff; color: #111; border-color: #fff; }
   .demo-btn--inv:hover { background: #cfcfcf; color: #111; }
-  .bible .demo-input { padding: 0.75rem 1rem; font-size: 1rem; border: 1px solid #000; min-height: 46px;
+  .bible .demo-input { padding: 0.75rem 1rem; font-size: 1rem; border: 1px solid var(--c-meta); min-height: 46px;
         font-family: var(--sans); }
   .bible .demo-tile { display: inline-flex; align-items: center; justify-content: center; width: 44px;
         height: 44px; border-radius: 21%; background: #333; color: #aab0b6; font-size: 1rem; }
+  .bible .demo-record { container-type: inline-size; font-family: var(--sans); font-size: 1rem;
+        line-height: 1.5; color: var(--c-ink); }
+  .bible .demo-record--phone { max-width: 20rem; }
+  .bible .demo-record dl { margin: 0 0 1.25rem; }
+  .bible .demo-record dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 0 1rem; margin: 0 0 .5rem; }
+  .bible .demo-record dt { font-weight: 400; color: var(--c-meta); }
+  .bible .demo-record dd { margin: 0; }
+  .bible .demo-record table { margin: 0; border: 0; }
+  .bible .demo-record th, .bible .demo-record td { padding: .5rem .75rem .5rem 0; border: 0;
+        border-bottom: 1px solid var(--c-line); background: none; font-family: var(--sans); font-size: .9rem;
+        letter-spacing: normal; text-transform: none; text-align: left; vertical-align: baseline; color: var(--c-ink); }
+  .bible .demo-record th { font-weight: 600; }
+  .bible .demo-record .num { text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+  .bible .demo-record tr > :last-child { padding-right: 0; text-align: right; }
+  .bible .demo-record tfoot td { font-weight: 600; }
+  .bible .demo-record a { text-decoration: underline; text-decoration-color: var(--c-link-underline);
+        text-underline-offset: .2em; }
+  @container (max-width: 26rem) {
+    .bible .demo-record table, .bible .demo-record tbody, .bible .demo-record tfoot { display: block; }
+    .bible .demo-record thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .bible .demo-record tbody tr, .bible .demo-record tfoot tr { display: grid; grid-template-columns: 1fr auto;
+        gap: 0 .75rem; padding: .6rem 0; border-bottom: 1px solid var(--c-line); }
+    .bible .demo-record tbody td, .bible .demo-record tfoot th, .bible .demo-record tfoot td { padding: 0; border: 0; }
+    .bible .demo-record tbody .num { order: 1; }
+    .bible .demo-record tbody .plan { order: 2; }
+    .bible .demo-record tbody .doc { order: 3; }
+    .bible .demo-record tfoot .doc { display: none; }
+  }
+  .bible .plate-render[data-theme="night"] { background: var(--c-bg); }
+  @media (max-width: 480px) { .bible .plate-render:has(.demo-record--phone) { display: none; } }
   .bible .footer-book { margin-top: 5rem; border-top: 3px solid var(--ink); padding-top: 1rem;
         font-family: var(--mono); font-size: .75rem; color: var(--meta); letter-spacing: .04em;
         line-height: 1.7; }
@@ -210,6 +240,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
   <a href="#c39"><span class="n">VII</span>The banner &amp; the warning state</a>
   <a href="#c40"><span class="n">VIII</span>The site banner</a>
   <a href="#c41"><span class="n">IX</span>The pay-it-forward chooser</a>
+  <a href="#c42"><span class="n">X</span>The payment record</a>
 </nav>
 
 <!-- ════════════════ PART I ════════════════ -->
@@ -313,7 +344,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
   <div class="swatch-row">
     <div class="swatch"><div class="chip" style="background:#1a1a1a"></div><div class="info"><b>ink #1a1a1a</b>body text · 16.7:1</div></div>
     <div class="swatch"><div class="chip" style="background:#313131"></div><div class="info"><b>ink-strong #313131</b>ledes, strong</div></div>
-    <div class="swatch"><div class="chip" style="background:#767676"></div><div class="info"><b>meta #767676</b>dates on white · 4.54:1</div></div>
+    <div class="swatch"><div class="chip" style="background:#767676"></div><div class="info"><b>meta #767676</b>dates on white, field borders · 4.54:1</div></div>
     <div class="swatch"><div class="chip" style="background:#6b6b6b"></div><div class="info"><b>meta-surface #6b6b6b</b>meta on #f9f9f9 · 5.06:1</div></div>
     <div class="swatch"><div class="chip" style="background:#e0162b"></div><div class="info"><b>link / alarm #e0162b</b>the mark's crimson · 4.86:1</div></div>
     <div class="swatch"><div class="chip" style="background:#b50f22"></div><div class="info"><b>hover / accent #b50f22</b></div></div>
@@ -477,7 +508,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
   <div class="spec"><div class="spec-head"><span>meta · sans 400 · 0.8rem · lh 1.4 · short glanceable furniture ONLY</span><span>13.6–14.4px · live</span></div>
     <div class="spec-body" style="font-size:.8rem;color:#767676">May 20, 2026, 3:39pm PT · 748 words, a 3½-minute read</div></div>
   <div class="spec"><div class="spec-head"><span>label · sans 600 · 0.75rem · lh 1.25 · CAPS +0.06em · standing labels — the floor</span><span>12.75–13.5px</span></div>
-    <div class="spec-body" style="font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b6b6b">About · Resources · Latest Episode · Follow</div></div>
+    <div class="spec-body" style="font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b6b6b">About · Resources · Archives · Follow</div></div>
   <div class="spec"><div class="spec-head"><span>data · MONO · 0.85rem standalone / max(0.85em, 0.8rem) inline · tabular-nums</span><span>counts, kbd, readouts</span></div>
     <div class="spec-body"><span style="font-family:Menlo,Monaco,monospace;font-size:.85rem;font-variant-numeric:tabular-nums">1,087</span> · <span style="font-family:Menlo,Monaco,monospace;font-size:.85em">Press 1–4 to answer</span></div></div>
   <p>Amended 2026-12-07: caps belong only to standing site chrome, such as the footer column heads. Content furniture, a game's or a page's own labels included, takes the meta role in sentence case. The data role never changes case: a keyboard hint reads as written, "Press 1–4 to answer".</p>
@@ -560,13 +591,13 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
     <tr><th>pattern</th><th>setting</th><th>use case</th></tr>
     <tr><td><b>The headline</b></td><td>display · sans 700</td><td>"Day N: “description.”" — one display unit, the most-read line on the site. The description span belongs to the headline role.</td></tr>
     <tr><td><b>The lede</b></td><td>Georgia 700 #303030</td><td>Bold opening sentence of every numbered story; the only routine bold in prose.</td></tr>
-    <tr><td><b>TIOS</b> (canon)</td><td>serif-italic kicker + roman bold + crimson period + crimson pilcrows</td><td>"Today in One Sentence." — the signature fixture. Never carded, boxed, or shadowed. The one crimson rule in editorial.</td></tr>
+    <tr><td><b>TIOS</b> (canon)</td><td>serif-italic opening phrase + roman bold + crimson period + crimson pilcrows</td><td>"Today in One Sentence." — the signature fixture. Never carded, boxed, or shadowed. The one crimson rule in editorial.</td></tr>
     <tr><td><b>The aside list</b></td><td>secondary 0.9rem sans</td><td>Notables, related, sub-story lists — subordinate to prose by editorial design. The editor declares hierarchy; the role table supplies the size.</td></tr>
     <tr><td><b>The sources line</b></td><td>prose, inline</td><td>(<a href="#" style="color:#e0162b">New York Times</a> / <a href="#" style="color:#e0162b">Bloomberg</a>) — parenthesized crimson links at full prose size. Never footnoted, never shrunk.</td></tr>
     <tr><td><b>Byline / dateline</b></td><td>meta 0.8rem sans</td><td>"By Matt Kiser · May 20, 2026, 3:39pm PT" — quiet furniture under the headline.</td></tr>
-    <tr><td><b>Kicker / eyebrow</b></td><td>label · caps</td><td>LATEST EPISODE · always above the thing it announces, never interactive. Amended 2026-11-06: never above a display headline. A page, a post, and a site banner open on the headline. Amended 2026-12-07: caps only on standing site chrome (Ch. 08); a kicker on content takes the meta role in sentence case.</td></tr>
+    <tr><td><b>Kicker / eyebrow</b></td><td colspan="2"><span class="kill">forbidden</span> — no small label above any heading, linked or not. Labels on controls and legends are fine. This book's own chapter and plate numbers are exempt. Amended 2026-12-16 with Matt's ruling of 2026-12-10; it replaces the sentence-case kicker of 2026-12-07.</td></tr>
     <tr><td><b>The deck</b></td><td>1.25rem sans, lh 1.7</td><td>The standing intro paragraph (subscribe module). Serif-italic decks are reserved for editorial pages.</td></tr>
-    <tr><td><b>Georgia italic</b></td><td>—</td><td>Belongs to the editorial apparatus: TIOS kicker, quoted titles, deck moments. Never random emphasis, never UI.</td></tr>
+    <tr><td><b>Georgia italic</b></td><td>—</td><td>Belongs to the editorial apparatus: TIOS opening phrase, quoted titles, deck moments. Never random emphasis, never UI.</td></tr>
     <tr><td><b>Captions &amp; footnotes</b></td><td>secondary</td><td>Content, not furniture — 0.9rem floor.</td></tr>
     <tr><td><b>Counts &amp; readouts</b></td><td>data mono, tabular</td><td>Tag counts, quiz hints. A numeral at instrument scale (a counter, a timer, a Big Board figure) follows Chapter 24.</td></tr>
     <tr><td><b>Drop caps</b></td><td colspan="2"><span class="kill">forbidden</span> — magazine cosplay, fragile in archives and email.</td></tr>
@@ -705,17 +736,17 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
 <section class="chap" id="c17">
   <div class="chap-no">Chapter 17</div>
   <h3>Forms &amp; inputs</h3>
-  <p class="lede">One input spec: square, 1px border, min-height 46px, body-size text
-     (≥1rem so phones never zoom), focus ring per Chapter 15.</p>
+  <p class="lede">One input spec: square, 1px border in the meta gray (#767676, night #9aa0a6),
+     min-height 46px, body-size text (≥1rem so phones never zoom), focus ring per Chapter 15.</p>
   <div class="spec"><div class="spec-head"><span>text input + primary button — the subscribe pair</span></div>
     <div class="spec-body"><input class="demo-input" placeholder="Type your email..." style="margin-right:.4rem"><button class="demo-btn">Subscribe for free</button></div></div>
-  <p>Inline validation on blur; errors sit under their field in deep crimson on wash;
-     success confirms in machinery green. Honeypots and turnstiles stay invisible to
+  <p>Inline validation on blur; errors sit under their field in deep crimson on wash, and
+     the field's border takes the danger color; success confirms in machinery green. Honeypots and turnstiles stay invisible to
      readers.</p>
   <p><b>Night components (2026-06-07):</b> the ink square inverts at night —
      white fill, #111 ink, hover dims to #cfcfcf and stays light (the footer
      button's pattern, extended to every ink square). All text inputs converge on
-     the dark field spec: #333 field · #444 border · #f9f9f9 text · #aab0b6
+     the dark field spec: #333 field · #9aa0a6 border · #f9f9f9 text · #aab0b6
      placeholder — input identity beats depth logic. The appearance control wears
      legal-strip furniture styling: three flat text buttons, current preference
      underlined in white.</p>
@@ -730,7 +761,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
   <p><b>Multi-step survey chrome:</b> progress is a hairline track with an ink-strong fill,
      front-loaded so early steps read fast (a linear bar measurably raises break-off). On phones
      the nav sticks to the bottom for thumb reach, on a flat ground with a 1px top rule. The
-     section title is a quiet meta label; the question is the role-scale focus. <b>Back</b> speaks
+     section title is a heading in meta gray, above the question's legend; the question is the role-scale focus. <b>Back</b> speaks
      link-language (Ch&nbsp;15), not a second button &mdash; one primary button holds (Ch&nbsp;16).
      &ldquo;Saved&rdquo; is a passive meta line, not a machinery toast. All flat (Law&nbsp;V).</p>
   <p><b>Amount chips and the live sentence &mdash; 2026-11-17:</b> the pay-it-forward page offers preset
@@ -743,6 +774,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
      primary button (Ch&nbsp;16). It has no outer box, no slider, and no typed amount. See Plate&nbsp;IX.</p>
   <p>Amended 2026-12-10: the visible bot-check fallback. When a reader's browser blocks the invisible bot check, the fallback is a marked callout (3px ink rule) whose button replaces the form's primary. Never two primaries on screen. Ratified by Matt on 2026-12-10.</p>
   <p>Amended 2026-12-10: the required marker. A required field is marked with a meta-colored asterisk after its label, kept on the label's last line. Never crimson (Law III). Ratified by Matt on 2026-12-10.</p>
+  <p>Amended 2026-12-16: one border for every text field. A field takes the gray the tick box already wears, the meta token <code>--c-meta</code>: #767676 by day (4.54:1 on white), #9aa0a6 at night (6.68:1 on the ground, 4.78:1 on the #333 field). Fields on always-dark chrome, the masthead search and the footer subscribe box, take #9aa0a6 at all hours. A wrong entry turns the border to danger (#b50f22, night #e67a75), with its message under the field. Focus adds the ring and leaves the border alone. A disabled field keeps the line-strong border (Ch. 16). Stripe's card fields take the same values. Two fields keep theirs until their pages are next changed: the One Sentence write box and the Ulcer Index date. This replaces the black, line-gray and #444 borders. Ratified by Matt on 2026-12-16.</p>
 </section>
 
 <section class="chap" id="c18">
@@ -780,6 +812,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
      family; blue only for partisan-D series (Law I). Every chart legible in grayscale.</p>
   <p>Amended 2026-12-10: party data. Hue says party: blue is Democratic, crimson is Republican, gray is no party. One value per party does every party job on every surface, so a number and its bar always match: headline numbers, split bars, leader bars, progress fills, and every chart line, dot, ring and swatch. Day: D #0076e8, R #e0162b, U #767676. Night: D #72a1df, R #e67a75, U #a29e96. Day R is the Chapter 04 crimson and day U the Chapter 04 meta gray. Night R is the Chapter 24 dark-instrument red. Night U follows the night axis #9aa0a6 (Chapter 05) by analogy. Day D #0076e8 is a new value, and night D #72a1df is newly adopted from the reserved blue suite (Chapter 06 Annex); both were ratified by Matt on 2026-12-10. Rank is never shown by color. It is shown by line weight, dash pattern and the direct end label; only the top-ranked line is solid. Small text never takes party color: names, party letters, labels and tables stay ink or meta, and only large hero numerals carry it. The matched three-step families are kept for amounts only, such as map intensity: day D #0052a5 · #0060c0 · #0076e8, R #96101d · #b50f22 · #e0162b, U #515151 · #636363 · #767676; night D #8eb7ed · #72a1df · #4d87d3, R #ed9b94 · #e67a75 · #cf5a55, U #b8b4ac · #a29e96 · #88847d. The tokens live in <code>_sass/_tokens.scss</code> as <code>--c-party-d</code>, <code>--c-party-r</code> and <code>--c-party-u</code>, with night values under <code>[data-theme="night"]</code>.</p>
   <p>Amended 2026-12-10: the reader's own pick. In poll results (Pulse, quizzes, games), the option the reader chose takes an ink-strong bar and a bold label; every other bar stays gray. Crimson never marks the pick (Law III). Ratified by Matt on 2026-12-10.</p>
+  <p>Amended 2026-12-16: the payment record. A plan and its price, a payment history and a receipt are records a person reads, not instruments. A record opens with label and value rows in sans: the label in meta gray, the value in ink. A hairline table follows, with sentence-case heads at 600, lined-up tabular figures and the total at 600. It has no mono, no caps, no stripes and no full grid. On a phone each payment folds to date with amount, then plan with its receipt link. The account page, the thank-you page, the printed receipt and the email receipt all use it. In email the title takes the 21px label size (Ch. 26). See Plate X. Ratified by Matt on 2026-12-16.</p>
   <p><b>The corrections diff is an instrument (2026-06-10).</b> <code>/corrections/</code>
      renders a mechanical git-diff readout, not editorial prose, so it carries the instrument
      palette rather than the one-alarm rule (Law III): <span style="color:#2f7d5c">machinery green
@@ -967,6 +1000,9 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
      daily's template and chrome: &ldquo;-Matt, current mood&rdquo; sits under the
      one-sentence summary, and the 😳 WTF, right? reaction closes the sign-off. The weekly
      carries no reading-time line. The daily keeps its reading-time and time-saved line.</p>
+  <p><b>Service email (2026-12-16):</b> a service email, such as a receipt, a sign-in or a card
+     notice, is a letter from Matt and takes the automation letter's look: 17px sans, no masthead,
+     no logo, with the pinned link, line and button. A payment record's title takes 21px. Ratified by Matt on 2026-12-16.</p>
 </section>
 
 <section class="chap" id="c27">
@@ -996,7 +1032,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
   <h3>Accessibility floors</h3>
   <table>
     <tr><th>floor</th><th>rule</th></tr>
-    <tr><td>Contrast</td><td>4.5:1 text, 3:1 large text and UI states — verified on rendered pages, not just specs</td></tr>
+    <tr><td>Contrast</td><td>4.5:1 text, 3:1 large text and UI states — verified on rendered pages, not just specs. A text field's border is a UI state: 4.54:1 on white, 4.78:1 on the night field, never under 3:1 (Ch. 17)</td></tr>
     <tr><td>Root</td><td>rem-based fluid root: reader font-size preferences scale the site</td></tr>
     <tr><td>Size floors</td><td>standing text ≥ label (0.75rem); chart axis &amp; data annotation ≥ 0.7rem (the data role's hard floor); content ≥ secondary (0.9rem); nothing under ~12px</td></tr>
     <tr><td>Touch</td><td>44px minimum targets, 8px spacing</td></tr>
@@ -1018,6 +1054,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
     <tr><td>webfonts and icon fonts</td><td>three system stacks; fontless anchor config</td></tr>
     <tr><td>weights 300 / 900 / lighter; the 8-step micro size ramp</td><td>the role scale</td></tr>
     <tr><td>crimson decorative dividers</td><td>hairlines; crimson rule lives only in TIOS — plus one ratified exception: the quarterly letter's 32×2 title bar carries the accent (#b50f22), per the email propagation decision D3b (2026-06-06)</td></tr>
+    <tr><td>the small label above a heading (kicker, eyebrow)</td><td>the heading alone (Ch. 10)</td></tr>
     <tr><td>emoji as UI icons</td><td>SVG glyphs and labels</td></tr>
     <tr><td>ad-hoc page widths (35/44/48/50rem…)</td><td>the three-stop container scale</td></tr>
   </table>
@@ -1094,7 +1131,8 @@ root clamp(1.0625rem, 1.0125rem + .2vw, 1.125rem)</code></pre>
      nothing. Chrome plates render at the prose column, narrower than their stage width.
      The JS-rendered instruments — Big Grid, leaderboard, Big Board — cannot mount
      statically; their grammar lives in Chapters 19 and 24. The quiz renders under its
-     own stylesheet pending migration (Chapter 25).</p>
+     own stylesheet pending migration (Chapter 25). Plate X is drawn in this book's own styles
+     until the account page ships its classes.</p>
 </section>
 
 <section class="chap" id="c33">
@@ -1147,7 +1185,7 @@ root clamp(1.0625rem, 1.0125rem + .2vw, 1.125rem)</code></pre>
     <tr><td>Nav links</td><td>white on #000 · 400 — dark grounds map down (irradiation)</td></tr>
     <tr><td>Become a Member</td><td>emphasized nav link, <em>not</em> a button — full white, 600, persistent soft-white underline that fills on hover (cedes primary weight to “Subscribe for free”; Ch.16)</td></tr>
     <tr><td>Title</td><td>display voice on ink ground</td></tr>
-    <tr><td>Search field</td><td>the one input spec: square, 46px, body-size text — Law II, zero shape exceptions</td></tr>
+    <tr><td>Search field</td><td>the one input spec: square, 1px #9aa0a6 border, 46px, body-size text — Law II, zero shape exceptions (Ch. 17)</td></tr>
   </table>
 </section>
 
@@ -1255,7 +1293,7 @@ root clamp(1.0625rem, 1.0125rem + .2vw, 1.125rem)</code></pre>
   </div>
   <table>
     <tr><th>part</th><th>rule</th></tr>
-    <tr><td>Input</td><td>the one input spec — square, 1px line, 46px, body-size text</td></tr>
+    <tr><td>Input</td><td>the one input spec — square, 1px #767676 border (night #9aa0a6), 46px, body-size text (Ch. 17)</td></tr>
     <tr><td>Button</td><td>THE button — ink square, 0.75&times;1.5rem, 1rem/600, invert hover</td></tr>
     <tr><td>Trust line</td><td>meta role</td></tr>
     <tr><td>On the dark footer</td><td>the pair inverts: white button, dimming hover — see Plate VI</td></tr>
@@ -1494,6 +1532,42 @@ root clamp(1.0625rem, 1.0125rem + .2vw, 1.125rem)</code></pre>
     <tr><td>Live numbers</td><td>tabular figures on a 2px rule · ink under the amount · crimson under the reader count, the accent at night · the numeral stays ink (Law III)</td></tr>
     <tr><td>Chips</td><td>the survey&rsquo;s compact choice button: square, 1px line border, 46px, body-size text at 400, surface hover, ink-strong fill when chosen · buttons with a pressed state, one always chosen · three to a row at 480px and under</td></tr>
     <tr><td>Never</td><td>a slider, a typed amount, or crimson numerals · no other number or page takes the crimson rule without an amendment (Ch. 17)</td></tr>
+  </table>
+</section>
+
+{% capture demo_record %}
+      <dl>
+        <div><dt>Plan</dt><dd>Annual membership</dd></div>
+        <div><dt>Price</dt><dd>$84.00 a year</dd></div>
+        <div><dt>Next charge</dt><dd>January 5, 2027</dd></div>
+        <div><dt>Card</dt><dd>Example card ending 0000</dd></div>
+      </dl>
+      <table role="table">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Date</th><th role="columnheader" scope="col">Plan</th><th role="columnheader" scope="col" class="num">Amount</th><th role="columnheader" scope="col">Receipt</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">January 5, 2026</td><td role="cell" class="plan">Annual membership</td><td role="cell" class="num">$84.00</td><td role="cell" class="doc"><a href="#c42" onclick="return false">Receipt</a></td></tr>
+          <tr role="row"><td role="cell">October 9, 2025</td><td role="cell" class="plan">One-time contribution</td><td role="cell" class="num">$112.50</td><td role="cell" class="doc"><a href="#c42" onclick="return false">Receipt</a></td></tr>
+          <tr role="row"><td role="cell">March 2, 2025</td><td role="cell" class="plan">Monthly membership</td><td role="cell" class="num">$7.00</td><td role="cell" class="doc"><a href="#c42" onclick="return false">Receipt</a></td></tr>
+        </tbody>
+        <tfoot role="rowgroup"><tr role="row"><th role="rowheader" scope="row" colspan="2">Total</th><td role="cell" class="num">$203.50</td><td role="cell" class="doc"></td></tr></tfoot>
+      </table>
+{% endcapture %}
+<section class="chap" id="c42">
+  <div class="chap-no">Plate X</div>
+  <h3>The payment record</h3>
+  <div class="plate-render"><div class="demo-record">{{ demo_record }}</div></div>
+  <div class="plate-render"><div class="demo-record demo-record--phone">{{ demo_record }}</div></div>
+  <div class="plate-render" data-theme="night"><div class="demo-record">{{ demo_record }}</div></div>
+  <div class="plate-render" data-theme="night"><div class="demo-record demo-record--phone">{{ demo_record }}</div></div>
+  <table>
+    <tr><th>part</th><th>rule</th></tr>
+    <tr><td>Label and value rows</td><td>sans at the body role · label in meta gray, value in ink · no rules between rows</td></tr>
+    <tr><td>Heads</td><td>sans 600 in sentence case, never mono, never caps — a record is not an instrument (Ch. 19)</td></tr>
+    <tr><td>Table</td><td>secondary role · one hairline under each row · no stripes, no full grid, no outer box (Law VII)</td></tr>
+    <tr><td>Figures</td><td>right-aligned tabular figures · the total at 600</td></tr>
+    <tr><td>Phone</td><td>each payment folds to two lines: date with amount, then plan with its receipt link · the heads stay for screen readers</td></tr>
+    <tr><td>Night</td><td>the same layout; ink, meta, line and link take their night values</td></tr>
+    <tr><td>Reach</td><td>the account page, the thank-you page, the printed receipt and the email receipt · in email the title takes 21px (Ch. 26)</td></tr>
   </table>
 </section>
 

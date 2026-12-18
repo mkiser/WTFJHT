@@ -60,7 +60,7 @@ footer {
 
   .ft-subscribe .subscribe-form__input {
     background: $bg-dark;
-    border-color: #444;
+    border-color: #9aa0a6;
     color: #f9f9f9; // pinned — invariant chrome
 
     &::placeholder {
@@ -68,9 +68,11 @@ footer {
     }
 
     &:focus {
-      border-color: #666; // pinned — invariant chrome
       background: #3a3a3a;
     }
+
+    &[aria-invalid="true"]:not(:disabled),
+    &:user-invalid:not(:disabled) { border-color: #e67a75; }
   }
 
   // on the dark footer the ink square inverts: white button, ink text
@@ -647,7 +649,7 @@ div.flex-item ul.package {
     flex: 1;
     padding: 0.75rem 1rem;
     font-size: 1rem;
-    border: 1px solid #000;
+    border: 1px solid $gray-3;
     border-radius: 0;
     min-height: 46px;
 
@@ -1701,7 +1703,7 @@ div.flex-item ul.package {
   font-size: 1em;
   padding: 0 15px 0 45px;
   height: 42px;
-  border: 1px solid $border-light;
+  border: 1px solid $gray-3;
   width: 100%;
 }
 

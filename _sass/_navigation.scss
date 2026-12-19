@@ -151,6 +151,12 @@
   }
 }
 
+.nav-star {
+  color: #c5deff;
+  font-size: 0.85em;
+  margin-right: 0.3em;
+}
+
 // Reduced motion support
 @media (prefers-reduced-motion: reduce) {
   .nav-links a,
@@ -178,6 +184,11 @@
 
   .nav-links {
     gap: 0.6rem;
+
+    // Four links overflow a phone: About moves to the footer only
+    li:first-child {
+      display: none;
+    }
   }
   // .nav-cta is a plain nav link now — it tracks its siblings on mobile,
   // no button padding/size override needed.

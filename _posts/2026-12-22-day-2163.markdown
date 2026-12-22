@@ -1,0 +1,39 @@
+---
+title: Day 2163
+date: 2026-12-22 12:01:21 -08:00
+description: '"Siphon taxpayer dollars."'
+image: "/uploads/day2163trump-7316dd.jpg"
+todayInOneSentence: 'The Trump administration agreed to sell the American Red Cross''s
+  Washington headquarters to Trump''s presidential library foundation for $25 million
+  without soliciting any competing bids; incoming Senate Armed Services Committee
+  Chair Jack Reed summoned Defense Secretary Pete Hegseth to testify publicly about
+  the Iran war; Republican Rep. Lauren Boebert resigned from Congress about two weeks
+  early; and the CDC plans to regain U.S. measles elimination status by boosting vaccination
+  rates. '
+currentMood: "🤝"
+editorsNote: |-
+  <p><em><strong>Programming note</strong>: I’m taking some much-needed time off for the holidays. Unless, of course, something truly wtf-y demands otherwise, I’ll be back Tuesday, Dec. 29, for the last edition of the year. Your regularly scheduled WTF will return Monday, Jan. 4.</em></p>
+  <p><em>But in the meantime, I’d love to hear from you...</em></p>
+  <p><em>We’re now a little more than two years removed from Trump’s win, but less than two months removed from the Democrats’ sweep of Congress. So, how are you feeling now?</em></p>
+  <p><em><strong><a href="https://whatthefuckjusthappenedtoday.com/one-sentence/2026/">Write <em>Your Last Two Years in One Sentence</em></a> here</strong>.</em></p>
+  <p><em>Your sentence is anonymous and will join everyone else’s in the public time capsule. Your Last Two Years in One Sentence will be open through Tuesday, Jan. 5.</em></p>
+  <p><em>Most days, you only get to hear from me, but what I love about doing experiments like this is that you get to hear from each other.</em></p>
+  <p><em>Thanks for being part of this. I’m glad you’re here.</em></p>
+onThisDayPick:
+  date: '2020-12-22'
+  text: The U.S. was on track to top 3 million deaths for the first time, making it
+    the deadliest year in U.S. history; the Senate approved more than $900 billion
+    in emergency economic relief; Trump met privately with Republicans to plan his
+    effort to overturn the election results.
+  url: https://whatthefuckjusthappenedtoday.com/2020/12/22/day-1433/
+---
+
+1/ **The Trump administration agreed to sell the American Red Cross's Washington headquarters to Trump's presidential library foundation for $25 million without soliciting any competing bids**. The three-building complex near the White House is assessed at more than $111 million. The General Services Administration negotiated the deal behind closed doors with the foundation. Congress granted the Red Cross permanent use of the property in 1913, and federal law stipulates that the U.S. government "shall retain ownership" of the headquarters. The Red Cross wasn't consulted about the sale, and argued that there was "no legal basis" for it. Trump, meanwhile, claimed the “main purpose” of the purchase was to expand the White House complex, but didn't explain why his private library foundation was acquiring federal property for government use. Incoming Senate Majority Leader Chuck Schumer called the deal "blatantly corrupt self-dealing in plain sight," while incoming House Speaker Hakeem Jeffries vowed to block the deal, calling it "the classic definition of corrupt self-dealing." ([Washington Post](https://www.washingtonpost.com/investigations/2026/12/21/trump-administration-signs-deal-sell-red-cross-headquarters-presidents-library-foundation/) / [New York Times](https://www.nytimes.com/2026/12/22/us/politics/trump-red-cross-headquarters-sale.html) / [ABC News](https://abcnews.com/US/trump-administration-agrees-sell-red-cross-buildings-presidents/story?id=139114099) / [NPR](https://www.npr.org/2026/12/22/nx-s1-6088752/red-cross-dc-hq-trump-library) / [CNN](https://www.cnn.com/2026/12/21/politics/red-cross-building-sale-trump-library) / [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-22/red-cross-to-meet-officials-over-report-headquarters-to-be-sold) / [The Hill](https://thehill.com/homenews/administration/6296838-gsa-white-house-meeting-scheduled/) / [NBC News](https://www.nbcnews.com/politics/trump-administration/trump-administration-sell-red-cross-headquarters-presidents-library-rcna615951) / [CBS News](https://www.cbsnews.com/news/red-cross-dc-headquaters-trump-administration/) / [Associated Press](https://apnews.com/article/trump-library-red-cross-headquarters-sale-27a6939aa3258be9dc492d9846bba645))
+
+2/ **Incoming Senate Armed Services Committee Chair Jack Reed summoned Defense Secretary Pete Hegseth to testify publicly about the Iran war**. The Pentagon, however, hasn't said whether Hegseth will appear. In his letter, Reed asked why the administration launched the war without consulting Congress or obtaining its authorization after Hegseth told the committee that earlier U.S. strikes had "obliterated" Iran's nuclear sites. Reed also asked how the administration plans to end the war. "We are ten months into a war with Iran," Reed said in a statement, "and Congress has not held a single public hearing on its rationale, costs, conduct, or end state." ([New York Times](https://www.nytimes.com/2026/12/22/us/politics/hegseth-senate-hearing-iran.html) / [CNN](https://www.cnn.com/2026/12/22/politics/hegseth-summoned-to-testify-before-congress-on-iran-war) / [CBS News](https://www.cbsnews.com/news/hegseth-senate-armed-services-january-12-2027/) / [Washington Post](https://www.washingtonpost.com/politics/2026/12/22/hegseth-summoned-congressional-testimony-iran-war/) / [Politico](https://www.politico.com/live-updates/2026/12/22/congress/sasc-oversight-hegseth-senate-hearing-01223913))
+
+3/ **Republican Rep. Lauren Boebert resigned from Congress about two weeks early**, saying “I’m not done serving. I’m not done fighting and I have absolutely no intention of becoming quiet.” Boebert said she'd rather resign than "sit here and just siphon taxpayer dollars." Hours later, she began selling personalized videos on Cameo for more than $100 apiece. ([New York Times](https://www.nytimes.com/2026/12/21/us/politics/lauren-boebert-resign-congress.html) / [NBC News](https://www.nbcnews.com/politics/congress/lauren-boebert-immediately-resigns-congress-before-end-term-rcna615892) / [CNN](https://www.cnn.com/2026/12/21/politics/lauren-boebert-resigns-early) / [Politico](https://www.politico.com/live-updates/2026/12/21/congress/boebert-resigns-launches-cameo-01223684))
+
+4/ **The CDC plans to regain U.S. measles elimination status by boosting vaccination rates**. The U.S. lost the designation last month after more than a year of sustained transmission as vaccination rates fell to about 92% nationwide. A 95% vaccination rate is needed to stop community spread. CDC Director Erica Schwartz estimated it could take three to seven years to regain the designation, saying “The measles elimination designation is not what protects Americans — vaccination does.” Health Secretary Robert F. Kennedy Jr., meanwhile, has repeatedly questioned vaccine safety and falsely suggested it has caused deaths. ([New York Times](https://www.nytimes.com/2026/12/22/health/cdc-measles-elimination-plan.html) / [Associated Press](https://apnews.com/article/measles-cdc-elimination-plan-45df626f75d23093c2ed501348f924fe) / [CNN](https://www.cnn.com/2026/12/22/health/measles-elimination-plan))
+
+*The 2028 presidential election is in 686 days.*

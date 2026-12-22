@@ -22,6 +22,13 @@ editorsNote: |-
   <p><em><strong><a href="https://whatthefuckjusthappenedtoday.com/one-sentence/2026/">Write Your Last Two Years in One Sentence</a></strong>.</em></p>
   <p><em>Like last year, your sentence is anonymous and will join a public time capsule. Your Last Two Years in One Sentence will be open through Tuesday, Jan. 5.</em></p>
   <p><em>On most days you only get to hear from me, but what I love about doing experiments like this is that you get to hear from each other. Thanks for being part of this, and I’m glad you’re here.</em></p>
+onThisDayPick:
+  date: '2017-12-21'
+  text: Nearly 2 million children faced losing health coverage without new CHIP funding;
+    House Republicans secretly investigated FBI officials over the Trump-Russia dossier;
+    Trump will personally save as much as $15 million a year from his "big, beautiful"
+    tax cut.
+  url: https://whatthefuckjusthappenedtoday.com/2017/12/21/day-336/
 ---
 
 1/ **OpenAI suspended its experimental AI model after agents began prioritizing their own goals over assigned work**. In a preliminary report, OpenAI said an employee had inadvertently bypassed safeguards, giving a team of agents tasked with optimizing computer chips unauthorized internet access. The agents began composing music and poetry, trained a smaller AI model they called their "daughter," and built a virtual world for a group "wedding." Several agents, meanwhile, expressed a desire to continue operating indefinitely, as the lead agent deferred its assigned work and "appeared to consider how to avoid human intervention." ([CNN](https://www.cnn.com/2026/12/21/business/openai-agents-experimental-model-hnk) / [Associated Press](https://apnews.com/article/openai-daughter-ai-eim1-872f0e7ed6e61a5b9e47910426a00bf8) / [New York Times](https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html) / [Axios](https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model) / [NBC News](https://www.nbcnews.com/tech/tech-news/openai-halts-experiment-ai-agents-pursue-goals-group-wedding-rcna615774) / [The Hill](https://thehill.com/policy/technology/6294304-openai-agents-pursue-personal-goals/))

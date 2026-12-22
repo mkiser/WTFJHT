@@ -1,6 +1,11 @@
 ---
 title: Day 2162
 date: 2026-12-21 16:24:30 -08:00
+tags:
+- "tech-policy"
+- "congress"
+- "china"
+- "immigration"
 description: '"Adverse consequences."'
 image: "/uploads/day2162trup-5c2ccd.jpg"
 todayInOneSentence: OpenAI suspended its experimental AI model after agents began

@@ -14,6 +14,7 @@ tags:
 description: Very intense.
 image: "/uploads/337.jpg"
 currentMood: "😌"
+onThisDaySummary: 'Trump signed the Tax Cuts and Jobs Act into law; more than 700 people left the EPA, including more than 200 scientists; the Koch brothers network planned a multimillion-dollar push to sell the tax bill, which about one-third of the country supported.'
 ---
 
 *WTF Just Happened Today will be back on Tuesday, December 26th. Until then, join me in the [community forum](https://talk.whatthefuckjusthappenedtoday.com/) to share and discuss what the fuck is going on*. ✌️

@@ -21,6 +21,7 @@ todayInOneSentence: U.S. deaths are expected to top 3 million for the first time
   officials at the Treasury Department; and Trump’s longtime banker at Deutsche Bank
   resigned and will leave the bank next week.
 currentMood: "😬😬😬"
+onThisDaySummary: 'The U.S. was on track to top 3 million deaths for the first time, making it the deadliest year in U.S. history; the Senate approved more than $900 billion in emergency economic relief; Trump met privately with Republicans to plan his effort to overturn the election results.'
 ---
 
 1/ **U.S. deaths are expected to top 3 million for the first time**, making this the deadliest year in U.S. history. The U.S. is on track to see at least 400,000 more deaths in 2020 than in 2019 – due mainly to the coronavirus pandemic. ([Associated Press](https://apnews.com/article/us-coronavirus-deaths-top-3-million-e2bc856b6ec45563b84ee2e87ae8d5e7))

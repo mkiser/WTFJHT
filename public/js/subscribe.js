@@ -9,7 +9,49 @@
   var CHALLENGE_ABANDON_MS = 30000;
   var WORKER_TIMEOUT_MS = 8000;
 
+  var VISIT_KEY = 'wtfjht-visit-source';
+  var SITE_HOST = 'whatthefuckjusthappenedtoday.com';
+  // Sites a reader passes through mid-visit. Coming back from one is not a new source.
+  var PASS_THROUGH = /(^|\.)(memberful\.com|stripe\.com|paypal\.com|list-manage\.com)$/;
+
   var activeHandlers = null;
+
+  // The outside link that brought this visit: its utm_* tags, or the hostname of
+  // the site that sent it, plus the page it landed on. Kept in sessionStorage, so
+  // it lasts for this tab only, and sent nowhere unless the reader subscribes.
+  // The full referring address and other URL parameters are never read into it.
+  function readArrival() {
+    var arrival = { land: window.location.pathname };
+    var tagged = false;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
+        var value = params.get(key);
+        if (value) arrival[key] = value.slice(0, 80);
+      });
+      tagged = Boolean(arrival.utm_source);
+    } catch (e) {}
+    var host = '';
+    try {
+      host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : '';
+    } catch (e) {}
+    var own = host === window.location.hostname || host === SITE_HOST || host.slice(-SITE_HOST.length - 1) === '.' + SITE_HOST;
+    if (host && !own) arrival.ref = host;
+    if (!tagged && !arrival.ref) arrival.via = own ? 'internal' : 'direct';
+    return { arrival: arrival, outside: tagged || Boolean(arrival.ref && !PASS_THROUGH.test(host)) };
+  }
+
+  function visitSource() {
+    var current = readArrival();
+    try {
+      var saved = JSON.parse(window.sessionStorage.getItem(VISIT_KEY) || 'null');
+      if (saved && !current.outside) return saved;
+      window.sessionStorage.setItem(VISIT_KEY, JSON.stringify(current.arrival));
+    } catch (e) {}
+    return current.arrival;
+  }
+
+  var visit = visitSource();
 
   window.wtfjhtSubscribeToken = function (token) {
     if (activeHandlers) activeHandlers.token(token);
@@ -134,7 +176,8 @@
         turnstile: token,
         website: honeypot ? honeypot.value : '',
         _rendered: rendered ? rendered.value : '',
-        page: window.location.pathname
+        page: window.location.pathname,
+        source: visit
       })
     }).then(function (res) {
       if (!res.ok) throw new Error('subscribe worker HTTP ' + res.status);

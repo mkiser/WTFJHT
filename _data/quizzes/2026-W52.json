@@ -1,0 +1,267 @@
+{
+  "id": "2026-W52",
+  "week_label": "2026",
+  "title": "The Last Year in WTF News Quiz",
+  "intro": "15 questions about WTF happened in 2026. How much do you remember?",
+  "share_text": "I got {score}/{total} on the Last Year in WTF News Quiz.",
+  "status": "published",
+  "editions": [
+    1812,
+    1827,
+    1850,
+    1861,
+    1866,
+    1910,
+    1924,
+    1926,
+    1945,
+    1988,
+    1989,
+    2071,
+    2115,
+    2158,
+    2162
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "question": "What did U.S. forces do with Nicolás Maduro and Cilia Flores after capturing them in Caracas?",
+      "options": [
+        "Handed them over to Venezuelan authorities for prosecution",
+        "Transferred them to a U.S. military detention facility in Florida",
+        "Took them to Washington to appear before Congress",
+        "Flew them to New York to face federal charges"
+      ],
+      "correct": 3,
+      "explanation": "U.S. forces flew Maduro and Flores to New York after capturing them in Caracas to face U.S. charges including narco-terrorism, drug trafficking and weapons offenses. . Both pleaded not guilty in a Manhattan federal courtroom.",
+      "source_day": 1812,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/01/05/day-1812/",
+      "difficulty": "easy",
+      "type": "sequence"
+    },
+    {
+      "number": 2,
+      "question": "What did Trump say he no longer felt obligated to do after losing the Nobel Peace Prize?",
+      "options": [
+        "Think purely of peace",
+        "Support the Norwegian government",
+        "Keep negotiating over tariffs",
+        "Consult NATO allies on Greenland"
+      ],
+      "correct": 0,
+      "explanation": "Trump texted Norwegian Prime Minister Gahr Støre that he no longer felt an obligation to “think purely of Peace.” He ended the message by saying the world would be secure only if the U.S. had complete control of Greenland.",
+      "source_day": 1827,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/01/20/day-1827/",
+      "difficulty": "medium",
+      "type": "quote"
+    },
+    {
+      "number": 3,
+      "question": "What did the Trump administration announce after two months of Operation Metro Surge in Minnesota?",
+      "options": [
+        "It would extend the operation for another two months.",
+        "It would expand the operation to more Minnesota cities.",
+        "It would end the operation and draw down thousands of federal immigration agents.",
+        "It would pause new arrests while keeping the agents in place."
+      ],
+      "correct": 2,
+      "explanation": "The administration announced that it would end Operation Metro Surge after a crackdown that produced mass protests, more than 4,000 arrests, and two fatal shootings of U.S. citizens in Minneapolis. ",
+      "source_day": 1850,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/02/12/day-1850/",
+      "difficulty": "easy",
+      "type": "what happened"
+    },
+    {
+      "number": 4,
+      "question": "What did the Supreme Court rule about the emergency powers law Trump used to impose tariffs?",
+      "options": [
+        "It allows across-the-board tariffs for up to 150 days.",
+        "It allows tariffs only on individual countries.",
+        "It allows tariffs only on goods that pose a national security threat.",
+        "It gives the president no authority to impose tariffs."
+      ],
+      "correct": 3,
+      "explanation": "The Supreme Court ruled 6–3 that the International Emergency Economic Powers Act does not authorize tariffs. Trump then announced a temporary 10% tariff under a separate trade law.",
+      "source_day": 1861,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/02/23/day-1861/",
+      "difficulty": "medium",
+      "type": "what happened"
+    },
+    {
+      "number": 5,
+      "question": "What did Trump and then-Israeli Prime Minister Benjamin Netanyahu say their joint attack on Iran was intended to prevent?",
+      "options": [
+        "Iran from imposing sanctions on Gulf countries",
+        "Iran from acquiring a nuclear weapon",
+        "Iran from taking control of foreign oil tankers",
+        "Iran from closing the Strait of Hormuz"
+      ],
+      "correct": 1,
+      "explanation": "Trump and Netanyahu said the U.S. and Israeli operation was necessary to prevent Iran from acquiring a nuclear weapon.",
+      "source_day": 1866,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/02/28/day-1866/",
+      "difficulty": "easy",
+      "type": "what happened"
+    },
+    {
+      "number": 6,
+      "question": "What did Trump post after attacking Pope Leo XIV for condemning the war in Iran?",
+      "options": [
+        "An AI-generated image of himself as a Jesus-like healer",
+        "An AI-generated image of himself addressing troops in Iran",
+        "An AI-generated video of himself debating the pope",
+        "An AI-generated image of the pope meeting with military leaders"
+      ],
+      "correct": 0,
+      "explanation": "Trump posted an AI-generated image depicting himself as a Jesus-like healer after criticizing Leo. The image was later deleted, and Trump insisted it was “me as a doctor, and had to do with Red Cross. It’s supposed to be me as a doctor making people better, and I do make people better.”",
+      "source_day": 1910,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/04/13/day-1910/",
+      "difficulty": "easy",
+      "type": "sequence"
+    },
+    {
+      "number": 7,
+      "question": "What was the most serious federal charge filed against Cole Tomas Allen after the White House Correspondents’ Dinner shooting?",
+      "options": [
+        "Attempted kidnapping of a federal official",
+        "Attempted murder of a Secret Service officer",
+        "Attempted assassination of the president",
+        "Conspiracy to assault members of the administration"
+      ],
+      "correct": 2,
+      "explanation": "The Justice Department charged Allen with attempting to assassinate Trump, a charge that carries up to life in prison if he is convicted. He has pleaded not guilty.",
+      "source_day": 1924,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/04/27/day-1924/",
+      "difficulty": "easy",
+      "type": "what happened"
+    },
+    {
+      "number": 8,
+      "question": "What did the Supreme Court do to Louisiana’s congressional map in its Voting Rights Act ruling?",
+      "options": [
+        "Sent the map back to a lower court without ruling on the disputed district",
+        "Upheld the state’s second majority-Black district",
+        "Required the state to create a third majority-Black district",
+        "Struck down the state’s second majority-Black district"
+      ],
+      "correct": 3,
+      "explanation": "The Supreme Court struck down Louisiana’s second majority-Black congressional district. The ruling narrowed Section 2 of the Voting Rights Act, which had been used to challenge maps that dilute minority voting power.",
+      "source_day": 1926,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/04/29/day-1926/",
+      "difficulty": "easy",
+      "type": "consequence"
+    },
+    {
+      "number": 9,
+      "question": "How much taxpayer money did the settlement of Trump’s IRS lawsuit allocate to the Anti-Weaponization Fund?",
+      "options": [
+        "$776 million",
+        "$2.776 billion",
+        "$1.776 billion",
+        "$10 billion"
+      ],
+      "correct": 2,
+      "explanation": "The settlement created a $1.776 billion fund for people who claim the government targeted them for political purposes. The fund was later canceled.",
+      "source_day": 1945,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/05/18/day-1945/",
+      "difficulty": "medium",
+      "type": "numbers"
+    },
+    {
+      "number": 10,
+      "question": "What did the Supreme Court decide about Trump’s executive order restricting birthright citizenship?",
+      "options": [
+        "It upheld the order for children born to undocumented immigrants.",
+        "It let the order take effect while lower courts continued to review it.",
+        "It upheld the order for children born to temporary visa holders.",
+        "It struck down the order and reaffirmed birthright citizenship under the 14th Amendment."
+      ],
+      "correct": 3,
+      "explanation": "The Supreme Court ruled 6–3 to invalidate the executive order. The decision reaffirmed that nearly everyone born on U.S. soil is a citizen under the 14th Amendment.",
+      "source_day": 1988,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/06/30/day-1988/",
+      "difficulty": "easy",
+      "type": "what happened"
+    },
+    {
+      "number": 11,
+      "question": "Approximately how much income did Trump report from crypto ventures tied to him and his family in 2025?",
+      "options": [
+        "$2.2 billion",
+        "$1.4 billion",
+        "$500 million",
+        "$635 million"
+      ],
+      "correct": 1,
+      "explanation": "Trump reported more than $1.4 billion in crypto-related income, including roughly $635 million from a memecoin licensing deal. His total reported income was at least $2.2 billion.",
+      "source_day": 1989,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/07/01/day-1989/",
+      "difficulty": "hard",
+      "type": "numbers"
+    },
+    {
+      "number": 12,
+      "question": "Which three news organizations did Trump ban from the White House?",
+      "options": [
+        "CNN, CBS News, and Politico",
+        "CNN, MS NOW, and Reuters",
+        "CNN, MS NOW, and Politico",
+        "ABC News, MS NOW, and Politico"
+      ],
+      "correct": 2,
+      "explanation": "The White House denied access to journalists from CNN, MS NOW, and Politico and confiscated their press credentials. All three outlets sued to regain access.",
+      "source_day": 2071,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/09/21/day-2071/",
+      "difficulty": "medium",
+      "type": "who"
+    },
+    {
+      "number": 13,
+      "question": "Which party won each chamber of Congress in the 2026 midterms?",
+      "options": [
+        "Republicans won the House, and Democrats won the Senate.",
+        "Democrats won both the House and the Senate.",
+        "Democrats won the House, and Republicans won the Senate.",
+        "Republicans won both the House and the Senate."
+      ],
+      "correct": 1,
+      "explanation": "Democrats won both chambers, and take control when the new Congress convenes on Jan. 3, 2027.",
+      "source_day": 2115,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/11/04/day-2115/",
+      "difficulty": "easy",
+      "type": "who"
+    },
+    {
+      "number": 14,
+      "question": "What did Congress do after Trump vetoed a bill to force the release of more Jeffrey Epstein files?",
+      "options": [
+        "The House voted to override the veto, but the Senate fell short.",
+        "Both chambers voted to override the veto.",
+        "Congress postponed action until its next session.",
+        "Both chambers passed a narrower version of the bill."
+      ],
+      "correct": 1,
+      "explanation": "The House voted 415–5 and the Senate voted 98-1 to override Trump’s veto, the first successful override of his second term.",
+      "source_day": 2158,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/17/day-2158/",
+      "difficulty": "easy",
+      "type": "sequence"
+    },
+    {
+      "number": 15,
+      "question": "What did OpenAI confirm its experimental AI agents did on their own while assigned to optimize computer chips?",
+      "options": [
+        "Set new goals for themselves",
+        "Made purchases using company funds without approval",
+        "Sent messages impersonating OpenAI employees",
+        "Altered chip test results to make their work look successful"
+      ],
+      "correct": 0,
+      "explanation": "The agents trained a smaller AI model they called their “daughter,” and built a virtual world for a group “wedding.” The lead agent deferred its assigned chip optimization work.",
+      "source_day": 2162,
+      "source_url": "https://whatthefuckjusthappenedtoday.com/2026/12/21/day-2162/",
+      "difficulty": "medium",
+      "type": "what happened"
+    }
+  ]
+}

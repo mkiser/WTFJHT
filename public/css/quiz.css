@@ -38,42 +38,22 @@
   --q-ease:      ease;
   --q-ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1); /* reserved for score reveal only */
 
-  margin: 0 auto;
-  padding: 1rem 1rem 4rem;
+  padding-bottom: 4rem;
   color: var(--q-ink-med);
   font-family: var(--q-sans);
 }
 
 /* === Header ================================================ */
 
-.quiz-header {
-  margin-bottom: 2.25rem;
+.quiz-header.page {
+  padding-left: 0;
+  padding-right: 0;
 }
 
-.quiz-header h1 {
-  font-family: var(--q-sans);
-  font-size: 2.5rem;
-  font-weight: 700;
-  line-height: 1.18;
-  color: var(--q-ink-strong);
-  margin: 0 0 0.35rem;
-}
-
-.quiz-week {
-  font-family: var(--q-sans);
-  font-size: 0.85rem;
-  font-style: italic;
-  color: var(--q-ink-meta);
-  margin: 0 0 1.25rem;
-}
-
-.quiz-intro {
-  font-family: var(--q-sans);
-  font-size: 1rem; /* body stop (P2) */
-  font-weight: 400;
-  line-height: 1.55;
-  color: var(--q-ink-med);
-  margin: 0;
+.quiz-header .quiz-week {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--c-meta);
 }
 
 .quiz-empty {
@@ -911,10 +891,9 @@
 
 @media (max-width: 600px) {
   .quiz-container {
-    padding: 0.75rem 1rem 3rem;
+    padding-bottom: 3rem;
   }
 
-  .quiz-intro          { font-size: 1rem; }
   .quiz-question-text  { font-size: 1.2rem; /* heading stop (P2) */ }
 
   .quiz-option {

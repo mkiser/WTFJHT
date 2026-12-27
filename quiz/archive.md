@@ -7,10 +7,10 @@ permalink: /quiz/archive/
 
 {%- assign sorted_quizzes = site.data.quizzes | sort -%}
 
-<div class="quiz-header">
+<header class="page quiz-header">
 <h1>Quiz Archive</h1>
-<p class="quiz-intro">Past editions of the Weekly News Quiz. <a href="{{ site.url }}{{ site.baseurl }}/quiz/">Back to this week's quiz &rarr;</a></p>
-</div>
+<p class="lead">Past editions of the Weekly News Quiz. <a href="{{ site.url }}{{ site.baseurl }}/quiz/">Back to this week's quiz &rarr;</a></p>
+</header>
 
 {%- if sorted_quizzes.size == 0 %}
 <div class="quiz-empty">

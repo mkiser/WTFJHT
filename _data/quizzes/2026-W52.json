@@ -1,7 +1,7 @@
 {
   "id": "2026-W52",
   "week_label": "2026",
-  "title": "The Last Year in WTF News Quiz",
+  "title": "The Last Year in WTF News Quiz.",
   "intro": "15 questions about WTF happened in 2026. How much do you remember?",
   "share_text": "I got {score}/{total} on the Last Year in WTF News Quiz.",
   "status": "published",
@@ -33,7 +33,7 @@
         "Flew them to New York to face federal charges"
       ],
       "correct": 3,
-      "explanation": "U.S. forces flew Maduro and Flores to New York after capturing them in Caracas to face U.S. charges including narco-terrorism, drug trafficking and weapons offenses. . Both pleaded not guilty in a Manhattan federal courtroom.",
+      "explanation": "U.S. forces flew Maduro and Flores to New York after capturing them in Caracas to face U.S. charges including narco-terrorism, drug trafficking and weapons offenses. Both pleaded not guilty in a Manhattan federal courtroom.",
       "source_day": 1812,
       "source_url": "https://whatthefuckjusthappenedtoday.com/2026/01/05/day-1812/",
       "difficulty": "easy",

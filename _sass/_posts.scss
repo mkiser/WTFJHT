@@ -145,6 +145,17 @@ article.post div.post-content > p:not(.tios) {
   max-width: $w-prose; // same column as every other page
 }
 
+.browse-archive,
+.survey {
+  margin: 20px auto 0 auto;
+  padding: $brand-spacing-body-gutter;
+}
+
+.quiz-container {
+  margin: 0 auto;
+  padding: 0 $brand-spacing-body-gutter;
+}
+
 .page,
 .post {
   margin: 20px auto 0 auto;
@@ -914,9 +925,6 @@ div.topic-date {
 
 // Browse archive page (unified /archive)
 .browse-archive {
-  margin: 0 auto;
-  padding: 1rem;
-
   &__heading {
     margin-bottom: 0.25rem;
   }
@@ -1072,7 +1080,7 @@ div.topic-date {
 
 // measure floor >=42 chars at 375px
 @media (max-width: 425px) {
-  .post, .page { padding-left: $brand-spacing-phone-gutter; padding-right: $brand-spacing-phone-gutter; }
+  .post, .page, .browse-archive, .survey, .quiz-container { padding-left: $brand-spacing-phone-gutter; padding-right: $brand-spacing-phone-gutter; }
 }
 
 // AnchorJS glyph is FURNITURE: never inherits bold/italic context, never

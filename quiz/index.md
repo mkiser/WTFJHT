@@ -1,8 +1,8 @@
 ---
 layout: quiz
-title: "Last Week in WTFJHT News Quiz"
+title: "Last Week in WTFJHT News Quiz."
 description: "Test your knowledge of this week's news with the WTFJHT Weekly News Quiz"
-heading: "Last Week in WTF News Quiz"
+heading: "Last Week in WTF News Quiz."
 intro: "Test yourself on this week's news."
 share_text: "I scored {score}/{total} on the WTF Just Happened Today? Weekly News Quiz."
 permalink: /quiz/
@@ -43,13 +43,13 @@ permalink: /quiz/
   {%- assign q_day_urls_json = "{" | append: q_pairs_raw | append: "}" -%}
 {%- endif -%}
 
-<div class="quiz-header">
+<header class="page quiz-header">
 <h1>{{ page.heading | escape }}</h1>
 {%- if latest_pair %}
 <p class="quiz-week">{{ latest_pair[1].week_label }}</p>
-<p class="quiz-intro">{{ page.intro | escape }}</p>
+<p class="lead">{{ page.intro | escape }}</p>
 {%- endif %}
-</div>
+</header>
 
 {%- if latest_pair %}
 <div id="wtfjht-quiz"

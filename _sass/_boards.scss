@@ -12,8 +12,6 @@
   }
 
   .lead {
-    color: $gray-3;
-    font-size: 1.1rem;
     margin-bottom: 0;
   }
 }
@@ -70,12 +68,6 @@
 
 // Mobile
 @media (max-width: 600px) {
-  .board-header {
-    .lead {
-      font-size: 1rem;
-    }
-  }
-
   .stats-row {
     padding: 1rem;
     gap: 0.5rem;

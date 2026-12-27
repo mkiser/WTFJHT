@@ -52,9 +52,9 @@
 
 .quiz-header h1 {
   font-family: var(--q-sans);
-  font-size: 1.65rem; /* title stop (P2) */
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.18;
   color: var(--q-ink-strong);
   margin: 0 0 0.35rem;
 }
@@ -914,7 +914,6 @@
     padding: 0.75rem 1rem 3rem;
   }
 
-  .quiz-header h1      { font-size: 1.65rem; }
   .quiz-intro          { font-size: 1rem; }
   .quiz-question-text  { font-size: 1.2rem; /* heading stop (P2) */ }
 

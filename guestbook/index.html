@@ -61,12 +61,11 @@ collect_item_pattern: "^[A-Za-z0-9_-]{22}$"
 </form>
 </div>
 
-<div class="gb-linked" id="gb-linked" hidden><p class="gb-small gb-lead">{{ notes.linked | escape }}</p></div>
+<div class="gb-linked" id="gb-linked" hidden></div>
 <p class="gb-small gb-lead" id="gb-missing" hidden>{{ notes.unavailable | escape }} <a href="{{ page.url | relative_url }}">{{ notes.read_book | escape }}</a></p>
 {%- assign mailbag = site.data.guestbook_mailbag %}
 {%- if mailbag %}
 <div class="gb-linked" id="gb-mail-linked" hidden>
-<p class="gb-small gb-lead" id="gb-mail-lead" hidden>{{ notes.linked | escape }}</p>
 <p class="gb-small gb-lead" id="gb-mail-missing" tabindex="-1" hidden>{{ notes.unavailable | escape }}</p>
 <p class="gb-small gb-lead" id="gb-mail-failed" tabindex="-1" hidden>{{ copy.mailbag.link_failed | escape }} <button type="button" class="gb-link">{{ notes.retry | escape }}</button></p>
 </div>

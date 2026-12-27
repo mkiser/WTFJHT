@@ -60,8 +60,8 @@
     <button id="quiz-retake-btn" class="quiz-retake-btn">Take it again</button>
 
     {%- if q_pair and q_pair[1].editions %}
-    <section class="quiz-coverage" aria-label="This week's coverage">
-      <h3 class="quiz-coverage__title">This week's editions</h3>
+    <section class="quiz-coverage" aria-label="Editions in this quiz">
+      <h3 class="quiz-coverage__title">Editions in this quiz</h3>
       <ul class="quiz-coverage__list">
         {%- for day_num in q_pair[1].editions %}
           {%- assign day_title = "Day " | append: day_num %}

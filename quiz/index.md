@@ -1,7 +1,10 @@
 ---
 layout: quiz
-title: "The Year in WTF News Quiz"
-description: "15 questions about WTF happened in 2026. How much do you remember?"
+title: "Last Week in WTFJHT News Quiz"
+description: "Test your knowledge of this week's news with the WTFJHT Weekly News Quiz"
+heading: "Last Week in WTF News Quiz"
+intro: "Test yourself on this week's news."
+share_text: "I scored {score}/{total} on the WTF Just Happened Today? Weekly News Quiz."
 permalink: /quiz/
 ---
 
@@ -41,10 +44,10 @@ permalink: /quiz/
 {%- endif -%}
 
 <div class="quiz-header">
-<h1>The Year in WTF News Quiz</h1>
+<h1>{{ page.heading | escape }}</h1>
 {%- if latest_pair %}
 <p class="quiz-week">{{ latest_pair[1].week_label }}</p>
-<p class="quiz-intro">15 questions about WTF happened in 2026. How much do you remember?</p>
+<p class="quiz-intro">{{ page.intro | escape }}</p>
 {%- endif %}
 </div>
 
@@ -52,6 +55,7 @@ permalink: /quiz/
 <div id="wtfjht-quiz"
 data-quiz='{{ latest_pair[1] | jsonify | xml_escape }}'
 data-day-urls='{{ q_day_urls_json | xml_escape }}'
+data-share-text="{{ page.share_text | escape }}"
 data-api-url="https://whatthefuckjusthappenedtoday.com">
 </div>
 {%- else %}

@@ -51,7 +51,6 @@ copy:
     copied: "Copied"
     copy_failed: "That didn’t copy. The date on your note is its link."
     thanks_offline: "Thanks for signing. Your note went up, but the guestbook is offline right now."
-    linked: "A note to Matt Kiser from a reader of What The Fuck Just Happened Today?"
     first_to_sign: "Nobody’s signed yet. You can be first."
     more: "More new notes"
     new_one: "Show 1 new note"

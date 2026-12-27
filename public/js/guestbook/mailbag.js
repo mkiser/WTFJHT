@@ -15,7 +15,6 @@ export function mountMailbag(win = globalThis.window) {
   const root = byId('guestbook');
   const randoms = [...root.querySelectorAll('.gb-random')];
   const slot = byId('gb-mail-linked');
-  const lead = byId('gb-mail-lead');
   const lost = byId('gb-mail-missing');
   const failure = byId('gb-mail-failed');
   const announce = createAnnouncer(byId('gb-announce'));
@@ -223,7 +222,7 @@ export function mountMailbag(win = globalThis.window) {
   async function showLinked({ arriving = false, still = false } = {}) {
     const { hash } = win.location;
     const id = HASH.exec(hash)?.[1];
-    for (const node of [slot, lead, lost, failure]) node.hidden = true;
+    for (const node of [slot, lost, failure]) node.hidden = true;
     slot.querySelector('.gb-note')?.remove();
     if (!id) return;
     const here = byId(`mail-${id}`);
@@ -241,7 +240,6 @@ export function mountMailbag(win = globalThis.window) {
       target = noteNode(note);
       target.removeAttribute('id');
       slot.append(target);
-      lead.hidden = false;
       win.gbSeen([id]);
     } else target.hidden = false;
     if (!still && (!arriving || !readerMoved())) place(slot, target);

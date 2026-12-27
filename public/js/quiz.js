@@ -430,8 +430,8 @@
 
   function shareAsText() {
     var network = navigator.share ? 'native' : 'copy';
-    var text = 'I got ' + state.score + '/' + questions.length +
-      ' on the Year in WTF News Quiz.\n' +
+    var text = (quizEl.getAttribute('data-share-text') || '')
+      .replace('{score}', state.score).replace('{total}', questions.length) + '\n' +
       window.location.origin + window.location.pathname +
       '?src=social&utm_source=' + network + '&utm_medium=social&utm_campaign=share';
     if (navigator.share) {

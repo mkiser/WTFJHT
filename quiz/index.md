@@ -1,7 +1,7 @@
 ---
 layout: quiz
-title: "Last Week in WTFJHT News Quiz"
-description: "Test your knowledge of this week's news with the WTFJHT Weekly News Quiz"
+title: "The Year in WTF News Quiz"
+description: "15 questions about WTF happened in 2026. How much do you remember?"
 permalink: /quiz/
 ---
 
@@ -41,10 +41,10 @@ permalink: /quiz/
 {%- endif -%}
 
 <div class="quiz-header">
-<h1>Last Week in WTF News Quiz</h1>
+<h1>The Year in WTF News Quiz</h1>
 {%- if latest_pair %}
 <p class="quiz-week">{{ latest_pair[1].week_label }}</p>
-<p class="quiz-intro">Test yourself on this week's news.</p>
+<p class="quiz-intro">15 questions about WTF happened in 2026. How much do you remember?</p>
 {%- endif %}
 </div>
 

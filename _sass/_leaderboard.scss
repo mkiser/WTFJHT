@@ -99,7 +99,7 @@
   display: grid;
   grid-template-columns: 1.75rem 1fr auto;
   gap: 0.5rem 0.75rem;
-  align-items: center;
+  align-items: baseline;
   padding: 0.75rem 0;
   border-bottom: 1px solid $gray-1;
 
@@ -129,9 +129,7 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: $gray-4;
-  text-align: right;
   grid-row: span 2;
-  align-self: center;
 }
 
 .source-info {
@@ -152,7 +150,6 @@
 .source-stats {
   text-align: right;
   grid-row: span 2;
-  align-self: center;
 }
 
 .source-pct {

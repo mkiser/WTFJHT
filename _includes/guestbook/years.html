@@ -1,0 +1,6 @@
+{%- assign gb_years = site.data.guestbook_mailbag | group_by: "year" -%}
+<nav class="gb-years" id="gb-years" aria-label="{{ include.label | escape }}"><ul>
+{%- for group in gb_years %}
+<li><a href="{{ '/guestbook/' | relative_url }}{{ group.name }}/"{% if group.name == include.current %} aria-current="page"{% endif %}>{{ group.name }}</a></li>
+{%- endfor %}
+</ul></nav>

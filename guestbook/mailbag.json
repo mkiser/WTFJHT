@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /guestbook/mailbag.json
+sitemap: false
+---
+{{ site.data.guestbook_mailbag | jsonify }}

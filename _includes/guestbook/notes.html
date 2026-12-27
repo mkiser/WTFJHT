@@ -1,0 +1,9 @@
+{%- for note in include.notes %}
+{%- assign note_name = note.name | default: include.words.anonymous %}
+{%- assign note_size = note.body | size %}
+{%- assign note_label = include.words.link_label | replace: "{date}", note.date | replace: "{name}", note_name %}
+<article class="gb-note{% if note_size < 70 %} is-short{% endif %}" id="mail-{{ note.id }}" data-year="{{ note.year }}" data-size="{{ note_size }}"{% if note.pick %} data-pick{% endif %}{% if note.moment %} data-moment{% endif %} tabindex="-1">
+<div class="gb-prose" dir="auto"><p>{{ note.body | escape }}</p></div>
+<p class="gb-byline"><b><bdi>{{ note_name | escape }}</bdi></b><a href="{{ '/guestbook/' | relative_url }}#mail-{{ note.id }}" aria-label="{{ note_label | escape }}">{{ note.date }}</a></p>
+</article>
+{%- endfor %}

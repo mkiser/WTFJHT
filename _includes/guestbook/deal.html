@@ -1,0 +1,51 @@
+<script>(function(){
+var memory=[];
+function mix(a){for(var i=a.length-1;i>0;i-=1){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+window.gbSeen=function(add,drop){
+var ids=memory;
+try{ids=JSON.parse(sessionStorage.getItem('gbSeen'))||memory}catch(e){}
+var seen=new Set(ids);
+if(drop)drop.forEach(function(id){seen.delete(id)});
+if(add)add.forEach(function(id){seen.add(id)});
+if(add||drop){memory=Array.from(seen);try{sessionStorage.setItem('gbSeen',JSON.stringify(memory))}catch(e){}}
+return seen};
+window.gbEntry=function(){
+var state=history.state||{};
+if(!state.gbEntry)try{history.replaceState(Object.assign({},state,{gbEntry:Math.random().toString(36).slice(2)}),'')}catch(e){}
+return(history.state||{}).gbEntry||''};
+window.gbSplit=function(items,size){
+function opens(x){return !x.moment&&x.size<70&&(x.pick||x.size>=40)}
+return[{items:items.filter(opens),take:1,at:'first'},{items:items.filter(function(x){return x.moment}),take:1,at:'last'},{items:items.filter(function(x){return !x.moment&&!opens(x)}),take:size-2}]};
+window.gbFresh=function(pools,shown){
+return pools.map(function(p){
+var seen=gbSeen(),off=p.items.filter(function(x){return !shown.has(x.id)}),fresh=off.filter(function(x){return !seen.has(x.id)});
+if(!fresh.length&&off.length){gbSeen(null,off.map(function(x){return x.id}));fresh=off}
+return{items:fresh,take:p.take,at:p.at}})};
+window.gbLine=function(items,size){
+var seen=gbSeen();
+function part(old){return gbDeal(gbSplit(items.filter(function(x){return seen.has(x.id)===old}),size),size)}
+return part(false).concat(part(true))};
+window.gbDeal=function(pools,size){
+var out=[],wasLong=false;
+function draw(items,used){for(var i=0;i<items.length&&i<60;i+=1){var y=items[i].year,big=items[i].size>220;if((used[y]||0)<2&&!(big&&(used.big||0)>2)){used[y]=(used[y]||0)+1;if(big)used.big=(used.big||0)+1;return items.splice(i,1)[0]}}
+for(i=0;i<items.length&&(used.big||0)>2;i+=1)if(items[i].size<=220)return items.splice(i,1)[0];
+if(items[0]&&items[0].size>220)used.big=(used.big||0)+1;return items.shift()}
+function brief(used){for(var k=0;k<plain.length;k+=1){var a=plain[k].items;for(var i=0;i<a.length;i+=1)if(a[i].size<=110&&(used[a[i].year]||0)<2){used[a[i].year]=(used[a[i].year]||0)+1;return a.splice(i,1)[0]}}}
+pools=pools.map(function(p){return{items:mix(p.items.slice()),take:p.take,at:p.at}});
+var plain=pools.filter(function(p){return !p.at}),firsts=pools.filter(function(p){return p.at==='first'})[0],lasts=pools.filter(function(p){return p.at==='last'})[0];
+for(;;){
+var set=[],years={},head=firsts&&(firsts.items.length?draw(firsts.items,years):brief(years)),tail=lasts&&lasts.items.length?draw(lasts.items,years):null,room=size-(head?1:0)-(tail?1:0);
+plain.forEach(function(p){for(var k=0;k<p.take&&p.items.length&&set.length<room;k+=1)set.push(draw(p.items,years))});
+while(set.length<room){var from=plain.some(function(p){return p.items.length})?plain:pools,most=from.reduce(function(a,b){return b.items.length>a.items.length?b:a});if(!most.items.length)break;set.push(draw(most.items,years))}
+if(!set.length&&!head&&!tail)return out;
+mix(set);
+if(head){out.push(head);wasLong=head.size>220}
+var longs=set.filter(function(x){return x.size>220}),rest=set.filter(function(x){return x.size<=220}),gaps=[];
+for(var g=wasLong?1:0;g<=rest.length-(tail&&tail.size>220?1:0);g+=1)gaps.push(g);
+gaps=mix(gaps).slice(0,longs.length);
+rest.forEach(function(x,i){if(gaps.indexOf(i)>=0)out.push(longs.pop());out.push(x)});
+while(longs.length)out.push(longs.pop());
+if(tail)out.push(tail);
+wasLong=out[out.length-1].size>220;
+}};
+})();</script>

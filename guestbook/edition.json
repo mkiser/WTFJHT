@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /guestbook/edition.json
+sitemap: false
+---
+{{ site.data.guestbook_2027.edition | jsonify }}

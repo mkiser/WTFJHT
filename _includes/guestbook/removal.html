@@ -1,0 +1,2 @@
+{%- assign how = include.words.report_email | split: "{email}" -%}
+<p class="gb-small gb-foot" id="gb-report"{% if include.hidden %} hidden{% endif %}>{{ how[0] | escape }}<a href="mailto:{{ include.email }}">{{ include.email }}</a>{{ how[1] | escape }}</p>

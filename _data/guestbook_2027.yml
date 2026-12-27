@@ -1,0 +1,90 @@
+api_base: &api_base "https://whatthefuckjusthappenedtoday.com/api/collect/guestbook"
+turnstile_site_key: &turnstile_site_key "0x4AAAAAAFw5FyxcorsUucbq"
+limits: &limits
+  pageSize: 5
+  maxPageSize: 48
+  morePageSize: 48
+  noteCharacters: 500
+  nameCharacters: 30
+  mailbagPageSize: 8
+  challengeWaitMs: 90000
+edition:
+  edition: "wtf-10-2027"
+  time_zone: "America/Los_Angeles"
+  noticeVersion: "guestbook-public-v1"
+collect:
+  edition: "wtf-10-2027"
+  api_base: *api_base
+  turnstile_site_key: *turnstile_site_key
+  limits: *limits
+contact_email: "matt@whatthefuckjusthappenedtoday.com"
+copy:
+  title: "The WTF Guestbook."
+  invitation:
+    - "Write a note about your time reading WTF. Whether you’ve been here since Day 1 or showed up last week, I’d love to hear what brought you here and why you’ve stuck around."
+  sign: "Sign the guestbook"
+  not_open: "Signing hasn’t opened yet."
+  paused: "Signing is paused. You can still read the notes."
+  offline: "New notes and signing are offline right now. You can still read the older notes."
+  form:
+    note: "How would you describe WTFJHT in your own words?"
+    ease: "What does it do for you? Why do you read it? A sentence or two is enough."
+    public: "Your note will appear in the guestbook right away. You can’t edit it after submitting, so be sure to leave out any last names, contact details, and other personally identifiable information!"
+    counting: "{used} of {limit} characters"
+    name: "Your first name"
+    name_hint: "(optional)"
+    publish: "Publish it"
+    publishing: "Publishing..."
+    cancel: "Cancel"
+    blocked: "The bot check didn’t finish, so your note isn’t up yet. A privacy setting or ad blocker may be stopping it. If this keeps happening, copy your note and reply to the newsletter."
+    blocked_retry: "Try again and publish"
+    check_again: "Check again"
+    check_again_hint: "This tries the same note again. If it’s already up, you won’t post a second copy."
+  notes:
+    heading: "Notes"
+    anonymous: "A WTF reader"
+    link: "Link"
+    link_label: "{date}, link to the note from {name}"
+    report_email: "Want a note taken down, yours or someone else’s? Email {email} with a link to it. The date on each note is its link."
+    thanks: "Thanks for signing. Here’s your note."
+    copy: "Copy a link to your note"
+    copied: "Copied"
+    copy_failed: "That didn’t copy. The date on your note is its link."
+    thanks_offline: "Thanks for signing. Your note went up, but the guestbook is offline right now."
+    linked: "A note to Matt Kiser from a reader of What The Fuck Just Happened Today?"
+    first_to_sign: "Nobody’s signed yet. You can be first."
+    more: "More new notes"
+    new_one: "Show 1 new note"
+    new_many: "Show {count} new notes"
+    end: "That’s everyone who’s signed so far."
+    failed: "The notes didn’t load."
+    retry: "Try again"
+    unavailable: "This note isn’t available."
+    read_book: "Read the guestbook"
+  mailbag:
+    heading: "What readers are saying about WTFJHT."
+    random: "Random notes"
+    random_year: "Random notes from {year}"
+    shuffled: "Here’s a new set of notes."
+    keep: "Keep reading"
+    years: "Read by year"
+    link_failed: "The note from your link didn’t load."
+    failed: "Those didn’t load. Try again"
+  errors:
+    note_length: "Write a note between 1 and 500 characters."
+    name_length: "Keep your name to 30 characters, or leave it blank."
+    contact: "Take out any links or contact details, then try again."
+    refused: "I won’t publish that word. Change it and try again."
+    reserved: "That one’s mine. Please sign with another name."
+    tidied: "I cleaned up some extra characters or blank lines. Look it over, then publish it."
+    notice: "The part about making your note public changed. Copy your note, reload the page, and paste it back in."
+    limited: "Too many tries from your network. Your note’s still here, so try again in about {minutes} min."
+    verification: "The bot check didn’t go through. Your note’s still here, so try again."
+    state: "I couldn’t reach the guestbook. Your note’s still here, so try again."
+    failed: "Your note didn’t go up. Try again."
+    unconfirmed: "I can’t tell if your note went through. Check again before you write another one."
+    paused: "Signing is paused, so your note isn’t up. Keep this page open and try later, or copy it and reply to the newsletter."
+    removed: "Your note went up, but it’s since been taken down."
+    offline: "The guestbook went offline, so your note wasn’t posted. Copy it and reply to the newsletter if you’d still like me to see it."
+  noscript: "Turn on JavaScript to sign the guestbook or read every note."
+  load_failed: "The guestbook didn’t finish loading."

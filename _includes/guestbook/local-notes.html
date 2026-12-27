@@ -1,0 +1,16 @@
+<script>(function(){
+if(location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')return;
+var base={{ site.data[page.collect_data].api_base | jsonify }},edition={{ site.data[page.collect_data].edition.edition | jsonify }},path={{ page.url | jsonify }},real=window.fetch.bind(window);
+var notes=[];
+function reply(data,status){return Promise.resolve(new Response(JSON.stringify(data),{status:status||200,headers:{'Content-Type':'application/json'}}))}
+window.fetch=function(input,options){
+var url=String(input&&input.url||input);
+if(url.indexOf(base+'/')!==0)return real(input,options);
+var u=new URL(url),p=u.href.slice(base.length).split('?')[0],q=u.searchParams,method=(options&&options.method||'GET').toUpperCase();
+if(method!=='GET')return reply({error:'PROJECT_UNAVAILABLE'},503);
+if(p==='/pulse')return reply({mode:'open',closed:false,serverNow:new Date().toISOString(),publishedCount:notes.length,modSeq:0});
+if(p==='/moderation')return reply({items:[],latest:0,hasMore:false});
+if(p==='/letters'){var from=Number(q.get('cursor')||0),to=from+Number(q.get('limit')||2);return reply({items:notes.slice(from,to),nextCursor:to<notes.length?String(to):null,modSeq:0})}
+var one=notes.filter(function(n){return p==='/letters/'+n.id})[0];
+return one?reply({letter:one,modSeq:0}):reply({error:'NOT_FOUND'},404)}
+})()</script>

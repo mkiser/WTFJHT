@@ -153,14 +153,14 @@
           Curated by <a href="{{ site.url }}{{ site.baseurl }}/author/matt-kiser/">Matt Kiser</a>
         </p>
 
-        <div class="wtf-search" role="search">
+{% unless page.masthead_search == false %}        <div class="wtf-search" role="search">
           <div class="outer-wrapper">
             <div class="input-wrapper">
               {% include_cached icons.html icon="search" %}
               <input type="text" class="algolia__input js-algolia__input" autocomplete="off" name="query" placeholder="Search articles..." aria-label="Search articles" />
             </div>
           </div>
-        </div>
+        </div>{% endunless %}
       </header>
 
       {% if page.layout == 'post' or page.url == '/' %}{% if site.banner %}{% include_cached banner.html %}{% endif %}{% endif %}

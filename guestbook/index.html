@@ -1,0 +1,122 @@
+---
+layout: guestbook
+permalink: /guestbook/
+description: "Sign the guestbook, or read the notes other readers left."
+sitemap: false
+noindex: true
+anchors: false
+third_party_scripts: false
+masthead_search: false
+title_data: guestbook_2027
+collect_mode: worker
+collect_data: guestbook_2027
+collect_entry: guestbook/book
+collect_modules: [collect/base, collect/kit, collect/turnstile, guestbook/core, guestbook/mailbag]
+collect_reads: [counts, list, item]
+collect_item_pattern: "^[A-Za-z0-9_-]{22}$"
+---
+{%- assign gb = site.data[page.collect_data] -%}
+{%- assign copy = gb.copy -%}
+{%- assign form = copy.form -%}
+{%- assign notes = copy.notes -%}
+<div id="gb-intro">
+{% include guestbook/invitation.html %}
+
+<noscript><p class="gb-small">{{ copy.noscript | escape }}</p></noscript>
+<div data-d40-block="load-failure" hidden>
+<p class="gb-small">{{ copy.load_failed | escape }} <button type="button" class="gb-link">{{ notes.retry | escape }}</button></p>
+</div>
+
+<div class="gb-actions">
+<div id="gb-actions" data-d40-when="open" data-d40-script>
+<button type="button" class="jaq-btn" id="gb-sign" aria-expanded="false" aria-controls="gb-form">{{ copy.sign | escape }}</button>
+</div>
+</div>
+<p class="gb-small gb-state" id="gb-state" role="status" hidden></p>
+
+<form id="gb-form" class="gb-form" action="{{ page.url | relative_url }}" onsubmit="return false" autocomplete="off" novalidate hidden>
+<label class="gb-label" for="gb-body">{{ form.note | escape }}<span class="survey-req" aria-hidden="true"> *</span></label>
+<p class="gb-small" id="gb-ease">{{ form.ease | escape }}</p>
+<textarea id="gb-body" class="jaq-textarea" dir="auto" rows="4" required aria-describedby="gb-ease gb-count gb-body-error"></textarea>
+<p class="gb-small gb-count" id="gb-count"></p>
+<p class="jaq-field-error" id="gb-body-error"></p>
+<div class="gb-name">
+<label class="gb-label" for="gb-name">{{ form.name | escape }} <span class="gb-optional">{{ form.name_hint | escape }}</span></label>
+<input type="text" id="gb-name" class="jaq-input" placeholder="{{ notes.anonymous | escape }}" dir="auto" autocomplete="off" aria-describedby="gb-name-error">
+<p class="jaq-field-error" id="gb-name-error"></p>
+</div>
+<p class="gb-small gb-stays" id="gb-public">{{ form.public | escape }}</p>
+<div id="gb-gate"></div>
+<div class="jaq-fallback" id="gb-blocked" hidden>
+<p class="jaq-fallback-text" id="gb-blocked-text">{{ form.blocked | escape }}</p>
+<button type="button" class="jaq-btn" id="gb-unblock" aria-describedby="gb-blocked-text">{{ form.blocked_retry | escape }}</button>
+</div>
+<p class="jaq-error" id="gb-problem" role="alert" tabindex="-1"></p>
+<p class="gb-small" id="gb-check-hint" hidden>{{ form.check_again_hint | escape }}</p>
+<div class="gb-actions">
+<button type="submit" class="jaq-btn" id="gb-publish" aria-describedby="gb-public">{{ form.publish | escape }}</button>
+<button type="button" class="jaq-btn" id="gb-check" aria-describedby="gb-check-hint" hidden>{{ form.check_again | escape }}</button>
+<button type="button" class="gb-link" id="gb-cancel">{{ form.cancel | escape }}</button>
+</div>
+</form>
+</div>
+
+<div class="gb-linked" id="gb-linked" hidden><p class="gb-small gb-lead">{{ notes.linked | escape }}</p></div>
+<p class="gb-small gb-lead" id="gb-missing" hidden>{{ notes.unavailable | escape }} <a href="{{ page.url | relative_url }}">{{ notes.read_book | escape }}</a></p>
+{%- assign mailbag = site.data.guestbook_mailbag %}
+{%- if mailbag %}
+<div class="gb-linked" id="gb-mail-linked" hidden>
+<p class="gb-small gb-lead" id="gb-mail-lead" hidden>{{ notes.linked | escape }}</p>
+<p class="gb-small gb-lead" id="gb-mail-missing" tabindex="-1" hidden>{{ notes.unavailable | escape }}</p>
+<p class="gb-small gb-lead" id="gb-mail-failed" tabindex="-1" hidden>{{ copy.mailbag.link_failed | escape }} <button type="button" class="gb-link">{{ notes.retry | escape }}</button></p>
+</div>
+{%- endif %}
+<div id="gb-own" hidden><p class="gb-small gb-lead" id="gb-thanks" tabindex="-1">{{ notes.thanks | escape }}</p><p class="gb-foot" id="gb-copywrap"><button type="button" class="gb-link" id="gb-copy">{{ notes.copy | escape }}</button></p></div>
+{%- if mailbag %}
+<div class="gb-bar gb-reading">
+<h2 id="gb-reading">{{ copy.mailbag.heading | escape }}</h2>
+<button type="button" class="gb-link gb-random" id="gb-random" data-d40-script>{{ copy.mailbag.random | escape }}</button>
+</div>
+{%- endif %}
+<section class="gb-book" id="gb-book" aria-label="{{ notes.heading | escape }}" data-d40-script aria-busy="true">
+<div id="gb-notes"></div>
+<p class="gb-small gb-foot" id="gb-empty" hidden>{{ notes.first_to_sign | escape }}</p>
+<p class="gb-small gb-foot" id="gb-failed" hidden>{{ notes.failed | escape }} <button type="button" class="gb-link" id="gb-retry">{{ notes.retry | escape }}</button></p>
+<p class="gb-foot" id="gb-morewrap" hidden><button type="button" class="gb-link" id="gb-more">{{ notes.more | escape }}</button></p>
+<p class="gb-small gb-foot" id="gb-end" hidden></p>
+</section>
+{%- if mailbag %}
+{%- assign picks = mailbag | where: "pick", true %}
+<section class="gb-mail" id="gb-mail" aria-labelledby="gb-reading">
+<div id="gb-wall">
+{% include guestbook/notes.html notes=picks words=notes %}
+</div>
+{% include guestbook/deal.html %}
+<script>(function(){
+var w=document.getElementById('gb-wall'),n=[].slice.call(w.children),nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],linked=/^#mail-([a-f0-9]{12})$/.exec(location.hash);
+if(linked)gbSeen([linked[1]]);
+n=n.map(function(x){return{node:x,id:x.id.slice(5),year:x.dataset.year,size:+x.dataset.size,pick:true,moment:'moment' in x.dataset}});
+gbLine(n,{{ gb.limits.mailbagPageSize }}).forEach(function(x,i){x.node.hidden=i>={{ gb.limits.mailbagPageSize }};w.appendChild(x.node)});
+if(nav&&nav.type==='back_forward'){w.dataset.stale='';setTimeout(function(){delete w.dataset.stale},3000)}
+})()</script>
+<div class="gb-next" id="gb-next" data-d40-script>
+<button type="button" class="gb-frame" id="gb-keep">{{ copy.mailbag.keep | escape }}</button>
+<button type="button" class="gb-link gb-random">{{ copy.mailbag.random | escape }}</button>
+<button type="button" class="gb-link" id="gb-sign-again" aria-expanded="false" aria-controls="gb-form" hidden>{{ copy.sign | escape }}</button>
+</div>
+</section>
+{% include guestbook/years.html label=copy.mailbag.years %}
+{% include guestbook/removal.html words=notes email=gb.contact_email %}
+{%- else %}
+{% include guestbook/removal.html words=notes email=gb.contact_email hidden=true %}
+{%- endif %}
+<p class="gb-arrivals" aria-live="polite"><button type="button" class="jaq-btn" id="gb-arrivals" hidden><span id="gb-arrivals-text"></span></button></p>
+<p class="sr-only" id="gb-announce" role="status"></p>
+
+<template id="gb-note">
+<article class="gb-note" tabindex="-1">
+<div class="gb-prose" data-slot="body" dir="auto"></div>
+<p class="gb-byline"><b><bdi data-slot="name"></bdi></b><a data-slot="link"></a></p>
+</article>
+</template>
+<script type="application/json" id="gb-config">{"noticeVersion":{{ gb.edition.noticeVersion | jsonify }},"pagePath":{{ page.url | relative_url | jsonify }},"states":{"before":{{ copy.not_open | jsonify }},"paused":{{ copy.paused | jsonify }},"offline":{{ copy.offline | jsonify }}},"form":{{ form | jsonify }},"notes":{{ notes | jsonify }},"mailbag":{{ copy.mailbag | jsonify }},"mailbagUrl":{{ "/guestbook/mailbag.json" | relative_url | jsonify }},"mailbagPageSize":{{ gb.limits.mailbagPageSize }},"errors":{{ copy.errors | jsonify }}}</script>

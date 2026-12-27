@@ -595,6 +595,7 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
     <tr><td><b>The aside list</b></td><td>secondary 0.9rem sans</td><td>Notables, related, sub-story lists — subordinate to prose by editorial design. The editor declares hierarchy; the role table supplies the size.</td></tr>
     <tr><td><b>The sources line</b></td><td>prose, inline</td><td>(<a href="#" style="color:#e0162b">New York Times</a> / <a href="#" style="color:#e0162b">Bloomberg</a>) — parenthesized crimson links at full prose size. Never footnoted, never shrunk.</td></tr>
     <tr><td><b>Byline / dateline</b></td><td>meta 0.8rem sans</td><td>"By Matt Kiser · May 20, 2026, 3:39pm PT" — quiet furniture under the headline.</td></tr>
+    <tr><td><b>The reader's note</b></td><td>opening quote mark: Georgia 3rem, <code>--c-line-strong</code>, in a 2.5rem left indent</td><td>Words a reader wrote, on the subscribe page and in the guestbook. The mark is decoration, so it is never crimson, and there is no closing mark. In the guestbook the note takes the prose role, and a note under 70 characters takes the title size in Georgia 400. One hairline separates notes. The name and date sit below at meta size, the name in 600; the date is the note's link. At night the mark uses <code>--c-meta</code>. Never carded or boxed, and never used for a quote in the news, which stays a blockquote (Ch. 9). Added 2026-12-26.</td></tr>
     <tr><td><b>Kicker / eyebrow</b></td><td colspan="2"><span class="kill">forbidden</span> — no small label above any heading, linked or not. Labels on controls and legends are fine. This book's own chapter and plate numbers are exempt. Amended 2026-12-16 with Matt's ruling of 2026-12-10; it replaces the sentence-case kicker of 2026-12-07.</td></tr>
     <tr><td><b>The deck</b></td><td>1.25rem sans, lh 1.7</td><td>The standing intro paragraph (subscribe module). Serif-italic decks are reserved for editorial pages.</td></tr>
     <tr><td><b>Georgia italic</b></td><td>—</td><td>Belongs to the editorial apparatus: TIOS opening phrase, quoted titles, deck moments. Never random emphasis, never UI.</td></tr>
@@ -905,6 +906,11 @@ description: "The mark, the laws, the colors, the type, the layout — the compl
      year displays, underlined month/topic links with CSS-generated separators
      (decorative, hidden from assistive tech), mono counts. The browse pattern is an
      index, not a pill garden.</p>
+  <p>Added 2026-12-26: the guestbook is a wall of reader notes, not an index. New notes lead,
+     then picked notes in random order, eight at a time, under one h2 at the compact heading size and with no headings between them. Each set opens on a short note,
+     closes on a note about an ordinary moment while there are some left, and ends with one framed secondary button and two text buttons. One row of year links sits after them, in the secondary role, underlined, in muted ink that turns crimson on hover.
+     It is separated by space instead of the CSS-generated separators above, because each link is
+     a 44px touch target. Each year has its own page.</p>
 </section>
 
 <section class="chap" id="c24">

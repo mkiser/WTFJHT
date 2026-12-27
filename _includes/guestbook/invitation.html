@@ -1,0 +1,5 @@
+<div class="gb-prose">
+{%- for line in site.data[page.collect_data].copy.invitation %}
+<p>{{ line | escape }}</p>
+{%- endfor %}
+</div>

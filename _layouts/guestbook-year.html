@@ -1,0 +1,40 @@
+---
+layout: default
+head_include: guestbook/year-head.html
+---
+{%- assign gb = site.data.guestbook_2027 -%}
+{%- assign mail = site.data.guestbook_mailbag | where: "year", page.year -%}
+<article class="page gb-page">
+<div id="guestbook" class="gb">
+<h1 class="page-title"><a href="{{ '/guestbook/' | relative_url }}">{{ page.title | escape }}</a></h1>
+{%- assign random_label = gb.copy.mailbag.random_year | replace: "{year}", page.year %}
+<div class="gb-actions gb-bar"><a class="jaq-btn" href="{{ '/guestbook/' | relative_url }}#sign">{{ gb.copy.sign | escape }}</a> <button type="button" class="gb-link gb-random" hidden>{{ random_label | escape }}</button></div>
+<section class="gb-book" id="gb-wall" aria-label="{{ page.year }}">
+{% include guestbook/notes.html notes=mail words=gb.copy.notes %}
+</section>
+<div class="gb-next" id="gb-next" hidden>
+<button type="button" class="gb-frame" id="gb-keep">{{ gb.copy.mailbag.keep | escape }}</button>
+<button type="button" class="gb-link gb-random">{{ random_label | escape }}</button>
+<a class="gb-link" href="{{ '/guestbook/' | relative_url }}#sign">{{ gb.copy.sign | escape }}</a>
+</div>
+{% include guestbook/deal.html %}
+<script>(function(){
+var size={{ gb.limits.mailbagPageSize }},w=document.getElementById('gb-wall'),keep=document.getElementById('gb-keep'),all=[].slice.call(w.children),order=all,shown=size,nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],key='gbYear:{{ page.year }}:'+gbEntry(),saved=null,mixed=false;
+try{saved=JSON.parse(sessionStorage.getItem(key))}catch(e){}
+function note(x){return{node:x,id:x.id.slice(5),year:x.dataset.year,size:+x.dataset.size,pick:'pick' in x.dataset,moment:'moment' in x.dataset}}
+function draw(){order.forEach(function(x,i){x.hidden=i>=shown;w.appendChild(x)});keep.hidden=shown>=order.length;gbSeen(order.slice(0,shown).map(function(x){return x.id.slice(5)}))}
+if(saved&&nav&&nav.type==='back_forward'){order=saved.ids.map(function(id){return document.getElementById(id)}).filter(Boolean);shown=saved.ids.length;mixed=saved.mixed;var rest=all.filter(function(x){return order.indexOf(x)<0});order=order.concat(mixed?gbLine(rest.map(note),size).map(function(x){return x.node}):rest)}
+else if(location.hash.indexOf('#mail-')===0){shown=Math.max(size,all.indexOf(document.getElementById(location.hash.slice(1)))+1)}
+draw();document.getElementById('gb-next').hidden=false;
+keep.addEventListener('click',function(e){var seen=gbSeen(),rest=order.slice(shown),fresh=rest.filter(function(x){return !seen.has(x.id.slice(5))});
+if(fresh.length&&fresh.length<rest.length)order=order.slice(0,shown).concat(fresh,rest.filter(function(x){return seen.has(x.id.slice(5))}));
+var next=order[shown];shown+=size;draw();if(e.detail===0&&next)next.focus({preventScroll:true})});
+[].forEach.call(document.querySelectorAll('.gb-random'),function(b){b.hidden=false;b.addEventListener('click',function(e){
+var notes=all.map(note),on=new Set(order.slice(0,shown).map(function(x){return x.id.slice(5)})),next=gbDeal(gbFresh(gbSplit(notes,size),on),size),taken=new Set(next);
+order=next.concat(gbLine(notes.filter(function(x){return !taken.has(x)}),size)).map(function(x){return x.node});shown=size;mixed=true;draw();document.querySelector('.gb-bar').scrollIntoView({block:'start'});if(e.detail===0)order[0].focus({preventScroll:true})})});
+addEventListener('pagehide',function(){try{sessionStorage.setItem(key,JSON.stringify({mixed:mixed,ids:order.slice(0,shown).map(function(x){return x.id})}))}catch(e){}});
+})()</script>
+{% include guestbook/years.html label=gb.copy.mailbag.years current=page.year %}
+{% include guestbook/removal.html words=gb.copy.notes email=gb.contact_email %}
+</div>
+</article>

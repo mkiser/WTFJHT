@@ -1,0 +1,12 @@
+---
+layout: default
+head_include: guestbook/head.html
+---
+{% include collect/modules.html %}
+<article class="page gb-page">
+<div id="guestbook" class="gb">
+<h1 class="page-title"><a href="{{ '/guestbook/' | relative_url }}">{{ site.data[page.collect_data].copy.title | escape }}</a></h1>
+{{ content }}
+</div>
+</article>
+{% include collect/entry.html %}

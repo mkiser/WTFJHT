@@ -358,13 +358,13 @@
       iconSpan.className = 'quiz-breakdown-icon ' + (a.isCorrect ? 'correct' : 'wrong');
       iconSpan.textContent = a.isCorrect ? '✓' : '✗';
       var textSpan = document.createElement('span');
-      textSpan.textContent = questions[i].question;
+      textSpan.textContent = questions[a.question].question;
       row.appendChild(iconSpan);
       row.appendChild(textSpan);
       if (!a.isCorrect) {
         var detailSpan = document.createElement('span');
         detailSpan.className = 'quiz-breakdown-detail';
-        detailSpan.textContent = 'You said ' + String.fromCharCode(65 + a.chosen) + '. Answer: ' + String.fromCharCode(65 + a.correct) + ': ' + (questions[i].options[a.correct] || '');
+        detailSpan.textContent = 'You said ' + String.fromCharCode(65 + a.chosen) + '. Answer: ' + String.fromCharCode(65 + a.correct) + ': ' + (questions[a.question].options[a.correct] || '');
         row.appendChild(detailSpan);
       }
       breakdownEl.appendChild(row);
@@ -458,14 +458,18 @@
     btn.addEventListener('click', handleOptionClick);
   });
 
+  var advancing = false;
   nextBtn.addEventListener('click', function () {
+    if (advancing) return;
     if (state.current >= questions.length - 1) {
       showResults();
     } else {
       // Scroll the question panel back to the top of the viewport before advancing
       questionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       questionPanel.classList.add('fading');
+      advancing = true;
       setTimeout(function() {
+        advancing = false;
         state.current++;
         renderQuestion(state.current);
         questionPanel.classList.remove('fading');

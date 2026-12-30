@@ -1,6 +1,11 @@
 ---
 title: Day 2170
 date: 2026-12-29 15:50:10 -08:00
+tags:
+- "foreign-policy"
+- "national-security"
+- "congress"
+- "china"
 description: '"Increasingly difficult to contain."'
 image: "/uploads/day2170trump-20a8a3.jpg"
 todayInOneSentence: House Democrats plan to vote on a war powers resolution to block

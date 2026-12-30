@@ -63,6 +63,7 @@
 
   // Elements
   var app = document.getElementById('quiz-app');
+  var progressBar = document.querySelector('.quiz-progress-bar');
   var progressFill = document.getElementById('quiz-progress');
   var currentEl = document.getElementById('quiz-current');
   var totalEl = document.getElementById('quiz-total');
@@ -181,7 +182,7 @@
     // a result.
     hideReturningBanner();
     renderQuestion(0);
-    questionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    progressBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   if (returningRetakeBtn) {
@@ -464,8 +465,8 @@
     if (state.current >= questions.length - 1) {
       showResults();
     } else {
-      // Scroll the question panel back to the top of the viewport before advancing
-      questionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Scroll the progress bar back to the top of the viewport before advancing
+      progressBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
       questionPanel.classList.add('fading');
       advancing = true;
       setTimeout(function() {

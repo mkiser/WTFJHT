@@ -120,6 +120,7 @@
   background: var(--q-line-light);
   margin-bottom: 0.85rem;
   overflow: hidden;
+  scroll-margin-top: 1.75rem;
 }
 
 .quiz-progress-fill {

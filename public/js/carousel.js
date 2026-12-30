@@ -808,12 +808,14 @@
       }
       // For the last part, check if it ends with a period and make it red
       if (i === parts.length - 1) {
-        var trimmed = part.replace(/\.\s*$/, '');
+        var quoted = part.match(/([.?!])(["\u201D])\s*$/);
+        var trimmed = quoted ? part.slice(0, quoted.index) : part.replace(/\.\s*$/, '');
         body.appendChild(document.createTextNode(trimmed));
         var endDot = document.createElement('span');
         endDot.className = 'carousel-card__tios-dot';
-        endDot.textContent = '.';
+        endDot.textContent = quoted ? quoted[1] : '.';
         body.appendChild(endDot);
+        if (quoted) body.appendChild(document.createTextNode(quoted[2]));
       } else {
         body.appendChild(document.createTextNode(part));
       }
